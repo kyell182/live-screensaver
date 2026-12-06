@@ -10,7 +10,7 @@ public sealed class PingProvider : DataProviderBase
     private const int TimeoutMs = 1500;
     private readonly IReadOnlyList<HostEntry> _hosts;
 
-    public PingProvider(PingOptions options) : base(SourceIds.Ping, TimeSpan.FromSeconds(30))
+    public PingProvider(HostsOptions options) : base(SourceIds.Ping, TimeSpan.FromSeconds(30))
         => _hosts = options.Hosts.Select(HostEntry.Parse).OfType<HostEntry>().ToList();
 
     public override async Task<object?> FetchAsync(CancellationToken ct)

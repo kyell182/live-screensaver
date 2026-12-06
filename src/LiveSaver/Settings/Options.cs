@@ -48,7 +48,7 @@ public sealed class NewsOptions
     public int MaxItems { get; set; } = 6;
 }
 
-public sealed class PingOptions
+public sealed class HostsOptions
 {
     /// <summary>Regels in de vorm "Naam=host", bv. "Proxmox=192.168.1.10".</summary>
     public List<string> Hosts { get; set; } = [];

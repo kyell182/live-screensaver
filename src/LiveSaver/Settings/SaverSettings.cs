@@ -10,6 +10,6 @@ public sealed class SaverSettings
     public WeatherOptions Weather { get; set; } = new();
     public CalendarOptions Calendar { get; set; } = new();
     public NewsOptions News { get; set; } = new();
-    public PingOptions Ping { get; set; } = new();
+    public HostsOptions Ping { get; set; } = new();
     public ProxmoxOptions Proxmox { get; set; } = new();
 }
