@@ -5,6 +5,23 @@ Elke widget zet je apart aan of uit, en het werkt op één of meerdere schermen,
 
 ![Neon Grid](docs/preview-neon.png)
 
+**In het kort**
+
+- 18 ingebouwde widgets (tijd, weer, muziek, systeem, agenda, nieuws, homelab) + plugins (Tailscale, NetBird, ...)
+- Zelf slepen en schalen in een **editor**, of de automatische indeling met vaste hoeken
+- **Groepen**: meerdere widgets op één plek als tabs die vanzelf wisselen
+- **Meerdere schermen**, elk met eigen indeling of gewoon zwart
+- **Thema's** en **plugins** in HTML/JS, zonder opnieuw te bouwen
+- **Automatische updates** via GitHub Releases, met controle van het SHA-256-controlegetal
+- Instellingenvenster in **licht, donker of zoals Windows**
+
+## Inhoud
+
+[Widgets](#widgets) · [Indeling bewerken](#indeling-bewerken-slepen) · [Meerdere schermen](#meerdere-schermen) ·
+[Downloaden](#downloaden) · [Installeren](#installeren-op-een-pc) · [Updates](#updates) ·
+[Tailscale](#tailscale-widget) · [NetBird](#netbird-widget) · [Eigen thema](#eigen-thema-maken) ·
+[Eigen widgets](#eigen-widgets-plugins--zonder-c-en-zonder-opnieuw-te-bouwen) · [Code](#opbouw-van-de-code)
+
 ## Widgets
 
 | Groep   | Widgets                                                                  | Bron                                   |
@@ -15,6 +32,7 @@ Elke widget zet je apart aan of uit, en het werkt op één of meerdere schermen,
 | Systeem | CPU, RAM, GPU, uptime, schijven, netwerk (met grafiekje), batterij       | Windows-prestatiemeters                |
 | Online  | Agenda (iCal, ook herhalende afspraken), nieuws (RSS/Atom)               | jouw links                             |
 | Homelab | Apparaten online (ping), Proxmox (nodes, CPU/RAM, VM's)                   | jouw netwerk                           |
+| Plugins | Tailscale-apparaten, NetBird-peers, luchtkwaliteit, aftellen              | API's via `widget.json` (zie hieronder) |
 
 Per widget kies je ook de plaats: linksboven, rechtsboven, midden, linksonder of rechtsonder.
 Geef widgets dezelfde **groepsnaam** (bv. `Homelab`) en ze delen één plek als **tabs die vanzelf wisselen**
@@ -39,6 +57,8 @@ bewaard, dus dezelfde indeling werkt op 1080p, 4K en ultrawide. **Vaste hoeken**
 automatische indeling. Open je de editor voor het eerst, dan begint hij van de automatische indeling.
 
 In een browser kun je de editor ook proberen: `themes/neon/index.html?edit=1`.
+
+![Editor](docs/preview-editor.png)
 
 ## Meerdere schermen
 
@@ -66,7 +86,8 @@ alleen de **WebView2 Runtime**, die standaard op Windows 10 (bijgewerkt) en 11 s
 
 1. Pak de zip uit en start `LiveSaver.exe`.
 2. Zet in **Widgets** aan wat je wilt en vul eventueel **Bronnen** in.
-3. Tab **Schermbeveiliging** → **Installeren en instellen**.
+   Liever zelf schikken? **Schermen → Indeling bewerken**.
+3. Tabblad **Schermbeveiliging** → **Installeren en instellen**.
    LiveSaver kopieert zichzelf naar `%LocalAppData%\Programs\LiveSaver` (zonder beheerdersrechten)
    en wordt je schermbeveiliging. Vink "aanmeldingsscherm tonen" aan om daarna te vergrendelen.
 4. **Nu testen** toont hem meteen.
@@ -239,18 +260,19 @@ themes/
   _shared/        loader, basis-CSS, core (app, brug, demo), editor/ en één bestand per widget
   neon/           Neon Grid-thema (Orbitron/Rajdhani, OFL-licentie)
   minimal/        zwart, dunne letters
-widgets/          voorbeeldplugins (luchtkwaliteit, aftellen)
+widgets/          meegeleverde plugins (tailscale, netbird, luchtkwaliteit, aftellen)
 .github/workflows build op Windows; een tag v* maakt een release
 ```
 
 ### Een release maken
 
 ```bash
-git tag v1.0.0
-git push origin v1.0.0
+git tag v1.3.0
+git push origin v1.3.0
 ```
 
-GitHub Actions bouwt dan x64 en ARM64 en zet de zips bij de release.
+GitHub Actions bouwt dan x64 en ARM64 en zet de zips bij de release. Geïnstalleerde versies vinden
+die release zelf (automatische updates).
 
 **Nieuwe widget toevoegen:** maak een provider in `Providers/<Naam>/` (erf van `DataProviderBase`),
 voeg hem toe aan `ProviderFactory`, zet een regel in `WidgetCatalog`, en schrijf
@@ -259,5 +281,8 @@ voeg hem toe aan `ProviderFactory`, zet een regel in `WidgetCatalog`, en schrijf
 ## Problemen
 
 - Logbestand: `%LocalAppData%\LiveSaver\livesaver.log` (knop in het instellingenvenster).
+- Een widget blijft op "laden…" staan: kijk in het logbestand (bv. een verlopen API-sleutel of een verkeerde link).
+- Een widget toont minder regels dan verwacht: er is niet genoeg plaats. Maak zijn vak groter in de editor,
+  of zet een paar widgets samen in een groep.
 - GPU toont "n.v.t." op oudere Windows-versies zonder GPU-prestatiemeters.
 - Een bedrijfsbeleid (GPO) kan de schermbeveiliging vastzetten; dan wint dat beleid.
