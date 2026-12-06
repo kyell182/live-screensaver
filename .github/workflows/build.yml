@@ -33,6 +33,17 @@ jobs:
         shell: pwsh
         run: ./build.ps1 -Version "${{ steps.version.outputs.value }}"
 
+      - name: Zelftest (instellingenvenster openen in licht en donker)
+        shell: pwsh
+        run: |
+          $exe = Resolve-Path "dist/win-x64/LiveSaver.exe"
+          $p = Start-Process -FilePath $exe -ArgumentList "/selftest" -PassThru
+          $null = $p.Handle  # nodig om de exitcode achteraf te kunnen lezen
+          if (-not $p.WaitForExit(120000)) { $p.Kill(); throw "Zelftest hangt" }
+          $log = Join-Path $env:LOCALAPPDATA "LiveSaver\livesaver.log"
+          if (Test-Path $log) { Get-Content $log -Tail 20 }
+          if ($p.ExitCode -ne 0) { throw "Zelftest mislukt (exitcode $($p.ExitCode))" }
+
       - uses: actions/upload-artifact@v5
         with:
           name: LiveSaver

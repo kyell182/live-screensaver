@@ -10,5 +10,5 @@
     <SolidColorBrush x:Key="Muted" Color="#A9B8C6" />
     <SolidColorBrush x:Key="Accent" Color="#00E5FF" />
     <SolidColorBrush x:Key="AccentText" Color="#04121A" />
-    <SolidColorBrush x:Key="SecondaryButton" Color="#26333F" />
+    <SolidColorBrush x:Key="SecondaryButtonBg" Color="#26333F" />
 </ResourceDictionary>

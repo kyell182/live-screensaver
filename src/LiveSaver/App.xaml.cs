@@ -19,8 +19,15 @@ public partial class App : Application
         var args = CommandLineArgs.Parse(e.Args);
         AppLog.Info($"Start in modus {args.Mode} ({string.Join(' ', e.Args)})");
 
-        _mode = AppModeFactory.Create(args);
-        _mode.Start();
+        try
+        {
+            _mode = AppModeFactory.Create(args);
+            _mode.Start();
+        }
+        catch (Exception ex)
+        {
+            Fail(ex);
+        }
     }
 
     protected override void OnExit(ExitEventArgs e)
@@ -31,7 +38,23 @@ public partial class App : Application
 
     private static void OnUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
-        AppLog.Error("Onverwachte fout", e.Exception);
         e.Handled = true;
+        AppLog.Error("Onverwachte fout", e.Exception);
+
+        // Geen enkel venster meer open: niet onzichtbaar blijven draaien, maar melden en stoppen.
+        if (Current.Windows.Count == 0) Fail(e.Exception);
+    }
+
+    /// <summary>Opstarten mislukt: duidelijke melding (met waar het logbestand staat) en afsluiten.</summary>
+    private static void Fail(Exception ex)
+    {
+        AppLog.Error("Opstarten mislukt", ex);
+        if (Current is App { _mode: not SelfTestMode })
+        {
+            MessageBox.Show(
+                $"LiveSaver kon niet starten:\n\n{ex.Message}\n\nMeer details in {AppPaths.LogFile}",
+                "LiveSaver", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+        Current.Shutdown(1);
     }
 }
