@@ -17,6 +17,9 @@ public sealed class WidgetSetting
     public string Id { get; set; } = "";
     public bool Enabled { get; set; }
     public WidgetZone Zone { get; set; }
+
+    /// <summary>Widgets met dezelfde groepsnaam delen één plek en wisselen vanzelf (tabs). Leeg = geen groep.</summary>
+    public string? Group { get; set; }
 }
 
 public sealed class BehaviourOptions

@@ -18,15 +18,15 @@ class CalendarWidget extends LiveSaver.Widget {
       return;
     }
 
+    // Eén regel per afspraak: "Morgen 13:50  Labo Embedded · VIVES Brugge"
     const rows = events.map((e) => {
       const start = new Date(e.start);
-      const when = e.allDay ? "hele dag" : f.time(start, this.config.use24Hour);
+      const time = e.allDay ? "hele dag" : f.time(start, this.config.use24Hour);
       return h("div", "event fit-item", [
-        h("div", "event__when", [h("span", "event__day", f.relativeDay(start)), h("span", "event__time", when)]),
-        h("div", "event__what", [
-          h("span", "event__title", e.title),
-          e.location ? h("span", "event__location", e.location) : null,
-        ]),
+        h("span", "event__day", f.relativeDay(start)),
+        h("span", "event__time", time),
+        h("span", "event__title", e.title),
+        e.location ? h("span", "event__location", e.location) : null,
       ]);
     });
     this.body.replaceChildren(...rows);

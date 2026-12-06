@@ -2,6 +2,7 @@
  * Demo-modus: speelt het programma na met voorbeeldgegevens.
  * Opties via de URL, bv. index.html?accent=ff2e88&layout=minimal&widgets=clock,date,weather
  * Plugins testen: index.html?plugins=luchtkwaliteit,aftellen (uit de map widgets/ van het project)
+ * Groep testen:   index.html?plugins=tailscale,netbird&group=Homelab:hosts,proxmox,tailscale,netbird
  */
 LiveSaver.Demo = class Demo {
   static DEFAULT_ZONES = {
@@ -19,6 +20,9 @@ LiveSaver.Demo = class Demo {
     this.params = new URLSearchParams(location.search);
     this.startedAt = Date.now();
     this.pluginIds = (this.params.get("plugins") || "").split(",").filter(Boolean);
+    // ?group=Homelab:hosts,proxmox,tailscale  → die widgets delen één wisselende plek
+    const [groupName, groupIds] = (this.params.get("group") || "").split(":");
+    this.group = { name: groupName, ids: (groupIds || "").split(",").filter(Boolean) };
   }
 
   start() {
@@ -33,6 +37,7 @@ LiveSaver.Demo = class Demo {
     let ids = requested ? requested.split(",") : Object.keys(Demo.DEFAULT_ZONES);
     if (layout === "minimal") ids = ids.filter((id) => Demo.MINIMAL.includes(id));
 
+    const withGroup = (w) => (this.group.ids.includes(w.id) ? { ...w, group: this.group.name } : w);
     return {
       accent: `#${this.params.get("accent") || "00e5ff"}`,
       use24Hour: this.params.get("h12") === null,
@@ -41,7 +46,8 @@ LiveSaver.Demo = class Demo {
       message: this.params.get("message") ?? "",
       burnInProtection: false,
       widgets: ids.map((id) => ({ id, zone: Demo.DEFAULT_ZONES[id] || "center" }))
-        .concat(this.pluginIds.map((id) => ({ id, zone: "topRight" }))),
+        .concat(this.pluginIds.map((id) => ({ id, zone: "topLeft" })))
+        .map(withGroup),
       plugins: this.pluginIds.map((id) => ({
         id,
         scriptUrl: `../../widgets/${id}/widget.js`,

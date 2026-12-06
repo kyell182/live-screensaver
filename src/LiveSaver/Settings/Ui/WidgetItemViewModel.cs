@@ -30,4 +30,11 @@ public sealed class WidgetItemViewModel : ObservableObject
         get => _setting.Zone;
         set { _setting.Zone = value; OnPropertyChanged(); }
     }
+
+    /// <summary>Zelfde naam = zelfde plek, wisselend als tabs. Leeg laten voor een eigen plek.</summary>
+    public string Group
+    {
+        get => _setting.Group ?? "";
+        set { _setting.Group = string.IsNullOrWhiteSpace(value) ? null : value.Trim(); OnPropertyChanged(); }
+    }
 }

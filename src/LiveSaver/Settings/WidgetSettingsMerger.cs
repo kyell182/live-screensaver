@@ -21,6 +21,7 @@ public static class WidgetSettingsMerger
     {
         Id = definition.Id,
         Enabled = definition.EnabledByDefault,
-        Zone = definition.DefaultZone
+        Zone = definition.DefaultZone,
+        Group = definition.DefaultGroup
     };
 }

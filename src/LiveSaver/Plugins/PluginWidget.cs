@@ -19,7 +19,8 @@ public sealed record PluginWidget(PluginManifest Manifest, string Folder, string
         string.IsNullOrWhiteSpace(Manifest.Category) ? "Eigen" : Manifest.Category,
         SourceId,
         Manifest.DefaultZone,
-        EnabledByDefault: false);
+        EnabledByDefault: false,
+        DefaultGroup: string.IsNullOrWhiteSpace(Manifest.DefaultGroup) ? null : Manifest.DefaultGroup);
 
     public PluginAsset ToAsset() => new(
         Id,

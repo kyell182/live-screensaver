@@ -36,8 +36,8 @@ public static class WidgetCatalog
 
         new("calendar", "Agenda (iCal)", "Online", SourceIds.Calendar, WidgetZone.TopLeft, false, NeedsSetup: true),
         new("news", "Nieuws (RSS)", "Online", SourceIds.News, WidgetZone.BottomLeft, false, NeedsSetup: true),
-        new("hosts", "Apparaten online (ping)", "Homelab", SourceIds.Ping, WidgetZone.TopLeft, false, NeedsSetup: true),
-        new("proxmox", "Proxmox-server", "Homelab", SourceIds.Proxmox, WidgetZone.TopLeft, false, NeedsSetup: true),
+        new("hosts", "Apparaten online (ping)", "Homelab", SourceIds.Ping, WidgetZone.TopLeft, false, NeedsSetup: true, DefaultGroup: "Homelab"),
+        new("proxmox", "Proxmox-server", "Homelab", SourceIds.Proxmox, WidgetZone.TopLeft, false, NeedsSetup: true, DefaultGroup: "Homelab"),
     ];
 
     public static WidgetDefinition? Find(string id) =>

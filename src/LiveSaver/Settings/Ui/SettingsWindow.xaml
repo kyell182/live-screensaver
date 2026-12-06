@@ -29,7 +29,7 @@
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,8,0,0">
                     <StackPanel>
                     <TextBlock Style="{StaticResource Hint}"
-                               Text="Widgets uit je map met eigen widgets (categorie 'Eigen') verschijnen hier automatisch na herstarten van dit venster." />
+                               Text="Plaats = hoek op het scherm. Groep = geef widgets dezelfde naam (bv. Homelab) om ze één plek te laten delen; ze wisselen dan elke 10 seconden als tabs. Eigen widgets verschijnen hier na herstarten van dit venster." />
                     <ItemsControl ItemsSource="{Binding Widgets}" Grid.IsSharedSizeScope="True">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate DataType="{x:Type ui:WidgetItemViewModel}">
@@ -39,6 +39,7 @@
                                             <ColumnDefinition Width="Auto" SharedSizeGroup="Name" />
                                             <ColumnDefinition Width="Auto" SharedSizeGroup="Cat" />
                                             <ColumnDefinition Width="Auto" SharedSizeGroup="Zone" />
+                                            <ColumnDefinition Width="Auto" SharedSizeGroup="Group" />
                                             <ColumnDefinition Width="*" />
                                         </Grid.ColumnDefinitions>
                                         <CheckBox IsChecked="{Binding Enabled}" Content="{Binding Label}" MinWidth="230" />
@@ -49,7 +50,10 @@
                                                   DisplayMemberPath="Label" SelectedValuePath="Value"
                                                   SelectedValue="{Binding Zone}"
                                                   IsEnabled="{Binding Enabled}" />
-                                        <TextBlock Grid.Column="3" Text="{Binding Hint}" Style="{StaticResource Hint}"
+                                        <TextBox Grid.Column="3" Text="{Binding Group, UpdateSourceTrigger=PropertyChanged}"
+                                                 Width="110" Margin="10,0,0,0" IsEnabled="{Binding Enabled}"
+                                                 ToolTip="Groep: widgets met dezelfde naam delen één plek en wisselen elke 10 seconden (tabs)" />
+                                        <TextBlock Grid.Column="4" Text="{Binding Hint}" Style="{StaticResource Hint}"
                                                    Margin="12,0,0,0" />
                                     </Grid>
                                 </Border>

@@ -71,7 +71,8 @@ LiveSaver.format = (() => {
       const diff = Math.round((that - today) / 86400000);
       if (diff === 0) return "Vandaag";
       if (diff === 1) return "Morgen";
-      return date.toLocaleDateString(locale, { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "");
+      const text = date.toLocaleDateString(locale, { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "");
+      return text.charAt(0).toUpperCase() + text.slice(1);
     },
   };
 })();

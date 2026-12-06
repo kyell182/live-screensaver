@@ -12,6 +12,9 @@ public sealed class PluginManifest
     public string Category { get; set; } = "Eigen";
     public string Author { get; set; } = "";
     public WidgetZone DefaultZone { get; set; } = WidgetZone.TopRight;
+
+    /// <summary>Optioneel: standaard in deze groep (wisselende tabs), bv. "Homelab".</summary>
+    public string? DefaultGroup { get; set; }
     public string Script { get; set; } = "widget.js";
     public string? Style { get; set; }
 

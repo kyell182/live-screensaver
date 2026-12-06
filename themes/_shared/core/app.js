@@ -6,6 +6,7 @@ LiveSaver.App = class App {
   constructor(root) {
     this.root = root;
     this.widgets = [];
+    this.groups = new Map(); // groepsnaam → LiveSaver.WidgetGroup
     this.bySource = new Map();
     this.pending = []; // gegevens die binnenkomen vóór de configuratie
   }
@@ -45,21 +46,36 @@ LiveSaver.App = class App {
     this.pending.splice(0).forEach(({ source, payload }) => this.onData(source, payload));
   }
 
-  addWidget({ id, zone }) {
+  addWidget({ id, zone, group }) {
     const Type = LiveSaver.widgetTypes.get(id);
     const zoneEl = this.root.querySelector(`[data-zone="${zone}"]`) || this.root.querySelector('[data-zone="center"]');
     if (!Type || !zoneEl) return;
 
     const plugin = this.plugins.get(id);
     const widget = new Type({ config: this.config, options: plugin?.options || {} });
-    widget.mount(zoneEl);
+    const target = group ? this.groupFor(group, zoneEl) : null;
+    widget.mount(target ? target.zoneElement : zoneEl);
+    target?.add(widget);
     this.widgets.push(widget);
+    if (!target) widget.el.dataset.order = this.widgets.length; // prioriteit voor de ZoneFitter
 
     const source = Type.source || plugin?.source;
     if (source) {
       if (!this.bySource.has(source)) this.bySource.set(source, []);
       this.bySource.get(source).push(widget);
     }
+  }
+
+  /** Een groep staat op de plek van zijn eerste widget; volgende leden komen erbij. */
+  groupFor(name, zoneEl) {
+    const key = name.trim().toLowerCase();
+    if (!this.groups.has(key)) {
+      const group = new LiveSaver.WidgetGroup(name.trim());
+      group.el.dataset.order = this.widgets.length + 1; // plek van zijn eerste lid
+      zoneEl.append(group.el);
+      this.groups.set(key, group);
+    }
+    return this.groups.get(key);
   }
 
   onData(source, payload) {
@@ -84,6 +100,7 @@ LiveSaver.App = class App {
       for (const widget of this.widgets) {
         try { widget.tick(now); } catch (err) { console.error(err); }
       }
+      for (const group of this.groups.values()) group.tick();
       setTimeout(run, 1000 - (Date.now() % 1000) + 5);
     };
     run();

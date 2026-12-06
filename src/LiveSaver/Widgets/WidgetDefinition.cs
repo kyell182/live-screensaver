@@ -10,4 +10,5 @@ public sealed record WidgetDefinition(
     string? Source,
     WidgetZone DefaultZone,
     bool EnabledByDefault,
-    bool NeedsSetup = false);
+    bool NeedsSetup = false,
+    string? DefaultGroup = null);

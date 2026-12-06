@@ -4,6 +4,7 @@
   "category": "Homelab",
   "author": "LiveSaver",
   "defaultZone": "TopLeft",
+  "defaultGroup": "Homelab",
   "script": "widget.js",
   "source": {
     "url": "https://api.netbird.io/api/peers",

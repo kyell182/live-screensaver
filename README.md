@@ -17,7 +17,10 @@ Elke widget zet je apart aan of uit, en het werkt op één of meerdere schermen,
 | Homelab | Apparaten online (ping), Proxmox (nodes, CPU/RAM, VM's)                   | jouw netwerk                           |
 
 Per widget kies je ook de plaats: linksboven, rechtsboven, midden, linksonder of rechtsonder.
-Past een zone niet meer op het scherm, dan vallen de widgets onderaan de lijst weg in plaats van half afgesneden te worden.
+Geef widgets dezelfde **groepsnaam** (bv. `Homelab`) en ze delen één plek als **tabs die vanzelf wisselen**
+(elke 10 seconden, met een balkje dat aftelt). Klikken kan in een schermbeveiliging immers niet.
+Past het niet, dan worden lijsten (agenda, nieuws, ...) eerst korter, langste lijst eerst, en pas daarna
+vallen widgets onderaan de lijst weg. Niets wordt half afgesneden of over de klok gelegd.
 
 ## Meerdere schermen
 
