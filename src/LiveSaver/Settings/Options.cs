@@ -2,8 +2,17 @@ using LiveSaver.Widgets;
 
 namespace LiveSaver.Settings;
 
+/// <summary>Kleuren van het instellingenvenster (niet van de schermbeveiliging zelf).</summary>
+public enum WindowTheme
+{
+    System,
+    Light,
+    Dark
+}
+
 public sealed class AppearanceOptions
 {
+    public WindowTheme WindowTheme { get; set; } = WindowTheme.System;
     public string ThemeId { get; set; } = "neon";
     public string AccentColor { get; set; } = "#00E5FF";
     public bool Use24Hour { get; set; } = true;

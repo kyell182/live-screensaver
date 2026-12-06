@@ -1,0 +1,14 @@
+<!-- Licht palet voor het instellingenvenster. Accent iets donkerder dan in het donker, voor genoeg contrast op wit. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="Bg" Color="#F3F6F9" />
+    <SolidColorBrush x:Key="Panel" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="InputBg" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="Hover" Color="#E4EEF5" />
+    <SolidColorBrush x:Key="Line" Color="#CBD6E0" />
+    <SolidColorBrush x:Key="Text" Color="#16212C" />
+    <SolidColorBrush x:Key="Muted" Color="#4F5F6E" />
+    <SolidColorBrush x:Key="Accent" Color="#00708F" />
+    <SolidColorBrush x:Key="AccentText" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="SecondaryButton" Color="#E2E9EF" />
+</ResourceDictionary>

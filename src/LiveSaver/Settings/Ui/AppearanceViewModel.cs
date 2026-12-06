@@ -1,4 +1,5 @@
 using System.Windows.Input;
+using LiveSaver.Settings.Ui.Themes;
 using LiveSaver.Web;
 
 namespace LiveSaver.Settings.Ui;
@@ -16,6 +17,19 @@ public sealed class AppearanceViewModel : ObservableObject
     }
 
     public IReadOnlyList<ThemeInfo> Themes { get; }
+    public IReadOnlyList<Choice<WindowTheme>> WindowThemes => Choices.WindowThemes;
+
+    /// <summary>Licht/donker voor dit venster; wisselt meteen.</summary>
+    public WindowTheme WindowTheme
+    {
+        get => _s.Appearance.WindowTheme;
+        set
+        {
+            _s.Appearance.WindowTheme = value;
+            ThemeManager.Apply(value);
+            OnPropertyChanged();
+        }
+    }
     public IReadOnlyList<string> AccentPresets => Choices.AccentPresets;
     public ICommand PickAccentCommand { get; }
 

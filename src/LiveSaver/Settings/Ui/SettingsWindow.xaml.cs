@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Windows;
+using LiveSaver.Settings.Ui.Themes;
 
 namespace LiveSaver.Settings.Ui;
 
@@ -10,6 +11,7 @@ public partial class SettingsWindow : Window
     public SettingsWindow(SettingsViewModel viewModel)
     {
         InitializeComponent();
+        TitleBar.Apply(this, ThemeManager.IsDark);
         _viewModel = viewModel;
         DataContext = viewModel;
 

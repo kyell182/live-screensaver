@@ -27,6 +27,9 @@ public sealed class WebBridge : IDisposable
         _hub.Published += OnPublished;
     }
 
+    /// <summary>Alle andere berichten van de pagina (bv. de editor die een nieuwe indeling meldt).</summary>
+    public event Action<JsonElement>? MessageReceived;
+
     public void Dispose()
     {
         _hub.Published -= OnPublished;
@@ -38,8 +41,9 @@ public sealed class WebBridge : IDisposable
         try
         {
             using var doc = JsonDocument.Parse(e.WebMessageAsJson);
-            if (doc.RootElement.TryGetProperty("type", out var type) && type.GetString() == "ready")
-                OnPageReady();
+            var type = doc.RootElement.TryGetProperty("type", out var t) ? t.GetString() : null;
+            if (type == "ready") OnPageReady();
+            else MessageReceived?.Invoke(doc.RootElement.Clone());
         }
         catch (Exception ex)
         {

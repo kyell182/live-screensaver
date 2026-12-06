@@ -12,4 +12,7 @@ public sealed class SaverSettings
     public NewsOptions News { get; set; } = new();
     public HostsOptions Ping { get; set; } = new();
     public ProxmoxOptions Proxmox { get; set; } = new();
+
+    /// <summary>Zelf gesleepte indelingen per soort scherm (zie <see cref="LayoutProfiles"/>).</summary>
+    public Dictionary<string, FreeLayout> FreeLayouts { get; set; } = new();
 }

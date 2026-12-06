@@ -9,7 +9,7 @@ public static class MonitorEnumerator
 
     public static IReadOnlyList<MonitorInfo> GetAll()
     {
-        var raw = new List<(string Name, PixelRect Bounds, bool Primary)>();
+        var raw = new List<(string Name, PixelRect Bounds, bool Primary, double Scale)>();
 
         EnumDisplayMonitors(IntPtr.Zero, IntPtr.Zero, (handle, _, _, _) =>
         {
@@ -18,7 +18,7 @@ public static class MonitorEnumerator
             {
                 var r = info.Monitor;
                 raw.Add((info.DeviceName, new PixelRect(r.Left, r.Top, r.Right - r.Left, r.Bottom - r.Top),
-                    (info.Flags & PrimaryFlag) != 0));
+                    (info.Flags & PrimaryFlag) != 0, ScaleOf(handle)));
             }
             return true;
         }, IntPtr.Zero);
@@ -28,9 +28,26 @@ public static class MonitorEnumerator
             .OrderByDescending(m => m.Primary)
             .ThenBy(m => m.Bounds.X)
             .ThenBy(m => m.Bounds.Y)
-            .Select((m, i) => new MonitorInfo(i, m.Name, m.Bounds, m.Primary))
+            .Select((m, i) => new MonitorInfo(i, m.Name, m.Bounds, m.Primary, m.Scale))
             .ToList();
     }
+
+    private static double ScaleOf(IntPtr monitor)
+    {
+        try
+        {
+            return GetDpiForMonitor(monitor, EffectiveDpi, out var dpiX, out _) == 0 && dpiX > 0 ? dpiX / 96.0 : 1.0;
+        }
+        catch (DllNotFoundException)
+        {
+            return 1.0; // heel oude Windows-versie
+        }
+    }
+
+    private const int EffectiveDpi = 0;
+
+    [DllImport("shcore.dll")]
+    private static extern int GetDpiForMonitor(IntPtr monitor, int dpiType, out uint dpiX, out uint dpiY);
 
     private delegate bool MonitorEnumProc(IntPtr monitor, IntPtr hdc, IntPtr rect, IntPtr data);
 

@@ -27,6 +27,17 @@ LiveSaver.ZoneFitter = class ZoneFitter {
     this.root.querySelectorAll(`.${ZoneFitter.HIDDEN}`).forEach((el) => el.classList.remove(ZoneFitter.HIDDEN));
     this.fitColumn(this.zone("topLeft"), this.zone("bottomLeft"));
     this.fitColumn(this.zone("topRight"), this.zone("bottomRight"));
+    this.root.querySelectorAll(".free-slot").forEach((slot) => this.fitSlot(slot));
+  }
+
+  /** Vrij vak (eigen indeling): lijsten inkorten tot de inhoud in het vak past. */
+  fitSlot(slot) {
+    const overflowing = () => this.visibleWidgets(slot).some((w) => w.scrollHeight > w.clientHeight + 1);
+    for (let guard = 0; guard < 200 && overflowing(); guard++) {
+      const victim = this.longestListItem([slot]);
+      if (!victim) return; // niets meer in te korten: de rest valt weg onder de rand
+      victim.classList.add(ZoneFitter.HIDDEN);
+    }
   }
 
   fitColumn(top, bottom) {
@@ -85,7 +96,9 @@ LiveSaver.ZoneFitter = class ZoneFitter {
   }
 
   visibleWidgets(zone) {
-    return [...zone.children].filter((w) => !w.hidden && !w.classList.contains(ZoneFitter.HIDDEN));
+    return [...zone.children].filter(
+      (w) => w.classList.contains("widget") && !w.hidden && !w.classList.contains(ZoneFitter.HIDDEN)
+    );
   }
 
   /** Rechthoek rond de zichtbare widgets van een zone, of null als hij leeg is. */

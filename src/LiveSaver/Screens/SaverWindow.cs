@@ -36,14 +36,9 @@ public sealed class SaverWindow : Window
     {
         try
         {
-            _webView = new WebView2 { DefaultBackgroundColor = System.Drawing.Color.Black };
+            _webView = new WebView2();
             Content = _webView;
-
-            await _webView.EnsureCoreWebView2Async(await WebViewSetup.GetEnvironmentAsync());
-            WebViewSetup.Configure(_webView.CoreWebView2);
-
-            _bridge = new WebBridge(_webView.CoreWebView2, hub, config);
-            _webView.CoreWebView2.Navigate(theme.StartUrl);
+            _bridge = await ThemePage.LoadAsync(_webView, theme, hub, config);
         }
         catch (Exception ex)
         {

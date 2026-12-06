@@ -27,6 +27,13 @@ public static class Choices
         new(MonitorLayout.Black, "Zwart scherm"),
     ];
 
+    public static IReadOnlyList<Choice<WindowTheme>> WindowThemes { get; } =
+    [
+        new(WindowTheme.System, "Zoals Windows"),
+        new(WindowTheme.Light, "Licht"),
+        new(WindowTheme.Dark, "Donker"),
+    ];
+
     public static IReadOnlyList<string> AccentPresets { get; } =
         ["#00E5FF", "#FF2E88", "#7CFF4F", "#FFB300", "#B388FF", "#FFFFFF"];
 }

@@ -24,6 +24,7 @@ public sealed class SettingsViewModel : ObservableObject
         Updates = new UpdatesViewModel(_settings);
         Widgets = CreateWidgetItems(_settings);
         Monitors = CreateMonitorItems(_settings);
+        Layouts = new LayoutsViewModel(_settings, Save);
 
         SaveCommand = new RelayCommand(Save);
         TestCommand = new RelayCommand(Test);
@@ -38,6 +39,7 @@ public sealed class SettingsViewModel : ObservableObject
     public UpdatesViewModel Updates { get; }
     public IReadOnlyList<WidgetItemViewModel> Widgets { get; }
     public IReadOnlyList<MonitorItemViewModel> Monitors { get; }
+    public LayoutsViewModel Layouts { get; }
 
     public ICommand SaveCommand { get; }
     public ICommand TestCommand { get; }

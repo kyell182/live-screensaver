@@ -22,6 +22,24 @@ Geef widgets dezelfde **groepsnaam** (bv. `Homelab`) en ze delen één plek als 
 Past het niet, dan worden lijsten (agenda, nieuws, ...) eerst korter, langste lijst eerst, en pas daarna
 vallen widgets onderaan de lijst weg. Niets wordt half afgesneden of over de klok gelegd.
 
+## Indeling bewerken (slepen)
+
+Tabblad **Schermen → Indeling bewerken → Bewerken** opent een editor met je thema op de verhoudingen
+van het echte scherm, met live gegevens:
+
+- **slepen** = verplaatsen, **hoek rechtsonder** = groter/kleiner (klikt vast op een raster van 0,5%);
+- **✕** = verwijderen, **+ Widget** (rechtsboven) = toevoegen, **Ctrl+Z** = ongedaan maken,
+  **pijltjes** = fijn schuiven (Shift = grotere stappen);
+- klok, datum en begroeting schalen mee met hun vak; lijsten (agenda, nieuws, ...) tonen zoveel
+  regels als in het vak passen;
+- widgets met dezelfde groepsnaam delen één vak (wisselende tabs).
+
+Er is een aparte indeling voor het **hoofdscherm** en voor **andere schermen**. Posities worden in procenten
+bewaard, dus dezelfde indeling werkt op 1080p, 4K en ultrawide. **Vaste hoeken** zet een scherm terug op de
+automatische indeling. Open je de editor voor het eerst, dan begint hij van de automatische indeling.
+
+In een browser kun je de editor ook proberen: `themes/neon/index.html?edit=1`.
+
 ## Meerdere schermen
 
 - Elk scherm krijgt een eigen venster, exact op de pixel (ook bij 100% + 150% schaling door elkaar).
@@ -65,6 +83,10 @@ Geef de snelkoppeling een sneltoets via Eigenschappen.
 
 > Het echte Windows-vergrendelscherm kan een programma niet vervangen. De schermbeveiliging plus
 > "aanmeldingsscherm tonen" geeft hetzelfde resultaat.
+
+## Instellingenvenster
+
+Licht, donker of **zoals Windows** (tabblad Uiterlijk → Dit venster); wisselt meteen, ook de titelbalk.
 
 ## Updates
 
@@ -211,8 +233,10 @@ src/LiveSaver/
   Install/        kopiëren naar Programs en registreren als schermbeveiliging
   Plugins/        plugin-widgets zoeken (widget.json)
   Updates/        nieuwe versie zoeken op GitHub, downloaden, controleren en installeren
+  Settings/Ui/Editor/  venster en sessie van de layout-editor
+  Settings/Ui/Themes/  licht/donker-palet en titelbalk van het instellingenvenster
 themes/
-  _shared/        loader, basis-CSS, core (app, brug, demo) en één bestand per widget
+  _shared/        loader, basis-CSS, core (app, brug, demo), editor/ en één bestand per widget
   neon/           Neon Grid-thema (Orbitron/Rajdhani, OFL-licentie)
   minimal/        zwart, dunne letters
 widgets/          voorbeeldplugins (luchtkwaliteit, aftellen)

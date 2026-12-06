@@ -5,6 +5,8 @@
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
+                <!-- Plaats 0 = kleurenpalet; ThemeManager vervangt dit door Light/Dark. -->
+                <ResourceDictionary Source="Settings/Ui/Themes/Dark.xaml" />
                 <ResourceDictionary Source="Settings/Ui/SettingsStyles.xaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>

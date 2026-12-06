@@ -57,6 +57,22 @@ LiveSaver.Demo = class Demo {
       })),
       monitor: { index: 0, isPrimary: true, layout },
       demo: true,
+      edit: this.params.has("edit") ? this.editConfig() : null,
+    };
+  }
+
+  /** ?edit=1 → de editor uitproberen in de browser. */
+  editConfig() {
+    const ids = Object.keys(Demo.DEFAULT_ZONES).concat(this.pluginIds);
+    return {
+      profile: "primary",
+      startFromAutomatic: true,
+      available: ids.map((id) => ({
+        id,
+        label: LiveSaver.widgetTypes.get(id)?.title || id,
+        category: this.pluginIds.includes(id) ? "Plugins" : "Widgets",
+        group: this.group.ids.includes(id) ? this.group.name : null,
+      })),
     };
   }
 

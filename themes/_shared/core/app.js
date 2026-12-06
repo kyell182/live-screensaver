@@ -1,6 +1,7 @@
 /*
  * De pagina-app: bouwt de widgets op volgens de configuratie en verdeelt binnenkomende gegevens.
  * Een thema levert enkel HTML met zones: <div class="zone" data-zone="topLeft"></div> enz.
+ * Heeft een widget een "rect" (eigen indeling), dan komt hij in een vrij geplaatst vak.
  */
 LiveSaver.App = class App {
   constructor(root) {
@@ -8,6 +9,7 @@ LiveSaver.App = class App {
     this.widgets = [];
     this.groups = new Map(); // groepsnaam → LiveSaver.WidgetGroup
     this.bySource = new Map();
+    this.lastData = new Map(); // bron → laatste gegevens (voor opnieuw opbouwen in de editor)
     this.pending = []; // gegevens die binnenkomen vóór de configuratie
   }
 
@@ -30,31 +32,42 @@ LiveSaver.App = class App {
     await this.plugins.loadAll();
 
     this.config = config; // vanaf nu komen gegevens rechtstreeks binnen
-    for (const placement of config.widgets) this.addWidget(placement);
-    this.markEmptyZones();
-    const fitter = new LiveSaver.ZoneFitter(this.root);
-    fitter.start();
-    // Widgets die van grootte veranderen, vragen een nieuwe pasbeurt (max. één per frame).
-    let queued = false;
-    LiveSaver.requestFit = () => {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(() => { queued = false; fitter.fitAll(); });
-    };
+    this.render(config.widgets);
+    this.startFitter();
 
     if (config.burnInProtection) new LiveSaver.BurnInShifter(this.root).start();
     this.pending.splice(0).forEach(({ source, payload }) => this.onData(source, payload));
+    if (config.edit) new LiveSaver.LayoutEditor(this, config.edit).start();
   }
 
-  addWidget({ id, zone, group }) {
+  /** (Her)bouwt alle widgets. De editor gebruikt dit na toevoegen, verwijderen of ongedaan maken. */
+  render(placements) {
+    this.clear();
+    for (const placement of placements) this.addWidget(placement);
+    this.markEmptyZones();
+    for (const [source, payload] of this.lastData) this.dispatch(source, payload);
+    LiveSaver.requestFit?.();
+  }
+
+  clear() {
+    this.widgets = [];
+    this.groups.clear();
+    this.bySource.clear();
+    this.root.querySelectorAll("[data-zone]").forEach((zone) => zone.replaceChildren());
+    this.root.querySelectorAll(".free-slot").forEach((slot) => slot.remove());
+  }
+
+  addWidget({ id, zone, group, rect }) {
     const Type = LiveSaver.widgetTypes.get(id);
     const zoneEl = this.root.querySelector(`[data-zone="${zone}"]`) || this.root.querySelector('[data-zone="center"]');
-    if (!Type || !zoneEl) return;
+    if (!Type || (!zoneEl && !rect)) return;
+
+    const container = () => (rect ? LiveSaver.FreeSlot.create(this.root, rect) : zoneEl);
+    const target = group ? this.groupFor(group, container) : null;
 
     const plugin = this.plugins.get(id);
     const widget = new Type({ config: this.config, options: plugin?.options || {} });
-    const target = group ? this.groupFor(group, zoneEl) : null;
-    widget.mount(target ? target.zoneElement : zoneEl);
+    widget.mount(target ? target.zoneElement : container());
     target?.add(widget);
     this.widgets.push(widget);
     if (!target) widget.el.dataset.order = this.widgets.length; // prioriteit voor de ZoneFitter
@@ -67,12 +80,12 @@ LiveSaver.App = class App {
   }
 
   /** Een groep staat op de plek van zijn eerste widget; volgende leden komen erbij. */
-  groupFor(name, zoneEl) {
+  groupFor(name, makeContainer) {
     const key = name.trim().toLowerCase();
     if (!this.groups.has(key)) {
       const group = new LiveSaver.WidgetGroup(name.trim());
       group.el.dataset.order = this.widgets.length + 1; // plek van zijn eerste lid
-      zoneEl.append(group.el);
+      makeContainer().append(group.el);
       this.groups.set(key, group);
     }
     return this.groups.get(key);
@@ -83,6 +96,12 @@ LiveSaver.App = class App {
       this.pending.push({ source, payload });
       return;
     }
+    this.lastData.set(source, payload);
+    this.dispatch(source, payload);
+    LiveSaver.requestFit?.();
+  }
+
+  dispatch(source, payload) {
     for (const widget of this.bySource.get(source) || []) {
       try {
         widget.update(payload);
@@ -90,7 +109,18 @@ LiveSaver.App = class App {
         console.error(`Widget ${widget.constructor.id} faalde`, err);
       }
     }
-    LiveSaver.requestFit?.();
+  }
+
+  startFitter() {
+    const fitter = new LiveSaver.ZoneFitter(this.root);
+    fitter.start();
+    // Widgets die van grootte veranderen, vragen een nieuwe pasbeurt (max. één per frame).
+    let queued = false;
+    LiveSaver.requestFit = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; fitter.fitAll(); });
+    };
   }
 
   /** Elke seconde, precies op de seconde. */

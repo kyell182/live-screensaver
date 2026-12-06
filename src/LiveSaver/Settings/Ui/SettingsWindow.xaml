@@ -3,13 +3,18 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ui="clr-namespace:LiveSaver.Settings.Ui"
         Title="LiveSaver – instellingen"
-        Width="860" Height="680" MinWidth="720" MinHeight="520"
+        Width="960" Height="760" MinWidth="780" MinHeight="560"
         WindowStartupLocation="CenterScreen"
-        Background="{StaticResource Bg}"
-        Foreground="{StaticResource Text}"
-        FontFamily="Segoe UI" FontSize="13">
+        Background="{DynamicResource Bg}"
+        Foreground="{DynamicResource Text}"
+        FontFamily="Segoe UI" FontSize="14"
+        TextOptions.TextFormattingMode="Display">
 
-    <Grid Margin="24,18,24,18">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="Visible" />
+    </Window.Resources>
+
+    <Grid Margin="28,20,28,20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
@@ -18,223 +23,303 @@
 
         <!-- Kop -->
         <StackPanel>
-            <TextBlock Text="LIVESAVER" FontSize="26" FontWeight="Bold" Foreground="{StaticResource Accent}" />
+            <TextBlock Text="LIVESAVER" FontSize="28" FontWeight="Bold" Foreground="{DynamicResource Accent}" />
             <TextBlock Text="Live schermbeveiliging met widgets – zet aan wat je wilt zien." Style="{StaticResource Hint}" />
         </StackPanel>
 
-        <TabControl Grid.Row="1" Margin="0,12,0,12">
+        <TabControl Grid.Row="1" Margin="0,10,0,12">
 
             <!-- WIDGETS -->
             <TabItem Header="Widgets">
-                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,8,0,0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,12,0,0">
                     <StackPanel>
-                    <TextBlock Style="{StaticResource Hint}"
-                               Text="Plaats = hoek op het scherm. Groep = geef widgets dezelfde naam (bv. Homelab) om ze één plek te laten delen; ze wisselen dan elke 10 seconden als tabs. Eigen widgets verschijnen hier na herstarten van dit venster." />
-                    <ItemsControl ItemsSource="{Binding Widgets}" Grid.IsSharedSizeScope="True">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate DataType="{x:Type ui:WidgetItemViewModel}">
-                                <Border BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Padding="4,6">
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto" SharedSizeGroup="Name" />
-                                            <ColumnDefinition Width="Auto" SharedSizeGroup="Cat" />
-                                            <ColumnDefinition Width="Auto" SharedSizeGroup="Zone" />
-                                            <ColumnDefinition Width="Auto" SharedSizeGroup="Group" />
-                                            <ColumnDefinition Width="*" />
-                                        </Grid.ColumnDefinitions>
-                                        <CheckBox IsChecked="{Binding Enabled}" Content="{Binding Label}" MinWidth="230" />
-                                        <TextBlock Grid.Column="1" Text="{Binding Category}" Foreground="{StaticResource Muted}"
-                                                   Margin="12,0" MinWidth="80" />
-                                        <ComboBox Grid.Column="2" Margin="0"
-                                                  ItemsSource="{x:Static ui:Choices.Zones}"
-                                                  DisplayMemberPath="Label" SelectedValuePath="Value"
-                                                  SelectedValue="{Binding Zone}"
-                                                  IsEnabled="{Binding Enabled}" />
-                                        <TextBox Grid.Column="3" Text="{Binding Group, UpdateSourceTrigger=PropertyChanged}"
-                                                 Width="110" Margin="10,0,0,0" IsEnabled="{Binding Enabled}"
-                                                 ToolTip="Groep: widgets met dezelfde naam delen één plek en wisselen elke 10 seconden (tabs)" />
-                                        <TextBlock Grid.Column="4" Text="{Binding Hint}" Style="{StaticResource Hint}"
-                                                   Margin="12,0,0,0" />
-                                    </Grid>
-                                </Border>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
+                        <TextBlock Style="{StaticResource Hint}" Margin="0,0,0,10"
+                                   Text="Plaats = hoek op het scherm (of sleep ze vrij met Indeling bewerken, tabblad Schermen). Groep = zelfde naam (bv. Homelab) → één plek, wisselt elke 10 seconden als tabs." />
+                        <Border Style="{StaticResource Card}" Padding="14,4,14,4">
+                            <ItemsControl ItemsSource="{Binding Widgets}" Grid.IsSharedSizeScope="True">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate DataType="{x:Type ui:WidgetItemViewModel}">
+                                        <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="2,7">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" SharedSizeGroup="Name" />
+                                                    <ColumnDefinition Width="Auto" SharedSizeGroup="Cat" />
+                                                    <ColumnDefinition Width="Auto" SharedSizeGroup="Zone" />
+                                                    <ColumnDefinition Width="Auto" SharedSizeGroup="Group" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <CheckBox IsChecked="{Binding Enabled}" Content="{Binding Label}" MinWidth="240" Margin="0" />
+                                                <TextBlock Grid.Column="1" Text="{Binding Category}" Foreground="{DynamicResource Muted}"
+                                                           Margin="12,0" MinWidth="80" />
+                                                <ComboBox Grid.Column="2" Margin="0"
+                                                          ItemsSource="{x:Static ui:Choices.Zones}"
+                                                          DisplayMemberPath="Label" SelectedValuePath="Value"
+                                                          SelectedValue="{Binding Zone}"
+                                                          IsEnabled="{Binding Enabled}" />
+                                                <TextBox Grid.Column="3" Text="{Binding Group, UpdateSourceTrigger=PropertyChanged}"
+                                                         Width="120" Margin="10,0,0,0" IsEnabled="{Binding Enabled}"
+                                                         ToolTip="Groep: widgets met dezelfde naam delen één plek en wisselen elke 10 seconden (tabs)" />
+                                                <TextBlock Grid.Column="4" Text="{Binding Hint}" Style="{StaticResource Hint}"
+                                                           Margin="12,0,0,0" VerticalAlignment="Center" />
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Border>
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
 
             <!-- UITERLIJK -->
             <TabItem Header="Uiterlijk" DataContext="{Binding Appearance}">
-                <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <StackPanel MaxWidth="560" HorizontalAlignment="Left">
-                        <TextBlock Text="Thema" Style="{StaticResource Heading}" />
-                        <ComboBox ItemsSource="{Binding Themes}" SelectedValuePath="Id"
-                                  SelectedValue="{Binding ThemeId}" HorizontalAlignment="Left" MinWidth="260" />
-                        <TextBlock Style="{StaticResource Hint}"
-                                   Text="Eigen thema's: kopieer een themamap naar je themamap (knop onderaan het tabblad Schermbeveiliging)." />
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,12,0,0">
+                    <StackPanel MaxWidth="640" HorizontalAlignment="Left">
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="Dit venster" Style="{StaticResource Heading}" />
+                                <ComboBox ItemsSource="{Binding WindowThemes}" DisplayMemberPath="Label" SelectedValuePath="Value"
+                                          SelectedValue="{Binding WindowTheme}" HorizontalAlignment="Left" MinWidth="220" />
+                                <TextBlock Style="{StaticResource Hint}" Text="Licht of donker voor het instellingenvenster; 'Zoals Windows' wisselt mee met je Windows-instelling." />
+                            </StackPanel>
+                        </Border>
 
-                        <TextBlock Text="Accentkleur" Style="{StaticResource Heading}" />
-                        <StackPanel Orientation="Horizontal">
-                            <ItemsControl ItemsSource="{Binding AccentPresets}">
-                                <ItemsControl.ItemsPanel>
-                                    <ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate>
-                                </ItemsControl.ItemsPanel>
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <Button Style="{StaticResource Swatch}" Background="{Binding}" ToolTip="{Binding}"
-                                                Command="{Binding DataContext.PickAccentCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                CommandParameter="{Binding}" />
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                            <TextBox Text="{Binding Accent, UpdateSourceTrigger=PropertyChanged}" Width="100" Margin="8,0,0,0" />
-                        </StackPanel>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="Thema van de schermbeveiliging" Style="{StaticResource Heading}" />
+                                <ComboBox ItemsSource="{Binding Themes}" SelectedValuePath="Id"
+                                          SelectedValue="{Binding ThemeId}" HorizontalAlignment="Left" MinWidth="260" />
+                                <TextBlock Text="Accentkleur" Style="{StaticResource Heading}" />
+                                <StackPanel Orientation="Horizontal">
+                                    <ItemsControl ItemsSource="{Binding AccentPresets}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Button Style="{StaticResource Swatch}" Background="{Binding}" ToolTip="{Binding}"
+                                                        Command="{Binding DataContext.PickAccentCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                        CommandParameter="{Binding}" />
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                    <TextBox Text="{Binding Accent, UpdateSourceTrigger=PropertyChanged}" Width="110" Margin="8,0,0,0" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
 
-                        <TextBlock Text="Klok" Style="{StaticResource Heading}" />
-                        <CheckBox Content="24-uursnotatie" IsChecked="{Binding Use24Hour}" />
-                        <CheckBox Content="Seconden tonen" IsChecked="{Binding ShowSeconds}" />
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="Klok en teksten" Style="{StaticResource Heading}" />
+                                <CheckBox Content="24-uursnotatie" IsChecked="{Binding Use24Hour}" />
+                                <CheckBox Content="Seconden tonen" IsChecked="{Binding ShowSeconds}" />
+                                <TextBlock Text="Je naam (voor de begroeting)" Style="{StaticResource Hint}" Margin="0,10,0,2" />
+                                <TextBox Text="{Binding UserName}" />
+                                <TextBlock Text="Eigen bericht (bv. &quot;Terug om 14u&quot;)" Style="{StaticResource Hint}" Margin="0,4,0,2" />
+                                <TextBox Text="{Binding Message}" />
+                            </StackPanel>
+                        </Border>
 
-                        <TextBlock Text="Teksten" Style="{StaticResource Heading}" />
-                        <TextBlock Text="Je naam (voor de begroeting)" Style="{StaticResource Hint}" />
-                        <TextBox Text="{Binding UserName}" />
-                        <TextBlock Text="Eigen bericht (bv. &quot;Terug om 14u&quot;)" Style="{StaticResource Hint}" />
-                        <TextBox Text="{Binding Message}" />
-
-                        <TextBlock Text="Gedrag" Style="{StaticResource Heading}" />
-                        <CheckBox Content="Inbrandbescherming (inhoud schuift af en toe een paar pixels)"
-                                  IsChecked="{Binding BurnInProtection}" />
-                        <TextBlock Text="Muisbeweging (pixels) voor de schermbeveiliging stopt" Style="{StaticResource Hint}" />
-                        <TextBox Text="{Binding MouseMoveThreshold}" Width="80" HorizontalAlignment="Left" />
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="Gedrag" Style="{StaticResource Heading}" />
+                                <CheckBox Content="Inbrandbescherming (inhoud schuift af en toe een paar pixels)"
+                                          IsChecked="{Binding BurnInProtection}" />
+                                <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                    <TextBlock Text="Muisbeweging voor de schermbeveiliging stopt (pixels):" Style="{StaticResource Label}" />
+                                    <TextBox Text="{Binding MouseMoveThreshold}" Width="70" Margin="0" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
 
             <!-- SCHERMEN -->
             <TabItem Header="Schermen">
-                <StackPanel MaxWidth="620" HorizontalAlignment="Left">
-                    <TextBlock Text="Wat toont elk scherm?" Style="{StaticResource Heading}" />
-                    <TextBlock Style="{StaticResource Hint}"
-                               Text="Elk aangesloten scherm krijgt een eigen venster. De gegevens worden maar één keer opgehaald en naar alle schermen gestuurd. Schermen die je later aansluit, krijgen: hoofdscherm = Volledig, andere = Minimaal." />
-                    <ItemsControl ItemsSource="{Binding Monitors}" Margin="0,8,0,0">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate DataType="{x:Type ui:MonitorItemViewModel}">
-                                <Grid Margin="0,4">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="300" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Text="{Binding Name}" />
-                                    <ComboBox Grid.Column="1" ItemsSource="{x:Static ui:Choices.Layouts}"
-                                              DisplayMemberPath="Label" SelectedValuePath="Value"
-                                              SelectedValue="{Binding Layout}" />
-                                </Grid>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                </StackPanel>
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,12,0,0">
+                    <StackPanel MaxWidth="700" HorizontalAlignment="Left">
+                        <Border Style="{StaticResource Card}" DataContext="{Binding Layouts}">
+                            <StackPanel>
+                                <TextBlock Text="Indeling bewerken" Style="{StaticResource Heading}" />
+                                <TextBlock Style="{StaticResource Hint}"
+                                           Text="Sleep widgets zelf waar je ze wilt en maak ze groter of kleiner, met live gegevens. Elk soort scherm heeft een eigen indeling. Zonder eigen indeling gebruikt LiveSaver de vaste hoeken uit het tabblad Widgets." />
+                                <ItemsControl ItemsSource="{Binding Profiles}" Margin="0,6,0,0">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate DataType="{x:Type ui:LayoutProfileViewModel}">
+                                            <Grid Margin="0,5">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="200" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                                                <TextBlock Grid.Column="1" Text="{Binding State}" Foreground="{DynamicResource Muted}" />
+                                                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                                                    <Button Content="Bewerken" Command="{Binding EditCommand}" />
+                                                    <Button Content="Vaste hoeken" Command="{Binding ResetCommand}"
+                                                            Style="{StaticResource SecondaryButton}"
+                                                            Visibility="{Binding HasCustomLayout, Converter={StaticResource Visible}}" />
+                                                </StackPanel>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="Wat toont elk scherm?" Style="{StaticResource Heading}" />
+                                <TextBlock Style="{StaticResource Hint}"
+                                           Text="Elk aangesloten scherm krijgt een eigen venster; gegevens worden maar één keer opgehaald. 'Zwart scherm' gaat altijd voor. De andere keuzes gelden alleen zolang dat soort scherm geen eigen indeling heeft." />
+                                <ItemsControl ItemsSource="{Binding Monitors}" Margin="0,6,0,0">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate DataType="{x:Type ui:MonitorItemViewModel}">
+                                            <Grid Margin="0,4">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="320" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Text="{Binding Name}" />
+                                                <ComboBox Grid.Column="1" ItemsSource="{x:Static ui:Choices.Layouts}"
+                                                          DisplayMemberPath="Label" SelectedValuePath="Value"
+                                                          SelectedValue="{Binding Layout}" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
             </TabItem>
 
             <!-- BRONNEN -->
             <TabItem Header="Bronnen" DataContext="{Binding Sources}">
-                <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <StackPanel MaxWidth="620" HorizontalAlignment="Left">
-                        <TextBlock Text="Weer" Style="{StaticResource Heading}" />
-                        <TextBlock Text="Plaats (via Open-Meteo, gratis, geen account nodig)" Style="{StaticResource Hint}" />
-                        <TextBox Text="{Binding City}" />
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,12,0,0">
+                    <StackPanel MaxWidth="700" HorizontalAlignment="Left">
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="Weer" Style="{StaticResource Heading}" />
+                                <TextBlock Text="Plaats (via Open-Meteo, gratis, geen account nodig)" Style="{StaticResource Hint}" />
+                                <TextBox Text="{Binding City}" />
+                            </StackPanel>
+                        </Border>
 
-                        <TextBlock Text="Agenda" Style="{StaticResource Heading}" />
-                        <TextBlock Style="{StaticResource Hint}"
-                                   Text="Eén iCal-link per regel. Google Agenda: Instellingen → je agenda → 'Geheim adres in iCal-indeling'. Outlook: Agenda delen → ICS-link." />
-                        <TextBox Text="{Binding IcsUrls}" AcceptsReturn="True" Height="70" TextWrapping="NoWrap"
-                                 VerticalScrollBarVisibility="Auto" />
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="Aantal dagen vooruit:" Margin="0,0,8,0" />
-                            <TextBox Text="{Binding DaysAhead}" Width="60" />
-                        </StackPanel>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="Agenda" Style="{StaticResource Heading}" />
+                                <TextBlock Style="{StaticResource Hint}"
+                                           Text="Eén iCal-link per regel. Google Agenda: Instellingen → je agenda → 'Geheim adres in iCal-indeling'. Outlook: Agenda delen → ICS-link." />
+                                <TextBox Text="{Binding IcsUrls}" AcceptsReturn="True" Height="80" TextWrapping="NoWrap"
+                                         VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" />
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Aantal dagen vooruit:" Style="{StaticResource Label}" />
+                                    <TextBox Text="{Binding DaysAhead}" Width="70" Margin="0" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
 
-                        <TextBlock Text="Nieuws" Style="{StaticResource Heading}" />
-                        <TextBlock Text="RSS- of Atom-link (bv. van je favoriete nieuwssite)" Style="{StaticResource Hint}" />
-                        <TextBox Text="{Binding FeedUrl}" />
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="Nieuws" Style="{StaticResource Heading}" />
+                                <TextBlock Text="RSS- of Atom-link (bv. van je favoriete nieuwssite)" Style="{StaticResource Hint}" />
+                                <TextBox Text="{Binding FeedUrl}" />
+                            </StackPanel>
+                        </Border>
 
-                        <TextBlock Text="Apparaten (ping)" Style="{StaticResource Heading}" />
-                        <TextBlock Text="Eén per regel als Naam=adres, bv. Proxmox=192.168.1.10 of Router=192.168.1.1"
-                                   Style="{StaticResource Hint}" />
-                        <TextBox Text="{Binding Hosts}" AcceptsReturn="True" Height="90" TextWrapping="NoWrap"
-                                 VerticalScrollBarVisibility="Auto" />
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="Apparaten (ping)" Style="{StaticResource Heading}" />
+                                <TextBlock Text="Eén per regel als Naam=adres, bv. Proxmox=192.168.1.10, Router=192.168.1.1 of een Tailscale-naam."
+                                           Style="{StaticResource Hint}" />
+                                <TextBox Text="{Binding Hosts}" AcceptsReturn="True" Height="100" TextWrapping="NoWrap"
+                                         VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" />
+                            </StackPanel>
+                        </Border>
 
-                        <TextBlock Text="Proxmox" Style="{StaticResource Heading}" />
-                        <TextBlock Text="Adres, bv. https://192.168.1.10:8006" Style="{StaticResource Hint}" />
-                        <TextBox Text="{Binding ProxmoxUrl}" />
-                        <TextBlock Text="Token-ID, bv. root@pam!livesaver (Datacenter → Permissions → API Tokens; rol PVEAuditor volstaat)"
-                                   Style="{StaticResource Hint}" />
-                        <TextBox Text="{Binding ProxmoxTokenId}" />
-                        <TextBlock Text="Token-geheim (wordt versleuteld bewaard)" Style="{StaticResource Hint}" />
-                        <PasswordBox x:Name="ProxmoxSecretBox" />
-                        <CheckBox Content="Zelfondertekend certificaat toestaan" IsChecked="{Binding ProxmoxIgnoreCertificate}" />
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="Proxmox" Style="{StaticResource Heading}" />
+                                <TextBlock Text="Adres, bv. https://192.168.1.10:8006" Style="{StaticResource Hint}" />
+                                <TextBox Text="{Binding ProxmoxUrl}" />
+                                <TextBlock Text="Token-ID, bv. root@pam!livesaver (Datacenter → Permissions → API Tokens; rol PVEAuditor volstaat)"
+                                           Style="{StaticResource Hint}" />
+                                <TextBox Text="{Binding ProxmoxTokenId}" />
+                                <TextBlock Text="Token-geheim (wordt versleuteld bewaard)" Style="{StaticResource Hint}" />
+                                <PasswordBox x:Name="ProxmoxSecretBox" />
+                                <CheckBox Content="Zelfondertekend certificaat toestaan" IsChecked="{Binding ProxmoxIgnoreCertificate}" />
+                            </StackPanel>
+                        </Border>
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
 
             <!-- SCHERMBEVEILIGING -->
-            <TabItem Header="Schermbeveiliging" DataContext="{Binding Screensaver}">
-                <StackPanel MaxWidth="620" HorizontalAlignment="Left">
-                    <TextBlock Text="Instellen in Windows" Style="{StaticResource Heading}" />
-                    <TextBlock Style="{StaticResource Hint}">
-                        <Run Text="LiveSaver wordt (zonder beheerdersrechten) gekopieerd naar" />
-                        <Run Text="{Binding InstallFolder, Mode=OneWay}" Foreground="{StaticResource Text}" />
-                        <Run Text="en ingesteld als schermbeveiliging voor jouw account. Doe dit op elke pc waar je het wilt." />
-                    </TextBlock>
-                    <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
-                        <TextBlock Text="Starten na (minuten):" Margin="0,0,8,0" />
-                        <TextBox Text="{Binding TimeoutMinutes}" Width="60" />
-                    </StackPanel>
-                    <CheckBox Content="Bij hervatten aanmeldingsscherm tonen (vergrendelen)" IsChecked="{Binding LockOnResume}" />
-                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                        <Button Content="Installeren en instellen" Command="{Binding ApplyCommand}" Margin="0" />
-                        <Button Content="Uitschakelen" Command="{Binding DisableCommand}" Style="{StaticResource SecondaryButton}" />
-                    </StackPanel>
-                    <TextBlock Text="{Binding Status}" Foreground="{StaticResource Accent}" Margin="0,10,0,0" />
+            <TabItem Header="Schermbeveiliging">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,12,0,0">
+                    <StackPanel MaxWidth="700" HorizontalAlignment="Left">
+                        <Border Style="{StaticResource Card}" DataContext="{Binding Screensaver}">
+                            <StackPanel>
+                                <TextBlock Text="Instellen in Windows" Style="{StaticResource Heading}" />
+                                <TextBlock Style="{StaticResource Hint}">
+                                    <Run Text="LiveSaver wordt (zonder beheerdersrechten) gekopieerd naar" />
+                                    <Run Text="{Binding InstallFolder, Mode=OneWay}" Foreground="{DynamicResource Text}" />
+                                    <Run Text="en ingesteld als schermbeveiliging voor jouw account. Doe dit op elke pc waar je het wilt." />
+                                </TextBlock>
+                                <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                    <TextBlock Text="Starten na (minuten):" Style="{StaticResource Label}" />
+                                    <TextBox Text="{Binding TimeoutMinutes}" Width="70" Margin="0" />
+                                </StackPanel>
+                                <CheckBox Content="Bij hervatten aanmeldingsscherm tonen (vergrendelen)" IsChecked="{Binding LockOnResume}" />
+                                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                    <Button Content="Installeren en instellen" Command="{Binding ApplyCommand}" Margin="0" />
+                                    <Button Content="Uitschakelen" Command="{Binding DisableCommand}" Style="{StaticResource SecondaryButton}" />
+                                </StackPanel>
+                                <TextBlock Text="{Binding Status}" Foreground="{DynamicResource Accent}" Margin="0,10,0,0" />
+                            </StackPanel>
+                        </Border>
 
-                    <TextBlock Text="Updates" Style="{StaticResource Heading}" />
-                    <StackPanel DataContext="{Binding DataContext.Updates, RelativeSource={RelativeSource AncestorType=Window}}">
-                        <TextBlock Text="{Binding CurrentVersion}" />
-                        <CheckBox Content="Automatisch bijwerken (één keer per dag, via GitHub)" IsChecked="{Binding AutoUpdate}" />
-                        <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
-                            <Button Content="Nu controleren" Command="{Binding CheckCommand}" Margin="0"
-                                    Style="{StaticResource SecondaryButton}" />
-                            <Button Content="{Binding InstallLabel}" Command="{Binding InstallCommand}">
-                                <Button.Visibility>
-                                    <Binding Path="IsUpdateAvailable">
-                                        <Binding.Converter>
-                                            <BooleanToVisibilityConverter />
-                                        </Binding.Converter>
-                                    </Binding>
-                                </Button.Visibility>
-                            </Button>
-                        </StackPanel>
-                        <TextBlock Text="{Binding Status}" Foreground="{StaticResource Accent}" Margin="0,8,0,0" />
-                    </StackPanel>
+                        <Border Style="{StaticResource Card}" DataContext="{Binding Updates}">
+                            <StackPanel>
+                                <TextBlock Text="Updates" Style="{StaticResource Heading}" />
+                                <TextBlock Text="{Binding CurrentVersion}" Foreground="{DynamicResource Text}" />
+                                <CheckBox Content="Automatisch bijwerken (bij het starten van de schermbeveiliging, max. één keer per dag)"
+                                          IsChecked="{Binding AutoUpdate}" />
+                                <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                    <Button Content="Nu controleren" Command="{Binding CheckCommand}" Margin="0"
+                                            Style="{StaticResource SecondaryButton}" />
+                                    <Button Content="{Binding InstallLabel}" Command="{Binding InstallCommand}"
+                                            Visibility="{Binding IsUpdateAvailable, Converter={StaticResource Visible}}" />
+                                </StackPanel>
+                                <TextBlock Text="{Binding Status}" Foreground="{DynamicResource Accent}" Margin="0,8,0,0" />
+                            </StackPanel>
+                        </Border>
 
-                    <TextBlock Text="Handig" Style="{StaticResource Heading}" />
-                    <TextBlock Style="{StaticResource Hint}"
-                               Text="Snelkoppeling met als doel &quot;LiveSaver.scr /lock&quot; = meteen je live scherm tonen en daarna vergrendelen (een Win+L met widgets). Zet ze op je taakbalk of geef ze een sneltoets." />
-                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
-                        <Button Content="Map eigen thema's" Margin="0"
-                                Command="{Binding DataContext.OpenThemesFolderCommand, RelativeSource={RelativeSource AncestorType=Window}}"
-                                Style="{StaticResource SecondaryButton}" />
-                        <Button Content="Map eigen widgets" Style="{StaticResource SecondaryButton}"
-                                Command="{Binding DataContext.OpenWidgetsFolderCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
-                        <Button Content="Logbestand" Style="{StaticResource SecondaryButton}"
-                                Command="{Binding DataContext.OpenLogCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="Handig" Style="{StaticResource Heading}" />
+                                <TextBlock Style="{StaticResource Hint}"
+                                           Text="Snelkoppeling met als doel &quot;LiveSaver.scr /lock&quot; = meteen je live scherm tonen en daarna vergrendelen (een Win+L met widgets). Zet ze op je taakbalk of geef ze een sneltoets." />
+                                <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                    <Button Content="Map eigen thema's" Margin="0" Command="{Binding OpenThemesFolderCommand}"
+                                            Style="{StaticResource SecondaryButton}" />
+                                    <Button Content="Map eigen widgets" Command="{Binding OpenWidgetsFolderCommand}"
+                                            Style="{StaticResource SecondaryButton}" />
+                                    <Button Content="Logbestand" Command="{Binding OpenLogCommand}"
+                                            Style="{StaticResource SecondaryButton}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
                     </StackPanel>
-                </StackPanel>
+                </ScrollViewer>
             </TabItem>
         </TabControl>
 
         <!-- Onderbalk -->
         <DockPanel Grid.Row="2" LastChildFill="False">
-            <TextBlock DockPanel.Dock="Left" Text="{Binding SaveStatus}" Foreground="{StaticResource Muted}" />
+            <TextBlock DockPanel.Dock="Left" Text="{Binding SaveStatus}" Foreground="{DynamicResource Muted}" />
             <Button DockPanel.Dock="Right" Content="Opslaan" Command="{Binding SaveCommand}" />
             <Button DockPanel.Dock="Right" Content="Nu testen" Command="{Binding TestCommand}"
                     Style="{StaticResource SecondaryButton}" />
