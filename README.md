@@ -81,6 +81,16 @@ Een update die bezig is met bestanden vervangen, werkt altijd af, ook als je net
 
 Opties in `widget.json`: `"onlineFirst"` (online bovenaan) en `"hideOffline"` (offline apparaten verbergen).
 
+## NetBird-widget
+
+1. Maak een token in het NetBird-dashboard: **Users → Me → Create Token** (persoonlijk token), of beter
+   een aparte *service user* met alleen leesrechten.
+2. Kopieer de map `widgets\netbird` naar `%AppData%\LiveSaver\widgets\netbird`.
+3. Vervang in `widget.json` de tekst `VUL-HIER-JE-NETBIRD-TOKEN-IN` door je token.
+   Eigen NetBird-server? Vervang dan ook `https://api.netbird.io` door het adres van je beheerserver
+   (bij sommige installaties met poort `:33073`).
+4. Zet **NetBird-peers** aan in het tabblad Widgets.
+
 ## Eigen thema maken
 
 Een thema is gewoon een map met HTML/CSS:
@@ -167,7 +177,7 @@ Beschikbare hulpjes: `LiveSaver.dom.h()`, `LiveSaver.format` (bytes, tijd, datum
 **Testen zonder installeren:** zet je map in `widgets/` van dit project en open
 `themes/neon/index.html?plugins=mijn-widget` in Chrome of Edge.
 
-Voorbeelden in [`widgets/`](widgets): **tailscale** en **luchtkwaliteit** (met databron) en
+Voorbeelden in [`widgets/`](widgets): **tailscale**, **netbird** en **luchtkwaliteit** (met databron) en
 **aftellen** (zonder databron, instelbaar via `options`).
 
 Zet geheimen (tokens, API-sleutels) altijd in je **eigen** kopie onder `%AppData%`, niet in de

@@ -1,0 +1,20 @@
+{
+  "id": "netbird",
+  "label": "NetBird-peers",
+  "category": "Homelab",
+  "author": "LiveSaver",
+  "defaultZone": "TopLeft",
+  "script": "widget.js",
+  "source": {
+    "url": "https://api.netbird.io/api/peers",
+    "intervalSeconds": 60,
+    "headers": {
+      "Authorization": "Token VUL-HIER-JE-NETBIRD-TOKEN-IN",
+      "Accept": "application/json"
+    }
+  },
+  "options": {
+    "onlineFirst": true,
+    "hideOffline": false
+  }
+}

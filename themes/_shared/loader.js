@@ -14,6 +14,7 @@
     "core/gauge.js",
     "core/widget.js",
     "core/gauge-widget.js",
+    "core/device-list.js",
     "widgets/clock.js",
     "widgets/date.js",
     "widgets/greeting.js",

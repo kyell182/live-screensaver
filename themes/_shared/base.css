@@ -224,6 +224,9 @@ html, body {
 .host__ms { color: var(--muted); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
 .host--down .host__ms { color: var(--danger); }
 
+.devices__summary { font-size: 0.8rem; color: var(--accent); margin-bottom: 0.3rem; }
+.devices__os { margin-left: 0.5em; font-size: 0.7rem; color: var(--muted); }
+
 .pve-node { margin-bottom: 0.5rem; }
 .pve-node--down { opacity: 0.6; }
 .pve-node__bars { display: grid; grid-template-columns: auto 1fr; gap: 0 0.6rem; align-items: center; }

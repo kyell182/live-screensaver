@@ -1,9 +1,7 @@
 /*
  * Tailscale: welke apparaten in je tailnet online zijn.
  * Gegevens: GET https://api.tailscale.com/api/v2/tailnet/-/devices (zie widget.json).
- *
- * options.onlineFirst  – online apparaten bovenaan (standaard aan)
- * options.hideOffline  – offline apparaten niet tonen
+ * Opties: "onlineFirst" (standaard aan), "hideOffline".
  */
 class TailscaleWidget extends LiveSaver.Widget {
   static id = "tailscale";
@@ -22,45 +20,19 @@ class TailscaleWidget extends LiveSaver.Widget {
   }
 
   build() {
+    this.list = new LiveSaver.DeviceList(this.options);
     this.showPending("Tailnet ophalen…");
   }
 
   update(data) {
-    const devices = this.sort((data.devices || []).filter((d) => !this.options.hideOffline || d.connectedToControl));
-    const online = devices.filter((d) => d.connectedToControl).length;
-    const { h } = LiveSaver.dom;
-
-    this.body.replaceChildren(
-      h("div", "ts__summary", `${online} van ${devices.length} online`),
-      ...devices.map((d) => this.row(d))
-    );
-  }
-
-  row(device) {
-    const { h } = LiveSaver.dom;
-    const online = device.connectedToControl;
-    const ip = (device.addresses || []).find((a) => a.includes(".")) || "";
-    return h("div", `host fit-item ${online ? "host--up" : "host--down"}`, [
-      h("span", "host__dot"),
-      h("span", "host__name", [h("span", null, this.shortName(device)), h("span", "ts__os", device.os || "")]),
-      h("span", "host__ms", online ? ip : this.lastSeen(device.lastSeen)),
-    ]);
-  }
-
-  sort(devices) {
-    const byName = (a, b) => this.shortName(a).localeCompare(this.shortName(b));
-    if (this.options.onlineFirst === false) return devices.sort(byName);
-    return devices.sort((a, b) => Number(b.connectedToControl) - Number(a.connectedToControl) || byName(a, b));
-  }
-
-  shortName(device) {
-    return (device.name || device.hostname || "?").split(".")[0];
-  }
-
-  lastSeen(iso) {
-    if (!iso) return "offline";
-    const seconds = (Date.now() - new Date(iso)) / 1000;
-    return `${LiveSaver.format.duration(seconds)} geleden`;
+    const devices = (data.devices || []).map((d) => ({
+      name: (d.name || d.hostname || "?").split(".")[0],
+      os: d.os,
+      ip: (d.addresses || []).find((a) => a.includes(".")),
+      online: Boolean(d.connectedToControl),
+      lastSeen: d.lastSeen,
+    }));
+    this.body.replaceChildren(...this.list.render(devices));
   }
 }
 LiveSaver.registerWidget(TailscaleWidget);

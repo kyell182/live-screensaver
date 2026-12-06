@@ -5,7 +5,6 @@
   "author": "LiveSaver",
   "defaultZone": "TopLeft",
   "script": "widget.js",
-  "style": "widget.css",
   "source": {
     "url": "https://api.tailscale.com/api/v2/tailnet/-/devices",
     "intervalSeconds": 60,
