@@ -1,4 +1,5 @@
-# LiveSaver bouwen – maakt per processortype een map in .\dist met LiveSaver.exe, LiveSaver.scr en themes\
+# LiveSaver bouwen – maakt per processortype een map in .\dist met LiveSaver.exe, themes\ en widgets\
+# (de .scr maakt het programma zelf aan bij "Installeren en instellen")
 # Vereist: .NET 8 SDK (winget install Microsoft.DotNet.SDK.8)
 #
 #   .\build.ps1                 -> x64 en ARM64
@@ -23,13 +24,11 @@ foreach ($rid in $Runtime) {
         --self-contained true `
         -p:PublishSingleFile=true `
         -p:IncludeNativeLibrariesForSelfExtract=true `
+        -p:EnableCompressionInSingleFile=true `
         -p:DebugType=none `
         -p:Version=$Version `
         -o $out
     if ($LASTEXITCODE -ne 0) { throw "Bouwen voor $rid mislukt" }
-
-    # Windows start schermbeveiligingen als .scr: dat is gewoon dezelfde .exe met een andere extensie.
-    Copy-Item (Join-Path $out "LiveSaver.exe") (Join-Path $out "LiveSaver.scr") -Force
 
     $zip = Join-Path $PSScriptRoot "dist\LiveSaver-$rid.zip"
     Compress-Archive -Path "$out\*" -DestinationPath $zip -Force
