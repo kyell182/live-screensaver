@@ -1,0 +1,15 @@
+namespace LiveSaver.Settings;
+
+/// <summary>Alle instellingen; wordt als JSON bewaard in %AppData%\LiveSaver\settings.json.</summary>
+public sealed class SaverSettings
+{
+    public AppearanceOptions Appearance { get; set; } = new();
+    public List<WidgetSetting> Widgets { get; set; } = [];
+    public MonitorOptions Monitors { get; set; } = new();
+    public BehaviourOptions Behaviour { get; set; } = new();
+    public WeatherOptions Weather { get; set; } = new();
+    public CalendarOptions Calendar { get; set; } = new();
+    public NewsOptions News { get; set; } = new();
+    public PingOptions Ping { get; set; } = new();
+    public ProxmoxOptions Proxmox { get; set; } = new();
+}

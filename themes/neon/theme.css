@@ -1,0 +1,127 @@
+/* Neon Grid – thema met lichtgevend raster en glazen panelen. */
+
+@font-face { font-family: "Orbitron"; font-weight: 500; src: url("fonts/orbitron-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Orbitron"; font-weight: 700; src: url("fonts/orbitron-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Rajdhani"; font-weight: 400; src: url("fonts/rajdhani-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Rajdhani"; font-weight: 500; src: url("fonts/rajdhani-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Rajdhani"; font-weight: 600; src: url("fonts/rajdhani-latin-600-normal.woff2") format("woff2"); }
+
+:root {
+  --font-display: "Orbitron", "Segoe UI", sans-serif;
+  --font-body: "Rajdhani", "Segoe UI", sans-serif;
+  --fg: #e8f7ff;
+  --muted: rgba(200, 230, 245, 0.55);
+  --panel-bg: rgba(4, 14, 22, 0.62);
+  --panel-border: color-mix(in srgb, var(--accent) 22%, transparent);
+  --glow: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+body { background: #02050a; font-weight: 500; }
+
+/* ---------- Achtergrond ---------- */
+
+.backdrop { position: fixed; inset: 0; overflow: hidden; z-index: 0; }
+
+.backdrop__sky {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 62%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%),
+    linear-gradient(#02050a 0%, #050b14 55%, #02050a 100%);
+}
+
+.backdrop__horizon {
+  position: absolute; left: 0; right: 0; top: 62%;
+  height: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent), 0 0 48px var(--accent);
+  opacity: 0.75;
+}
+
+.backdrop__floor {
+  position: absolute; left: -50%; right: -50%; top: 62%; bottom: -10%;
+  perspective: 32vh;
+  perspective-origin: 50% 0;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 100%);
+}
+
+.backdrop__grid {
+  position: absolute; inset: -100% 0 0 0;
+  transform: rotateX(62deg);
+  transform-origin: 50% 0;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--accent) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--accent) 55%, transparent) 1px, transparent 1px);
+  background-size: 6vh 6vh;
+  animation: grid-roll 3.2s linear infinite;
+  opacity: 0.55;
+}
+
+@keyframes grid-roll {
+  from { background-position: 0 0; }
+  to { background-position: 0 6vh; }
+}
+
+.backdrop__scanlines {
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px);
+  pointer-events: none;
+}
+
+.stage { z-index: 1; }
+
+/* ---------- Panelen ---------- */
+
+.zone:not([data-zone="center"]) > .widget {
+  position: relative;
+  padding: 0.9rem 1.1rem;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 0.35rem;
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.35);
+}
+
+/* Hoekjes in accentkleur */
+.zone:not([data-zone="center"]) > .widget::before,
+.zone:not([data-zone="center"]) > .widget::after {
+  content: "";
+  position: absolute;
+  width: 0.9rem; height: 0.9rem;
+  border: 2px solid var(--accent);
+  filter: drop-shadow(0 0 4px var(--glow));
+}
+.zone:not([data-zone="center"]) > .widget::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+.zone:not([data-zone="center"]) > .widget::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+
+.widget__title { font-family: var(--font-display); font-size: 0.62rem; color: var(--accent); opacity: 0.85; }
+
+/* ---------- Klok ---------- */
+
+.clock__hm {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 18px var(--glow), 0 0 60px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.clock__sec { text-shadow: 0 0 14px var(--glow); }
+
+.date__long { font-size: 1.7rem; letter-spacing: 0.06em; }
+.date__week { font-family: var(--font-display); font-size: 0.75rem; }
+
+.greeting { font-size: 1.35rem; letter-spacing: 0.08em; }
+.message {
+  font-family: var(--font-display);
+  letter-spacing: 0.1em;
+  padding: 0.5rem 1.4rem;
+  border: 1px solid var(--panel-border);
+  border-radius: 0.3rem;
+  text-shadow: 0 0 10px var(--glow);
+}
+
+/* ---------- Details ---------- */
+
+.weather__temp, .stat, .gauge__label { text-shadow: 0 0 10px var(--glow); }
+.weather__icon, .forecast__icon, .media__art .icon { filter: drop-shadow(0 0 6px var(--glow)); }
+.gauge__value, .bar__fill { filter: drop-shadow(0 0 4px var(--glow)); }
+.net__spark polyline { filter: drop-shadow(0 0 3px var(--glow)); }
+.media__art { border: 1px solid var(--panel-border); }

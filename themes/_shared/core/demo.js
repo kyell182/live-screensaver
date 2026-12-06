@@ -1,0 +1,72 @@
+/*
+ * Demo-modus: speelt het programma na met voorbeeldgegevens.
+ * Opties via de URL, bv. index.html?accent=ff2e88&layout=minimal&widgets=clock,date,weather
+ * Plugins testen: index.html?plugins=luchtkwaliteit,aftellen (uit de map widgets/ van het project)
+ */
+LiveSaver.Demo = class Demo {
+  static DEFAULT_ZONES = {
+    clock: "center", date: "center", greeting: "topLeft", message: "center",
+    weather: "topRight", forecast: "topRight", media: "bottomLeft",
+    cpu: "bottomRight", memory: "bottomRight", gpu: "bottomRight", uptime: "bottomRight",
+    disks: "bottomRight", network: "bottomRight", battery: "topLeft",
+    calendar: "topLeft", news: "bottomLeft", hosts: "topLeft", proxmox: "topLeft",
+  };
+
+  static MINIMAL = ["clock", "date", "weather", "media", "message"];
+
+  constructor(handler) {
+    this.handler = handler;
+    this.params = new URLSearchParams(location.search);
+    this.startedAt = Date.now();
+    this.pluginIds = (this.params.get("plugins") || "").split(",").filter(Boolean);
+  }
+
+  start() {
+    this.handler({ type: "config", config: this.buildConfig() });
+    this.pushAll();
+    setInterval(() => this.pushAll(), 2000);
+  }
+
+  buildConfig() {
+    const layout = this.params.get("layout") || "full";
+    const requested = this.params.get("widgets");
+    let ids = requested ? requested.split(",") : Object.keys(Demo.DEFAULT_ZONES);
+    if (layout === "minimal") ids = ids.filter((id) => Demo.MINIMAL.includes(id));
+
+    return {
+      accent: `#${this.params.get("accent") || "00e5ff"}`,
+      use24Hour: this.params.get("h12") === null,
+      showSeconds: true,
+      userName: this.params.get("name") ?? "Kyell",
+      message: this.params.get("message") ?? "",
+      burnInProtection: false,
+      widgets: ids.map((id) => ({ id, zone: Demo.DEFAULT_ZONES[id] || "center" }))
+        .concat(this.pluginIds.map((id) => ({ id, zone: "topRight" }))),
+      plugins: this.pluginIds.map((id) => ({
+        id,
+        scriptUrl: `../../widgets/${id}/widget.js`,
+        styleUrl: `../../widgets/${id}/widget.css`,
+        source: `plugin:${id}`,
+        options: {},
+      })),
+      monitor: { index: 0, isPrimary: true, layout },
+      demo: true,
+    };
+  }
+
+  pushAll() {
+    const data = LiveSaver.demoData;
+    const sources = {
+      weather: data.weather(), media: data.media(this.startedAt), system: data.system(),
+      disks: data.disks(), network: data.network(), battery: data.battery(), calendar: data.calendar(),
+      news: data.news(), ping: data.ping(), proxmox: data.proxmox(),
+    };
+    for (const [source, payload] of Object.entries(sources)) this.handler({ type: "data", source, payload });
+
+    // Plugins mogen zelf voorbeeldgegevens leveren via "static demo() { ... }".
+    for (const id of this.pluginIds) {
+      const type = LiveSaver.widgetTypes.get(id);
+      if (type?.demo) this.handler({ type: "data", source: `plugin:${id}`, payload: type.demo() });
+    }
+  }
+};

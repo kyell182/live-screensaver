@@ -1,0 +1,13 @@
+{
+  "id": "aftellen",
+  "label": "Aftellen (voorbeeldplugin)",
+  "category": "Eigen",
+  "author": "LiveSaver",
+  "defaultZone": "Center",
+  "script": "widget.js",
+  "style": "widget.css",
+  "options": {
+    "title": "Kerstmis",
+    "date": "2026-12-25T00:00:00"
+  }
+}

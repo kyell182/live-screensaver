@@ -1,0 +1,197 @@
+# LiveSaver
+
+Een live schermbeveiliging voor Windows 10/11, zoals Lively maar dan voor je schermbeveiliging.
+Elke widget zet je apart aan of uit, en het werkt op één of meerdere schermen, elk met zijn eigen schaling.
+
+![Neon Grid](docs/preview-neon.png)
+
+## Widgets
+
+| Groep   | Widgets                                                                  | Bron                                   |
+|---------|--------------------------------------------------------------------------|----------------------------------------|
+| Tijd    | Klok, datum + weeknummer, begroeting, eigen bericht                       | de pagina zelf                         |
+| Weer    | Weer nu, 5-daagse verwachting                                            | Open-Meteo (gratis, geen account)      |
+| Media   | Nu aan het spelen, met hoes en voortgang                                 | Windows-mediasessie (Spotify, browser, VLC, ...) |
+| Systeem | CPU, RAM, GPU, uptime, schijven, netwerk (met grafiekje), batterij       | Windows-prestatiemeters                |
+| Online  | Agenda (iCal, ook herhalende afspraken), nieuws (RSS/Atom)               | jouw links                             |
+| Homelab | Apparaten online (ping), Proxmox (nodes, CPU/RAM, VM's)                   | jouw netwerk                           |
+
+Per widget kies je ook de plaats: linksboven, rechtsboven, midden, linksonder of rechtsonder.
+Past een zone niet meer op het scherm, dan vallen de widgets onderaan de lijst weg in plaats van half afgesneden te worden.
+
+## Meerdere schermen
+
+- Elk scherm krijgt een eigen venster, exact op de pixel (ook bij 100% + 150% schaling door elkaar).
+- Per scherm kies je **Volledig**, **Minimaal** (klok, weer, muziek), **Enkel klok** of **Zwart**.
+- Alle gegevens worden één keer opgehaald en naar alle schermen gestuurd.
+
+## Downloaden
+
+Kant-en-klare versies staan bij [Releases](../../releases): kies **win-x64** (Intel/AMD) of **win-arm64**.
+
+## Zelf bouwen
+
+Nodig: Windows en de [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) (`winget install Microsoft.DotNet.SDK.8`).
+
+```powershell
+.\build.ps1                    # x64 en ARM64
+.\build.ps1 -Runtime win-x64   # enkel x64
+```
+
+Resultaat: `dist\LiveSaver-win-x64.zip`. Er hoeft op de doel-pc niets geïnstalleerd te zijn (self-contained);
+alleen de **WebView2 Runtime**, die standaard op Windows 10 (bijgewerkt) en 11 staat.
+
+## Installeren op een pc
+
+1. Pak de zip uit en start `LiveSaver.exe`.
+2. Zet in **Widgets** aan wat je wilt en vul eventueel **Bronnen** in.
+3. Tab **Schermbeveiliging** → **Installeren en instellen**.
+   LiveSaver kopieert zichzelf naar `%LocalAppData%\Programs\LiveSaver` (zonder beheerdersrechten)
+   en wordt je schermbeveiliging. Vink "aanmeldingsscherm tonen" aan om daarna te vergrendelen.
+4. **Nu testen** toont hem meteen.
+
+Herhaal dit op elke pc. Je instellingen staan in `%AppData%\LiveSaver\settings.json`; kopieer dat bestand
+om dezelfde instellingen op een andere pc te gebruiken. Het Proxmox-geheim is versleuteld per Windows-account
+en moet je op een andere pc opnieuw invullen.
+
+### Win+L met widgets
+
+Maak een snelkoppeling naar `"%LocalAppData%\Programs\LiveSaver\LiveSaver.scr" /lock`.
+Je live scherm verschijnt meteen, en zodra je iets aanraakt wordt Windows vergrendeld.
+Geef de snelkoppeling een sneltoets via Eigenschappen.
+
+> Het echte Windows-vergrendelscherm kan een programma niet vervangen. De schermbeveiliging plus
+> "aanmeldingsscherm tonen" geeft hetzelfde resultaat.
+
+## Eigen thema maken
+
+Een thema is gewoon een map met HTML/CSS:
+
+```
+%AppData%\LiveSaver\themes\mijnthema\
+  index.html
+  theme.css
+  theme.json      {"name": "Mijn thema"}
+```
+
+Kopieer `themes\neon` als startpunt en verander in `index.html` de twee verwijzingen naar `../_shared/`
+in `https://builtin.livesaver/_shared/`. De zones (`data-zone="topLeft"` enz.) en de klassen
+uit `_shared/base.css` blijven hetzelfde.
+
+**Ontwerpen in je browser:** open `themes\neon\index.html` rechtstreeks in Chrome of Edge.
+Buiten LiveSaver draait hij in demo-modus met voorbeeldgegevens. URL-opties:
+`?accent=ff2e88`, `?layout=minimal`, `?widgets=clock,date,weather`, `?message=Terug%20om%2014u`, `?h12`.
+
+## Eigen widgets (plugins) – zonder C# en zonder opnieuw te bouwen
+
+Een plugin is een map met een `widget.json` en een JavaScript-bestand. Zet de map in
+`%AppData%\LiveSaver\widgets\` (knop **Map eigen widgets** in de instellingen) en hij verschijnt
+in de widgetlijst onder de categorie *Eigen*.
+
+```
+%AppData%\LiveSaver\widgets\mijn-widget\
+  widget.json
+  widget.js
+  widget.css      (optioneel)
+```
+
+**widget.json**
+
+```json
+{
+  "id": "mijn-widget",
+  "label": "Mijn widget",
+  "defaultZone": "TopRight",
+  "script": "widget.js",
+  "style": "widget.css",
+  "source": {
+    "url": "http://homeassistant.local:8123/api/states/sensor.woonkamer_temperatuur",
+    "intervalSeconds": 30,
+    "headers": { "Authorization": "Bearer JOUW_TOKEN" }
+  },
+  "options": { "eenheid": "°C" }
+}
+```
+
+- `source` is optioneel. LiveSaver haalt die URL periodiek op en geeft de JSON aan je widget.
+  Zo kun je zonder C# alles tonen wat een JSON-API heeft: Home Assistant, Pi-hole, je eigen Raspberry Pi, ...
+- `options` is vrij; je widget leest het via `this.options`.
+- `id`: kleine letters, cijfers en `-`.
+
+**widget.js**
+
+```js
+class MijnWidget extends LiveSaver.Widget {
+  static id = "mijn-widget";      // zelfde id als in widget.json
+  static title = "Woonkamer";
+
+  static demo() {                 // voorbeeldgegevens voor de demo-modus (optioneel)
+    return { state: "21.4" };
+  }
+
+  build(body) {                   // één keer: opbouwen
+    this.value = LiveSaver.dom.h("div", "stat", "–");
+    body.append(this.value);
+  }
+
+  update(json) {                  // elke keer dat de URL opgehaald is
+    this.value.textContent = `${json.state} ${this.options.eenheid}`;
+  }
+
+  tick(now) {}                    // elke seconde (optioneel)
+}
+LiveSaver.registerWidget(MijnWidget);
+```
+
+Beschikbare hulpjes: `LiveSaver.dom.h()`, `LiveSaver.format` (bytes, tijd, datum, ...),
+`LiveSaver.Gauge`, `LiveSaver.Bar`, `LiveSaver.icons` en alle CSS-klassen uit `themes/_shared/base.css`.
+
+**Testen zonder installeren:** zet je map in `widgets/` van dit project en open
+`themes/neon/index.html?plugins=mijn-widget` in Chrome of Edge.
+
+Twee voorbeelden zitten erbij in [`widgets/`](widgets): **luchtkwaliteit** (met databron) en
+**aftellen** (zonder databron, instelbaar via `options`).
+
+> Een plugin draait alleen op jouw pc, maar installeer enkel plugins die je vertrouwt:
+> het is code die je schermbeveiliging uitvoert, en tokens in `widget.json` staan er leesbaar in.
+
+## Opbouw van de code
+
+```
+src/LiveSaver/
+  Startup/        start (/s, /p, /c, /lock), de schermbeveiliging zelf, voorbeeldvenster
+  Screens/        schermen opsommen, venster per scherm, layout per scherm
+  Input/          globale muis-/toetsenbordhook: stoppen bij invoer
+  Data/           DataHub: laat providers lopen en verdeelt updates over de schermen
+  Providers/      één map per bron (Weather, Media, Hardware, Network, Calendar, ...)
+  Web/            thema's zoeken, WebView2 instellen, brug naar de pagina
+  Widgets/        catalogus van alle widgets
+  Settings/       instellingen + opslag; Ui/ = instellingenvenster (MVVM)
+  Install/        kopiëren naar Programs en registreren als schermbeveiliging
+  Plugins/        plugin-widgets zoeken (widget.json)
+themes/
+  _shared/        loader, basis-CSS, core (app, brug, demo) en één bestand per widget
+  neon/           Neon Grid-thema (Orbitron/Rajdhani, OFL-licentie)
+  minimal/        zwart, dunne letters
+widgets/          voorbeeldplugins (luchtkwaliteit, aftellen)
+.github/workflows build op Windows; een tag v* maakt een release
+```
+
+### Een release maken
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+GitHub Actions bouwt dan x64 en ARM64 en zet de zips bij de release.
+
+**Nieuwe widget toevoegen:** maak een provider in `Providers/<Naam>/` (erf van `DataProviderBase`),
+voeg hem toe aan `ProviderFactory`, zet een regel in `WidgetCatalog`, en schrijf
+`themes/_shared/widgets/<naam>.js` (erf van `LiveSaver.Widget`) en voeg hem toe aan `loader.js`.
+
+## Problemen
+
+- Logbestand: `%LocalAppData%\LiveSaver\livesaver.log` (knop in het instellingenvenster).
+- GPU toont "n.v.t." op oudere Windows-versies zonder GPU-prestatiemeters.
+- Een bedrijfsbeleid (GPO) kan de schermbeveiliging vastzetten; dan wint dat beleid.

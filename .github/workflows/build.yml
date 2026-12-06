@@ -1,0 +1,53 @@
+# Bouwt LiveSaver op Windows bij elke push.
+# Een tag zoals v1.0.0 pushen maakt automatisch een GitHub-release met de zips.
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Versie bepalen
+        id: version
+        shell: pwsh
+        run: |
+          $v = if ("${{ github.ref_type }}" -eq "tag") { "${{ github.ref_name }}".TrimStart("v") } else { "0.0.0-dev" }
+          "value=$v" >> $env:GITHUB_OUTPUT
+
+      - name: Bouwen (x64 en ARM64)
+        shell: pwsh
+        run: ./build.ps1 -Version "${{ steps.version.outputs.value }}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LiveSaver
+          path: dist/*.zip
+
+      - name: Release maken
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.zip
+          generate_release_notes: true
+          body: |
+            ## Installeren
+            1. Download de zip voor jouw pc: **win-x64** (Intel/AMD, de meeste pc's) of **win-arm64** (Snapdragon).
+            2. Uitpakken en `LiveSaver.exe` starten.
+            3. Tabblad **Schermbeveiliging** → **Installeren en instellen**.
+
+            Windows SmartScreen kan waarschuwen omdat het programma niet ondertekend is: kies *Meer informatie* → *Toch uitvoeren*.

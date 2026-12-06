@@ -1,0 +1,16 @@
+{
+  "id": "luchtkwaliteit",
+  "label": "Luchtkwaliteit (voorbeeldplugin)",
+  "category": "Eigen",
+  "author": "LiveSaver",
+  "defaultZone": "TopRight",
+  "script": "widget.js",
+  "style": "widget.css",
+  "source": {
+    "url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=51.21&longitude=3.22&current=european_aqi,pm2_5,pm10",
+    "intervalSeconds": 900
+  },
+  "options": {
+    "place": "Brugge"
+  }
+}

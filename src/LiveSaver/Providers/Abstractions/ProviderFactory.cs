@@ -1,0 +1,47 @@
+using LiveSaver.Plugins;
+using LiveSaver.Providers.Battery;
+using LiveSaver.Providers.Calendar;
+using LiveSaver.Providers.Disks;
+using LiveSaver.Providers.Media;
+using LiveSaver.Providers.Network;
+using LiveSaver.Providers.News;
+using LiveSaver.Providers.Hosts;
+using LiveSaver.Providers.HttpJson;
+using LiveSaver.Providers.Proxmox;
+using LiveSaver.Providers.Hardware;
+using LiveSaver.Providers.Weather;
+using LiveSaver.Settings;
+
+namespace LiveSaver.Providers.Abstractions;
+
+/// <summary>Maakt alleen de providers aan die door een zichtbare widget gebruikt worden.</summary>
+public sealed class ProviderFactory
+{
+    private readonly SaverSettings _settings;
+
+    public ProviderFactory(SaverSettings settings) => _settings = settings;
+
+    public IReadOnlyList<IDataProvider> CreateFor(IEnumerable<string> sourceIds) =>
+        sourceIds.Distinct().Select(Create).OfType<IDataProvider>().ToList();
+
+    private IDataProvider? Create(string sourceId) => sourceId switch
+    {
+        SourceIds.Weather => new WeatherProvider(_settings.Weather),
+        SourceIds.Media => new MediaProvider(),
+        SourceIds.System => new SystemProvider(),
+        SourceIds.Disks => new DisksProvider(),
+        SourceIds.Network => new NetworkProvider(),
+        SourceIds.Battery => new BatteryProvider(),
+        SourceIds.Calendar => new CalendarProvider(_settings.Calendar),
+        SourceIds.News => new NewsProvider(_settings.News),
+        SourceIds.Ping => new PingProvider(_settings.Ping),
+        SourceIds.Proxmox => new ProxmoxProvider(_settings.Proxmox),
+        _ when sourceId.StartsWith(PluginWidget.SourcePrefix, StringComparison.Ordinal) => CreatePluginProvider(sourceId),
+        _ => null
+    };
+
+    private static IDataProvider? CreatePluginProvider(string sourceId) =>
+        PluginCatalog.FindBySource(sourceId) is { Manifest.Source: { } source } plugin && !string.IsNullOrWhiteSpace(source.Url)
+            ? new HttpJsonProvider(plugin.SourceId!, source)
+            : null;
+}
