@@ -8,8 +8,9 @@
     <SolidColorBrush x:Key="Muted" Color="#7F93A6" />
     <SolidColorBrush x:Key="Accent" Color="#00E5FF" />
 
+    <!-- Geen Foreground hier: anders wordt ook de tekst ín keuzelijsten licht (onleesbaar op wit).
+         De lichte tekstkleur komt van het venster zelf en erft gewoon door. -->
     <Style TargetType="TextBlock">
-        <Setter Property="Foreground" Value="{StaticResource Text}" />
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
 
@@ -121,6 +122,7 @@
 
     <Style TargetType="TabControl">
         <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{StaticResource Text}" />
         <Setter Property="BorderThickness" Value="0" />
     </Style>
 
