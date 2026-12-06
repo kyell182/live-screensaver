@@ -5,6 +5,7 @@ using LiveSaver.Input;
 using LiveSaver.Providers.Abstractions;
 using LiveSaver.Screens;
 using LiveSaver.Settings;
+using LiveSaver.Updates;
 using LiveSaver.Web;
 using LiveSaver.Widgets;
 
@@ -18,6 +19,8 @@ public sealed class SaverMode : IAppMode
     private SingleInstanceGuard? _guard;
     private InputWatcher? _input;
     private DataHub? _hub;
+    private readonly CancellationTokenSource _updateCts = new();
+    private Task? _update;
 
     public SaverMode(bool lockOnExit) => _lockOnExit = lockOnExit;
 
@@ -44,10 +47,14 @@ public sealed class SaverMode : IAppMode
         _input.UserReturned += Stop;
         _input.Start();
         _hub.Start();
+
+        if (settings.Behaviour.AutoUpdate)
+            _update = Task.Run(() => new UpdateService().RunDailyAsync(_updateCts.Token));
     }
 
     public void Dispose()
     {
+        FinishUpdate();
         _input?.Dispose();
         _hub?.Dispose();
         _guard?.Dispose();
@@ -76,6 +83,17 @@ public sealed class SaverMode : IAppMode
             .OfType<string>();
 
         return new ProviderFactory(settings).CreateFor(sources);
+    }
+
+    /// <summary>
+    /// Een lopende download wordt afgebroken; een update die al bestanden aan het vervangen is,
+    /// mag eerst afwerken (de vensters zijn dan al dicht, je merkt er niets van).
+    /// </summary>
+    private void FinishUpdate()
+    {
+        if (_update is null) return;
+        _updateCts.Cancel();
+        _update.Wait(TimeSpan.FromSeconds(20));
     }
 
     private void Stop()

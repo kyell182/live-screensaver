@@ -18,7 +18,7 @@ class ProxmoxWidget extends LiveSaver.Widget {
       const mem = new LiveSaver.Bar();
       cpu.set(n.cpuPercent);
       mem.set(n.memoryPercent);
-      return h("div", `pve-node ${n.online ? "" : "pve-node--down"}`, [
+      return h("div", `pve-node fit-item ${n.online ? "" : "pve-node--down"}`, [
         h("div", "row__head", [
           h("span", "row__name", n.name),
           h("span", "row__value", n.online ? `up ${f.duration(n.uptimeSeconds)}` : "offline"),

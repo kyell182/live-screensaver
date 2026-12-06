@@ -21,6 +21,7 @@ public sealed class SettingsViewModel : ObservableObject
         Appearance = new AppearanceViewModel(_settings);
         Sources = new SourcesViewModel(_settings);
         Screensaver = new ScreensaverViewModel(Save);
+        Updates = new UpdatesViewModel(_settings);
         Widgets = CreateWidgetItems(_settings);
         Monitors = CreateMonitorItems(_settings);
 
@@ -34,6 +35,7 @@ public sealed class SettingsViewModel : ObservableObject
     public AppearanceViewModel Appearance { get; }
     public SourcesViewModel Sources { get; }
     public ScreensaverViewModel Screensaver { get; }
+    public UpdatesViewModel Updates { get; }
     public IReadOnlyList<WidgetItemViewModel> Widgets { get; }
     public IReadOnlyList<MonitorItemViewModel> Monitors { get; }
 

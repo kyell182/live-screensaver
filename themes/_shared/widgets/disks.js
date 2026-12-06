@@ -15,7 +15,7 @@ class DisksWidget extends LiveSaver.Widget {
     const rows = (disks || []).map((d) => {
       const bar = new LiveSaver.Bar();
       bar.set(d.percentUsed);
-      return h("div", "row", [
+      return h("div", "row fit-item", [
         h("div", "row__head", [
           h("span", "row__name", d.label ? `${d.name} ${d.label}` : d.name),
           h("span", "row__value", `${f.bytes(d.freeBytes)} vrij`),

@@ -63,6 +63,24 @@ Geef de snelkoppeling een sneltoets via Eigenschappen.
 > Het echte Windows-vergrendelscherm kan een programma niet vervangen. De schermbeveiliging plus
 > "aanmeldingsscherm tonen" geeft hetzelfde resultaat.
 
+## Updates
+
+LiveSaver kijkt één keer per dag op GitHub of er een nieuwe release is en installeert die stil
+(uit te zetten in het tabblad **Schermbeveiliging**, waar ook **Nu controleren** staat).
+De download wordt gecontroleerd met het SHA-256-controlegetal dat GitHub bij de release vermeldt.
+Een update die bezig is met bestanden vervangen, werkt altijd af, ook als je net de muis beweegt.
+
+## Tailscale-widget
+
+1. Maak een API-sleutel in de Tailscale-adminconsole: **Settings → Keys → Generate access token**
+   (maximaal 90 dagen geldig; daarna een nieuwe maken).
+2. Kopieer de map `widgets\tailscale` uit de LiveSaver-map naar `%AppData%\LiveSaver\widgets\tailscale`
+   (knop **Map eigen widgets**). Je eigen kopie gaat voor op de ingebouwde en blijft bewaard bij updates.
+3. Vervang in `widget.json` de tekst `VUL-HIER-JE-TAILSCALE-API-SLEUTEL-IN` door je sleutel.
+4. Zet **Tailscale-apparaten** aan in het tabblad Widgets (heropen het instellingenvenster als hij er nog niet staat).
+
+Opties in `widget.json`: `"onlineFirst"` (online bovenaan) en `"hideOffline"` (offline apparaten verbergen).
+
 ## Eigen thema maken
 
 Een thema is gewoon een map met HTML/CSS:
@@ -149,8 +167,11 @@ Beschikbare hulpjes: `LiveSaver.dom.h()`, `LiveSaver.format` (bytes, tijd, datum
 **Testen zonder installeren:** zet je map in `widgets/` van dit project en open
 `themes/neon/index.html?plugins=mijn-widget` in Chrome of Edge.
 
-Twee voorbeelden zitten erbij in [`widgets/`](widgets): **luchtkwaliteit** (met databron) en
+Voorbeelden in [`widgets/`](widgets): **tailscale** en **luchtkwaliteit** (met databron) en
 **aftellen** (zonder databron, instelbaar via `options`).
+
+Zet geheimen (tokens, API-sleutels) altijd in je **eigen** kopie onder `%AppData%`, niet in de
+ingebouwde map: die wordt bij een update overschreven.
 
 > Een plugin draait alleen op jouw pc, maar installeer enkel plugins die je vertrouwt:
 > het is code die je schermbeveiliging uitvoert, en tokens in `widget.json` staan er leesbaar in.
@@ -169,6 +190,7 @@ src/LiveSaver/
   Settings/       instellingen + opslag; Ui/ = instellingenvenster (MVVM)
   Install/        kopiëren naar Programs en registreren als schermbeveiliging
   Plugins/        plugin-widgets zoeken (widget.json)
+  Updates/        nieuwe versie zoeken op GitHub, downloaden, controleren en installeren
 themes/
   _shared/        loader, basis-CSS, core (app, brug, demo) en één bestand per widget
   neon/           Neon Grid-thema (Orbitron/Rajdhani, OFL-licentie)

@@ -31,8 +31,9 @@ class NewsWidget extends LiveSaver.Widget {
     const ordered = this.items.slice(this.index).concat(this.items.slice(0, this.index));
     this.body.replaceChildren(
       h("div", "news__source", this.source || ""),
-      ...ordered.slice(0, 4).map((item, i) => h("div", i === 0 ? "news__item news__item--top" : "news__item", item.title))
+      ...ordered.slice(0, 4).map((item, i) => h("div", i === 0 ? "news__item news__item--top fit-item" : "news__item fit-item", item.title))
     );
+    LiveSaver.requestFit?.();
   }
 }
 LiveSaver.registerWidget(NewsWidget);

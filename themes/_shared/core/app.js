@@ -31,7 +31,15 @@ LiveSaver.App = class App {
     this.config = config; // vanaf nu komen gegevens rechtstreeks binnen
     for (const placement of config.widgets) this.addWidget(placement);
     this.markEmptyZones();
-    new LiveSaver.ZoneFitter(this.root).start();
+    const fitter = new LiveSaver.ZoneFitter(this.root);
+    fitter.start();
+    // Widgets die van grootte veranderen, vragen een nieuwe pasbeurt (max. één per frame).
+    let queued = false;
+    LiveSaver.requestFit = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; fitter.fitAll(); });
+    };
 
     if (config.burnInProtection) new LiveSaver.BurnInShifter(this.root).start();
     this.pending.splice(0).forEach(({ source, payload }) => this.onData(source, payload));
@@ -66,6 +74,7 @@ LiveSaver.App = class App {
         console.error(`Widget ${widget.constructor.id} faalde`, err);
       }
     }
+    LiveSaver.requestFit?.();
   }
 
   /** Elke seconde, precies op de seconde. */

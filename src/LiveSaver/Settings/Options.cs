@@ -26,6 +26,9 @@ public sealed class BehaviourOptions
 
     /// <summary>Verschuift de inhoud af en toe een paar pixels (beschermt OLED-schermen).</summary>
     public bool BurnInProtection { get; set; } = true;
+
+    /// <summary>Eén keer per dag op GitHub kijken naar een nieuwe versie en die stil installeren.</summary>
+    public bool AutoUpdate { get; set; } = true;
 }
 
 public sealed class WeatherOptions

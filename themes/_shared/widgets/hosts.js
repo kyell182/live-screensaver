@@ -12,7 +12,7 @@ class HostsWidget extends LiveSaver.Widget {
   update({ hosts }) {
     const { h } = LiveSaver.dom;
     const rows = (hosts || []).map((host) =>
-      h("div", `host ${host.online ? "host--up" : "host--down"}`, [
+      h("div", `host fit-item ${host.online ? "host--up" : "host--down"}`, [
         h("span", "host__dot"),
         h("span", "host__name", host.name),
         h("span", "host__ms", host.online ? `${host.milliseconds} ms` : "offline"),

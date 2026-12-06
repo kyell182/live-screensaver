@@ -13,7 +13,7 @@
   --font-body: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
   --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
   --gap: 1.1rem;
-  --zone-width: min(30vw, 26rem);
+  --zone-width: min(28vw, 26rem);
 }
 
 * { box-sizing: border-box; }
@@ -48,8 +48,7 @@ html, body {
   flex-direction: column;
   gap: var(--gap);
   width: var(--zone-width);
-  max-height: 44vh;
-  overflow: hidden;
+  /* Geen vaste maximumhoogte: core/zone-fitter.js bepaalt wat past. */
 }
 
 .zone[data-zone="topLeft"]     { top: 4vmin; left: 4vmin; }
@@ -84,7 +83,7 @@ html, body {
 /* ---------- Widget ---------- */
 
 .widget[hidden],
-.widget.is-fit-hidden { display: none !important; }
+.is-fit-hidden { display: none !important; }
 
 .widget__title {
   display: flex;
@@ -110,8 +109,9 @@ html, body {
   line-height: 1;
   white-space: nowrap;
 }
-.clock__hm { font-size: 9rem; font-weight: 600; }
-.clock__sec { font-size: 3rem; margin-left: 0.3em; color: var(--accent); }
+/* Schaalt ook met de breedte, zodat de klok op smalle schermen niet over de hoeken valt. */
+.clock__hm { font-size: min(9rem, 8.5vw); font-weight: 600; }
+.clock__sec { font-size: min(3rem, 2.8vw); margin-left: 0.3em; color: var(--accent); }
 .clock__ampm { font-size: 2rem; margin-left: 0.3em; color: var(--muted); }
 
 .date { display: flex; flex-direction: column; gap: 0.3rem; margin-top: 0.6rem; }

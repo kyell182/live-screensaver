@@ -21,7 +21,7 @@ class CalendarWidget extends LiveSaver.Widget {
     const rows = events.map((e) => {
       const start = new Date(e.start);
       const when = e.allDay ? "hele dag" : f.time(start, this.config.use24Hour);
-      return h("div", "event", [
+      return h("div", "event fit-item", [
         h("div", "event__when", [h("span", "event__day", f.relativeDay(start)), h("span", "event__time", when)]),
         h("div", "event__what", [
           h("span", "event__title", e.title),
