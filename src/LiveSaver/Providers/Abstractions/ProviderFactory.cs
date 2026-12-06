@@ -40,8 +40,8 @@ public sealed class ProviderFactory
         _ => null
     };
 
-    private static IDataProvider? CreatePluginProvider(string sourceId) =>
-        PluginCatalog.FindBySource(sourceId) is { Manifest.Source: { } source } plugin && !string.IsNullOrWhiteSpace(source.Url)
-            ? new HttpJsonProvider(plugin.SourceId!, source)
+    private IDataProvider? CreatePluginProvider(string sourceId) =>
+        PluginCatalog.FindBySource(sourceId) is { } plugin && PluginSourceResolver.Resolve(plugin, _settings) is { } source
+            ? new HttpJsonProvider(sourceId, source)
             : null;
 }

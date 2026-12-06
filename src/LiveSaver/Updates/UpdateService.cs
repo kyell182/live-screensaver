@@ -28,6 +28,7 @@ public sealed class UpdateService
         var extracted = await _installer.DownloadAsync(release, ct);
         ct.ThrowIfCancellationRequested(); // laatste moment om af te breken
         _installer.Apply(extracted, TargetDirectory);
+        UninstallEntry.UpdateVersion(release.Version);
     }
 
     /// <summary>Voor de schermbeveiliging: stil bijwerken, hooguit één keer per dag.</summary>

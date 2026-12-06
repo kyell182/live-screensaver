@@ -34,7 +34,7 @@ public static class AppInstaller
     }
 
     /// <summary>Windows start schermbeveiligingen als .scr; dat is gewoon een kopie van de .exe.</summary>
-    private static string EnsureScrBeside(string exePath)
+    public static string EnsureScrBeside(string exePath)
     {
         var scr = Path.Combine(Path.GetDirectoryName(exePath)!, ScrFileName);
         if (!string.Equals(exePath, scr, StringComparison.OrdinalIgnoreCase))

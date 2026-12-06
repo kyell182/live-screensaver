@@ -6,11 +6,25 @@
   "defaultZone": "TopLeft",
   "defaultGroup": "Homelab",
   "script": "widget.js",
+  "settings": [
+    {
+      "key": "server",
+      "label": "Beheerserver",
+      "help": "NetBird Cloud: laat https://api.netbird.io staan. Eigen server: het adres van je beheerserver (soms met :33073).",
+      "default": "https://api.netbird.io"
+    },
+    {
+      "key": "token",
+      "label": "Token (begint met nbp_)",
+      "help": "NetBird-dashboard → Team → Users → jezelf → Create Token.",
+      "secret": true
+    }
+  ],
   "source": {
-    "url": "https://api.netbird.io/api/peers",
+    "url": "{{server}}/api/peers",
     "intervalSeconds": 60,
     "headers": {
-      "Authorization": "Token VUL-HIER-JE-NETBIRD-TOKEN-IN",
+      "Authorization": "Token {{token}}",
       "Accept": "application/json"
     }
   },

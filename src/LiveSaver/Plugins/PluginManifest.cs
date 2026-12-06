@@ -23,6 +23,23 @@ public sealed class PluginManifest
 
     /// <summary>Vrije instellingen; de widget leest ze via this.options.</summary>
     public JsonElement? Options { get; set; }
+
+    /// <summary>
+    /// Velden die de gebruiker invult in het tabblad Plugins (bv. een API-sleutel).
+    /// Gebruik ze in source.url of source.headers als {{sleutel}}.
+    /// </summary>
+    public List<PluginSettingDefinition> Settings { get; set; } = [];
+}
+
+public sealed class PluginSettingDefinition
+{
+    public string Key { get; set; } = "";
+    public string Label { get; set; } = "";
+    public string? Help { get; set; }
+    public string? Default { get; set; }
+
+    /// <summary>True voor wachtwoorden en sleutels: versleuteld bewaard en verborgen getoond.</summary>
+    public bool Secret { get; set; }
 }
 
 public sealed class PluginSource

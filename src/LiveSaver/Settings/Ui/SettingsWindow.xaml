@@ -2,6 +2,8 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ui="clr-namespace:LiveSaver.Settings.Ui"
+        xmlns:plugins="clr-namespace:LiveSaver.Settings.Ui.Plugins"
+        xmlns:ctl="clr-namespace:LiveSaver.Settings.Ui.Controls"
         Title="LiveSaver – instellingen"
         Width="960" Height="760" MinWidth="780" MinHeight="560"
         WindowStartupLocation="CenterScreen"
@@ -252,6 +254,47 @@
                                 <CheckBox Content="Zelfondertekend certificaat toestaan" IsChecked="{Binding ProxmoxIgnoreCertificate}" />
                             </StackPanel>
                         </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- PLUGINS -->
+            <TabItem Header="Plugins" DataContext="{Binding Plugins}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,12,0,0">
+                    <StackPanel MaxWidth="700" HorizontalAlignment="Left">
+                        <TextBlock Style="{StaticResource Hint}" Margin="0,0,0,10"
+                                   Text="Vul hier sleutels en adressen in voor plugins. Geheimen worden versleuteld bewaard (alleen leesbaar voor jouw Windows-account). Aanzetten en plaatsen doe je in Widgets of met de editor. Nieuwe plugins verschijnen na herstarten van dit venster." />
+                        <ItemsControl ItemsSource="{Binding Cards}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type plugins:PluginCardViewModel}">
+                                    <Border Style="{StaticResource Card}">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Name}" Style="{StaticResource Heading}" />
+                                            <TextBlock Text="{Binding Details}" Style="{StaticResource Hint}" />
+                                            <TextBlock Text="Deze plugin heeft geen instellingen nodig." Style="{StaticResource Hint}"
+                                                       Visibility="{Binding HasNoFields, Converter={StaticResource Visible}}" />
+                                            <ItemsControl ItemsSource="{Binding Fields}">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate DataType="{x:Type plugins:PluginFieldViewModel}">
+                                                        <StackPanel Margin="0,8,0,0">
+                                                            <TextBlock Text="{Binding Label}" FontWeight="SemiBold" />
+                                                            <TextBlock Text="{Binding Help}" Style="{StaticResource Hint}"
+                                                                       Visibility="{Binding HasHelp, Converter={StaticResource Visible}}" />
+                                                            <TextBox Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}"
+                                                                     Visibility="{Binding IsPlain, Converter={StaticResource Visible}}" />
+                                                            <PasswordBox ctl:PasswordBoxAssist.Password="{Binding Value, Mode=TwoWay}"
+                                                                         Visibility="{Binding IsSecret, Converter={StaticResource Visible}}" />
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="Geen plugins gevonden." Style="{StaticResource Hint}"
+                                   Visibility="{Binding IsEmpty, Converter={StaticResource Visible}}" />
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>

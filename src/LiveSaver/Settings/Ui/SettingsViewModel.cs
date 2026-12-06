@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Windows.Input;
 using LiveSaver.Infrastructure;
 using LiveSaver.Screens;
+using LiveSaver.Settings.Ui.Plugins;
 using LiveSaver.Widgets;
 
 namespace LiveSaver.Settings.Ui;
@@ -25,6 +26,7 @@ public sealed class SettingsViewModel : ObservableObject
         Widgets = CreateWidgetItems(_settings);
         Monitors = CreateMonitorItems(_settings);
         Layouts = new LayoutsViewModel(_settings, Save);
+        Plugins = new PluginsViewModel(_settings);
 
         SaveCommand = new RelayCommand(Save);
         TestCommand = new RelayCommand(Test);
@@ -40,6 +42,7 @@ public sealed class SettingsViewModel : ObservableObject
     public IReadOnlyList<WidgetItemViewModel> Widgets { get; }
     public IReadOnlyList<MonitorItemViewModel> Monitors { get; }
     public LayoutsViewModel Layouts { get; }
+    public PluginsViewModel Plugins { get; }
 
     public ICommand SaveCommand { get; }
     public ICommand TestCommand { get; }

@@ -14,12 +14,13 @@ Elke widget zet je apart aan of uit, en het werkt op één of meerdere schermen,
 - **Thema's** en **plugins** in HTML/JS, zonder opnieuw te bouwen
 - **Automatische updates** via GitHub Releases, met controle van het SHA-256-controlegetal
 - Instellingenvenster in **licht, donker of zoals Windows**
+- Echte **installer** (Startmenu, Apps, verwijderen), geen beheerdersrechten nodig
 
 ## Inhoud
 
 [Widgets](#widgets) · [Indeling bewerken](#indeling-bewerken-slepen) · [Meerdere schermen](#meerdere-schermen) ·
 [Downloaden](#downloaden) · [Installeren](#installeren-op-een-pc) · [Updates](#updates) ·
-[Tailscale](#tailscale-widget) · [NetBird](#netbird-widget) · [Eigen thema](#eigen-thema-maken) ·
+[Tailscale & NetBird](#tailscale--en-netbird-widget) · [Eigen thema](#eigen-thema-maken) ·
 [Eigen widgets](#eigen-widgets-plugins--zonder-c-en-zonder-opnieuw-te-bouwen) · [Code](#opbouw-van-de-code)
 
 ## Widgets
@@ -68,7 +69,11 @@ In een browser kun je de editor ook proberen: `themes/neon/index.html?edit=1`.
 
 ## Downloaden
 
-Kant-en-klare versies staan bij [Releases](../../releases): kies **win-x64** (Intel/AMD) of **win-arm64**.
+Bij [Releases](../../releases):
+
+- **`LiveSaver-Setup-x64.exe`** (Intel/AMD, de meeste pc's) of **`LiveSaver-Setup-arm64.exe`** (Snapdragon):
+  het installatieprogramma. Aanbevolen.
+- `LiveSaver-win-x64.zip` / `-arm64.zip`: de draagbare versie (ook gebruikt door de automatische updates).
 
 ## Zelf bouwen
 
@@ -84,23 +89,24 @@ alleen de **WebView2 Runtime**, die standaard op Windows 10 (bijgewerkt) en 11 s
 
 ## Installeren op een pc
 
-1. Pak de zip uit en start `LiveSaver.exe`.
-2. Zet in **Widgets** aan wat je wilt en vul eventueel **Bronnen** in.
+1. Voer **`LiveSaver-Setup-x64.exe`** uit. Geen beheerdersrechten nodig: LiveSaver komt in
+   `%LocalAppData%\Programs\LiveSaver`, in het **Startmenu** en bij **Instellingen → Apps**, en wordt
+   (als je dat aangevinkt laat) meteen je schermbeveiliging.
+2. Open **LiveSaver** uit het Startmenu, zet in **Widgets** aan wat je wilt, vul **Bronnen** en **Plugins** in.
    Liever zelf schikken? **Schermen → Indeling bewerken**.
-3. Tabblad **Schermbeveiliging** → **Installeren en instellen**.
-   LiveSaver kopieert zichzelf naar `%LocalAppData%\Programs\LiveSaver` (zonder beheerdersrechten)
-   en wordt je schermbeveiliging. Vink "aanmeldingsscherm tonen" aan om daarna te vergrendelen.
-4. **Nu testen** toont hem meteen.
+3. **Verwijderen** gaat via Instellingen → Apps → LiveSaver. De schermbeveiliging wordt dan ook uitgezet.
 
-Herhaal dit op elke pc. Je instellingen staan in `%AppData%\LiveSaver\settings.json`; kopieer dat bestand
-om dezelfde instellingen op een andere pc te gebruiken. Het Proxmox-geheim is versleuteld per Windows-account
-en moet je op een andere pc opnieuw invullen.
+Werk je met de **zip** (draagbaar)? Pak hem uit, start `LiveSaver.exe` en klik in het tabblad
+**Schermbeveiliging** op **Installeren en instellen**. Daarna mag de uitgepakte map weg.
+
+Je instellingen, eigen widgets en eigen thema's staan in `%AppData%\LiveSaver`. Updates en (her)installeren
+raken die map niet aan. Kopieer die map naar een andere pc om alles mee te nemen (het Proxmox-token en
+plugin-geheimen zijn versleuteld per Windows-account: die vul je daar opnieuw in).
 
 ### Win+L met widgets
 
-Maak een snelkoppeling naar `"%LocalAppData%\Programs\LiveSaver\LiveSaver.scr" /lock`.
-Je live scherm verschijnt meteen, en zodra je iets aanraakt wordt Windows vergrendeld.
-Geef de snelkoppeling een sneltoets via Eigenschappen.
+In het Startmenu staat **LiveSaver - scherm vergrendelen**: je live scherm verschijnt meteen, en zodra je
+iets aanraakt wordt Windows vergrendeld. Geef die snelkoppeling eventueel een sneltoets (Eigenschappen).
 
 > Het echte Windows-vergrendelscherm kan een programma niet vervangen. De schermbeveiliging plus
 > "aanmeldingsscherm tonen" geeft hetzelfde resultaat.
@@ -123,26 +129,16 @@ schermbeveiliging zelf, ook na een herstart. Zolang de pc vergrendeld is (Win+L)
 toont Windows wel zijn eigen vergrendelscherm. Gebruik daarom "aanmeldingsscherm tonen" of de
 snelkoppeling met `/lock`.
 
-## Tailscale-widget
+## Tailscale- en NetBird-widget
 
-1. Maak een API-sleutel in de Tailscale-adminconsole: **Settings → Keys → Generate access token**
-   (maximaal 90 dagen geldig; daarna een nieuwe maken).
-2. Kopieer de map `widgets\tailscale` uit de LiveSaver-map naar `%AppData%\LiveSaver\widgets\tailscale`
-   (knop **Map eigen widgets**). Je eigen kopie gaat voor op de ingebouwde en blijft bewaard bij updates.
-3. Vervang in `widget.json` de tekst `VUL-HIER-JE-TAILSCALE-API-SLEUTEL-IN` door je sleutel.
-4. Zet **Tailscale-apparaten** aan in het tabblad Widgets (heropen het instellingenvenster als hij er nog niet staat).
+Zet ze aan in **Widgets** (standaard in de groep *Homelab*) en vul in het tabblad **Plugins** in:
 
-Opties in `widget.json`: `"onlineFirst"` (online bovenaan) en `"hideOffline"` (offline apparaten verbergen).
+- **Tailscale:** een API-sleutel uit de adminconsole: **Settings → Keys → Generate access token**
+  (maximaal 90 dagen geldig; daarna een nieuwe invullen).
+- **NetBird:** een token uit het dashboard: **Team → Users → jezelf → Create Token**. Eigen NetBird-server?
+  Vul bij *Beheerserver* het adres in (bij sommige installaties met `:33073`).
 
-## NetBird-widget
-
-1. Maak een token in het NetBird-dashboard: **Users → Me → Create Token** (persoonlijk token), of beter
-   een aparte *service user* met alleen leesrechten.
-2. Kopieer de map `widgets\netbird` naar `%AppData%\LiveSaver\widgets\netbird`.
-3. Vervang in `widget.json` de tekst `VUL-HIER-JE-NETBIRD-TOKEN-IN` door je token.
-   Eigen NetBird-server? Vervang dan ook `https://api.netbird.io` door het adres van je beheerserver
-   (bij sommige installaties met poort `:33073`).
-4. Zet **NetBird-peers** aan in het tabblad Widgets.
+Sleutels worden versleuteld bewaard. Klopt een sleutel niet, dan staat er `401` in het logbestand.
 
 ## Eigen thema maken
 
@@ -185,15 +181,22 @@ in de widgetlijst onder de categorie *Eigen*.
   "defaultZone": "TopRight",
   "script": "widget.js",
   "style": "widget.css",
+  "settings": [
+    { "key": "server", "label": "Home Assistant-adres", "default": "http://homeassistant.local:8123" },
+    { "key": "token", "label": "Long-lived access token", "secret": true }
+  ],
   "source": {
-    "url": "http://homeassistant.local:8123/api/states/sensor.woonkamer_temperatuur",
+    "url": "{{server}}/api/states/sensor.woonkamer_temperatuur",
     "intervalSeconds": 30,
-    "headers": { "Authorization": "Bearer JOUW_TOKEN" }
+    "headers": { "Authorization": "Bearer {{token}}" }
   },
   "options": { "eenheid": "°C" }
 }
 ```
 
+- `settings` (optioneel): velden die de gebruiker invult in het tabblad **Plugins**. Gebruik ze in
+  `source.url` en `source.headers` als `{{sleutel}}`. Met `"secret": true` wordt een veld versleuteld
+  bewaard en verborgen getoond. Zolang een gebruikt veld leeg is, haalt LiveSaver niets op.
 - `source` is optioneel. LiveSaver haalt die URL periodiek op en geeft de JSON aan je widget.
   Zo kun je zonder C# alles tonen wat een JSON-API heeft: Home Assistant, Pi-hole, je eigen Raspberry Pi, ...
 - `options` is vrij; je widget leest het via `this.options`.
@@ -233,8 +236,8 @@ Beschikbare hulpjes: `LiveSaver.dom.h()`, `LiveSaver.format` (bytes, tijd, datum
 Voorbeelden in [`widgets/`](widgets): **tailscale**, **netbird** en **luchtkwaliteit** (met databron) en
 **aftellen** (zonder databron, instelbaar via `options`).
 
-Zet geheimen (tokens, API-sleutels) altijd in je **eigen** kopie onder `%AppData%`, niet in de
-ingebouwde map: die wordt bij een update overschreven.
+Zet geheimen (tokens, API-sleutels) niet rechtstreeks in `widget.json`, maar gebruik `settings` met
+`"secret": true`: dan vult de gebruiker ze in het tabblad Plugins in en worden ze versleuteld bewaard.
 
 > Een plugin draait alleen op jouw pc, maar installeer enkel plugins die je vertrouwt:
 > het is code die je schermbeveiliging uitvoert, en tokens in `widget.json` staan er leesbaar in.
@@ -261,6 +264,7 @@ themes/
   neon/           Neon Grid-thema (Orbitron/Rajdhani, OFL-licentie)
   minimal/        zwart, dunne letters
 widgets/          meegeleverde plugins (tailscale, netbird, luchtkwaliteit, aftellen)
+installer/        Inno Setup-script voor LiveSaver-Setup-*.exe
 .github/workflows build op Windows; een tag v* maakt een release
 ```
 
@@ -271,7 +275,8 @@ git tag v1.3.0
 git push origin v1.3.0
 ```
 
-GitHub Actions bouwt dan x64 en ARM64 en zet de zips bij de release. Geïnstalleerde versies vinden
+GitHub Actions bouwt dan x64 en ARM64, draait een zelftest (`LiveSaver.exe /selftest`: opent het
+instellingenvenster in licht en donker), maakt de installers en zet alles bij de release. Geïnstalleerde versies vinden
 die release zelf (automatische updates).
 
 **Nieuwe widget toevoegen:** maak een provider in `Providers/<Naam>/` (erf van `DataProviderBase`),

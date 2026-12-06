@@ -26,7 +26,8 @@ jobs:
         id: version
         shell: pwsh
         run: |
-          $v = if ("${{ github.ref_type }}" -eq "tag") { "${{ github.ref_name }}".TrimStart("v") } else { "0.0.0-dev" }
+          # Alleen cijfers: de installer en Windows aanvaarden geen "-dev" in een versienummer.
+          $v = if ("${{ github.ref_type }}" -eq "tag") { "${{ github.ref_name }}".TrimStart("v").Split("-")[0] } else { "0.0.0" }
           "value=$v" >> $env:GITHUB_OUTPUT
 
       - name: Bouwen (x64 en ARM64)
@@ -44,21 +45,38 @@ jobs:
           if (Test-Path $log) { Get-Content $log -Tail 20 }
           if ($p.ExitCode -ne 0) { throw "Zelftest mislukt (exitcode $($p.ExitCode))" }
 
+      - name: Installers bouwen (Inno Setup)
+        shell: pwsh
+        run: |
+          choco install innosetup --no-progress -y
+          $iscc = Join-Path ${env:ProgramFiles(x86)} "Inno Setup 6\ISCC.exe"
+          foreach ($arch in "x64", "arm64") {
+            & $iscc "/DAppVersion=${{ steps.version.outputs.value }}" "/DArch=$arch" installer\LiveSaver.iss
+            if ($LASTEXITCODE -ne 0) { throw "Installer voor $arch mislukt" }
+          }
+
       - uses: actions/upload-artifact@v5
         with:
           name: LiveSaver
-          path: dist/*.zip
+          path: |
+            dist/*.zip
+            dist/*.exe
 
       - name: Release maken
         if: github.ref_type == 'tag'
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/*.zip
+          files: |
+            dist/*.zip
+            dist/*.exe
           generate_release_notes: true
           body: |
             ## Installeren
-            1. Download de zip voor jouw pc: **win-x64** (Intel/AMD, de meeste pc's) of **win-arm64** (Snapdragon).
-            2. Uitpakken en `LiveSaver.exe` starten.
-            3. Tabblad **Schermbeveiliging** → **Installeren en instellen**.
+            Download **LiveSaver-Setup-x64.exe** (Intel/AMD, de meeste pc's) of **LiveSaver-Setup-arm64.exe** (Snapdragon)
+            en voer het uit. Geen beheerdersrechten nodig; LiveSaver komt in het Startmenu en bij Instellingen → Apps.
+            Al geïnstalleerd? Dan werkt LiveSaver zichzelf bij (of klik op *Nu controleren* in de instellingen).
+
+            De **zip**-bestanden zijn de draagbare versie (uitpakken en `LiveSaver.exe` starten) en worden ook
+            door de automatische updates gebruikt.
 
             Windows SmartScreen kan waarschuwen omdat het programma niet ondertekend is: kies *Meer informatie* → *Toch uitvoeren*.

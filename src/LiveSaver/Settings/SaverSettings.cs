@@ -13,6 +13,12 @@ public sealed class SaverSettings
     public HostsOptions Ping { get; set; } = new();
     public ProxmoxOptions Proxmox { get; set; } = new();
 
+    /// <summary>
+    /// Ingevulde plugin-instellingen: plugin-id → (veld → waarde). Geheime velden zijn versleuteld
+    /// met <see cref="SecretProtector"/>.
+    /// </summary>
+    public Dictionary<string, Dictionary<string, string>> PluginSettings { get; set; } = new();
+
     /// <summary>Zelf gesleepte indelingen per soort scherm (zie <see cref="LayoutProfiles"/>).</summary>
     public Dictionary<string, FreeLayout> FreeLayouts { get; set; } = new();
 }

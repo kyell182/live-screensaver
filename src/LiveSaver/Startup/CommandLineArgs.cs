@@ -5,14 +5,17 @@ public enum LaunchMode
     Settings,
     Saver,
     Preview,
-    SelfTest
+    SelfTest,
+    Register,
+    Unregister
 }
 
 /// <summary>
 /// Leest de standaard schermbeveiliging-argumenten van Windows:
 /// /s (tonen), /p &lt;hwnd&gt; (miniatuurvoorbeeld), /c[:hwnd] (instellingen).
 /// Extra: /lock toont de schermbeveiliging en vergrendelt Windows bij afsluiten;
-/// /selftest opent alle vensters kort en sluit af met code 0 (gebruikt door de build).
+/// /selftest opent alle vensters kort en sluit af met code 0 (gebruikt door de build);
+/// /register en /unregister stellen de schermbeveiliging in of uit zonder venster (gebruikt door de installer).
 /// </summary>
 public sealed record CommandLineArgs(LaunchMode Mode, IntPtr ParentWindow, bool LockOnExit)
 {
@@ -29,6 +32,8 @@ public sealed record CommandLineArgs(LaunchMode Mode, IntPtr ParentWindow, bool 
             "s" => new CommandLineArgs(LaunchMode.Saver, IntPtr.Zero, false),
             "lock" => new CommandLineArgs(LaunchMode.Saver, IntPtr.Zero, true),
             "selftest" => new CommandLineArgs(LaunchMode.SelfTest, IntPtr.Zero, false),
+            "register" => new CommandLineArgs(LaunchMode.Register, IntPtr.Zero, false),
+            "unregister" => new CommandLineArgs(LaunchMode.Unregister, IntPtr.Zero, false),
             "p" => new CommandLineArgs(LaunchMode.Preview, ParseHandle(inlineValue ?? nextValue), false),
             _ => new CommandLineArgs(LaunchMode.Settings, IntPtr.Zero, false)
         };

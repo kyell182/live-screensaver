@@ -6,11 +6,19 @@
   "defaultZone": "TopLeft",
   "defaultGroup": "Homelab",
   "script": "widget.js",
+  "settings": [
+    {
+      "key": "apiKey",
+      "label": "API-sleutel (begint met tskey-api-)",
+      "help": "Tailscale-adminconsole → Settings → Keys → Generate access token. Maximaal 90 dagen geldig; daarna een nieuwe aanmaken.",
+      "secret": true
+    }
+  ],
   "source": {
     "url": "https://api.tailscale.com/api/v2/tailnet/-/devices",
     "intervalSeconds": 60,
     "headers": {
-      "Authorization": "Bearer VUL-HIER-JE-TAILSCALE-API-SLEUTEL-IN"
+      "Authorization": "Bearer {{apiKey}}"
     }
   },
   "options": {
