@@ -19,7 +19,8 @@ public sealed class GitHubReleaseClient
         request.Headers.Accept.ParseAdd("application/vnd.github+json");
 
         using var response = await SharedHttp.Client.SendAsync(request, ct);
-        if (!response.IsSuccessStatusCode) return null; // bv. nog geen release, of geen internet
+        if (response.StatusCode == System.Net.HttpStatusCode.NotFound) return null; // nog geen release
+        response.EnsureSuccessStatusCode(); // andere fout: telt niet als geslaagde controle
 
         using var doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync(ct));
         return Parse(doc.RootElement);

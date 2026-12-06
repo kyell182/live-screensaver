@@ -13,11 +13,13 @@ public sealed class UpdateService
     private readonly GitHubReleaseClient _client = new();
     private readonly UpdateInstaller _installer = new();
 
-    /// <summary>Nieuwere release, of null als je al up-to-date bent of GitHub onbereikbaar is.</summary>
+    /// <summary>
+    /// Nieuwere release, of null als je al up-to-date bent. Gooit een fout als GitHub onbereikbaar is;
+    /// dan wordt de controle niet als "gedaan" genoteerd en volgt bij de volgende start een nieuwe poging.
+    /// </summary>
     public async Task<ReleaseInfo?> CheckAsync(CancellationToken ct)
     {
         var latest = await _client.GetLatestAsync(ct);
-        WriteStamp();
         return latest is not null && latest.Version > AppVersion.Current ? latest : null;
     }
 
@@ -39,6 +41,9 @@ public sealed class UpdateService
                 AppLog.Info($"Automatische update naar {release.Tag}");
                 await InstallAsync(release, ct);
             }
+            // Pas hier is de dag "klaar": geen update nodig, of de update is volledig geïnstalleerd.
+            // Mislukt of afgebroken (offline, muis bewogen tijdens download) → volgende keer opnieuw.
+            WriteStamp();
         }
         catch (OperationCanceledException) { }
         catch (Exception ex) { AppLog.Error("Automatische update mislukt", ex); }

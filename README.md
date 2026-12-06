@@ -65,10 +65,17 @@ Geef de snelkoppeling een sneltoets via Eigenschappen.
 
 ## Updates
 
-LiveSaver kijkt één keer per dag op GitHub of er een nieuwe release is en installeert die stil
+Telkens de schermbeveiliging start en de laatste geslaagde controle meer dan 24 uur geleden is,
+kijkt LiveSaver op GitHub of er een nieuwe release is en installeert die stil. Was je offline, of kwam je
+terug tijdens het downloaden, dan probeert hij het gewoon bij de volgende start opnieuw
 (uit te zetten in het tabblad **Schermbeveiliging**, waar ook **Nu controleren** staat).
 De download wordt gecontroleerd met het SHA-256-controlegetal dat GitHub bij de release vermeldt.
 Een update die bezig is met bestanden vervangen, werkt altijd af, ook als je net de muis beweegt.
+
+LiveSaver hoeft niet mee op te starten met Windows: na **Installeren en instellen** start Windows de
+schermbeveiliging zelf, ook na een herstart. Zolang de pc vergrendeld is (Win+L) of niemand is aangemeld,
+toont Windows wel zijn eigen vergrendelscherm. Gebruik daarom "aanmeldingsscherm tonen" of de
+snelkoppeling met `/lock`.
 
 ## Tailscale-widget
 
