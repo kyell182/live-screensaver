@@ -13,7 +13,7 @@ Elke widget zet je apart aan of uit, en het werkt op één of meerdere schermen,
 - Zelf slepen en schalen in een **editor**, of de automatische indeling met vaste hoeken
 - **Groepen**: meerdere widgets op één plek als tabs die vanzelf wisselen
 - **Meerdere schermen**, elk met eigen indeling of gewoon zwart
-- 5 **thema's** (Neon Grid, Minimal, Aurora, Terminal, Kosmos) en eigen thema's en **plugins** in HTML/JS, zonder opnieuw te bouwen
+- 8 **thema's** (Neon Grid, Minimal, Aurora, Terminal, Kosmos, Printplaat, Code, Netwerk) en eigen thema's en **plugins** in HTML/JS, zonder opnieuw te bouwen
 - **Automatische updates** via GitHub Releases, met controle van het SHA-256-controlegetal
 - Instellingenvenster in **licht, donker of zoals Windows**
 - Echte **installer** (Startmenu, Apps, verwijderen), geen beheerdersrechten nodig
@@ -138,8 +138,10 @@ Kies het thema in het tabblad **Uiterlijk**. Je accentkleur kleurt elk thema mee
 | ![Neon Grid](docs/preview-neon.png) | ![Minimal](docs/preview-minimal.png) |
 | **Aurora**: zacht bewegend noorderlicht achter glazen panelen | **Terminal**: retro beeldbuis met scanlijnen en knipperende cursor (mooi met groen of amber) |
 | ![Aurora](docs/preview-aurora.jpg) | ![Terminal](docs/preview-terminal.jpg) |
-| **Kosmos**: sterren in drie lagen, een nevel en een planeet aan de horizon | |
-| ![Kosmos](docs/preview-kosmos.jpg) | |
+| **Kosmos**: sterren in drie lagen, een nevel en een planeet aan de horizon | **Printplaat**: koperbanen met lopende signalen, panelen als chips, klok als 7-segment-display |
+| ![Kosmos](docs/preview-kosmos.jpg) | ![Printplaat](docs/preview-printplaat.jpg) |
+| **Code**: schuivende code met regelnummers, panelen als editorvensters (`batterij.json`) | **Netwerk**: knooppunten met pakketjes die rondgaan, panelen met knipperende poortlampjes |
+| ![Code](docs/preview-code.jpg) | ![Netwerk](docs/preview-netwerk.jpg) |
 
 ## Eigen thema maken
 

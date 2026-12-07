@@ -1,0 +1,77 @@
+/* Printplaat – groene print met koperbanen; panelen als chips met pootjes; signalen in je accentkleur. */
+
+:root {
+  --font-body: "Cascadia Mono", Consolas, "Segoe UI", monospace;
+  --fg: #eaf5ec;
+  --muted: rgba(220, 240, 225, 0.55);
+  --panel-bg: #101512;
+  --panel-border: #2b332e;
+  --copper: #b87333;
+  --board: #0b3a26;
+}
+
+body { background: var(--board); }
+
+/* ---------- Achtergrond ---------- */
+
+.backdrop {
+  position: fixed; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.45) 100%),
+    var(--board);
+}
+.backdrop__board { width: 100%; height: 100%; }
+.board__traces path { fill: none; stroke: #1d6b45; stroke-width: 5; stroke-linejoin: round; opacity: 0.8; }
+.board__pads circle { fill: #c9a227; stroke: #8a6d12; stroke-width: 1.5; opacity: 0.75; }
+.board__pads .board__via { fill: var(--board); stroke: #c9a227; stroke-width: 2; }
+.board__pulse {
+  fill: none; stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round;
+  stroke-dasharray: 6 94;
+  filter: drop-shadow(0 0 4px var(--accent));
+  animation: signal linear infinite;
+}
+@keyframes signal { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+
+.stage { z-index: 1; }
+
+/* ---------- Panelen als chips (zwart IC met pootjes links en rechts) ---------- */
+
+.zone:not([data-zone="center"]) > .widget,
+.free-slot > .widget:not(.widget--clock):not(.widget--date):not(.widget--message):not(.widget--greeting) {
+  position: relative;
+  padding: 0.9rem 1.1rem;
+  background: linear-gradient(180deg, #171d19, var(--panel-bg));
+  border: 1px solid var(--panel-border);
+  border-radius: 0.25rem;
+  box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.45);
+}
+.zone:not([data-zone="center"]) > .widget::before,
+.zone:not([data-zone="center"]) > .widget::after {
+  content: "";
+  position: absolute; top: 0.8rem; bottom: 0.8rem; width: 0.4rem;
+  background: repeating-linear-gradient(to bottom, #b7bdb9 0 0.35rem, transparent 0.35rem 0.85rem);
+}
+.zone:not([data-zone="center"]) > .widget::before { left: -0.4rem; }
+.zone:not([data-zone="center"]) > .widget::after { right: -0.4rem; }
+
+/* Titel als opdruk op de chip, met het "pin 1"-puntje */
+.widget__title { color: rgba(255, 255, 255, 0.7); letter-spacing: 0.12em; }
+.widget__title::before {
+  content: ""; width: 0.45rem; height: 0.45rem; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35); margin-right: 0.2rem;
+}
+.widget__title .icon { display: none; }
+
+/* ---------- Klok als 7-segment-display ---------- */
+
+.clock {
+  padding: 1rem 2rem;
+  background: #050806;
+  border: 2px solid #1b221d;
+  border-radius: 0.6rem;
+  box-shadow: inset 0 0 2rem rgba(0, 0, 0, 0.9), 0 0.6rem 2rem rgba(0, 0, 0, 0.5);
+}
+.clock__hm, .clock__sec { color: var(--accent); text-shadow: 0 0 1rem color-mix(in srgb, var(--accent) 60%, transparent); font-variant-numeric: tabular-nums; }
+.clock__hm { font-weight: 700; }
+.date__long { margin-top: 0.6rem; text-shadow: 0 0.1rem 0.4rem rgba(0, 0, 0, 0.8); }
+.date__week { color: #c9a227; }

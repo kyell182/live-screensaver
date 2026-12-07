@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>LiveSaver – Printplaat</title>
+  <link rel="stylesheet" href="../_shared/base.css">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+  <!-- Achtergrond: printplaat met koperbanen waar signalen over lopen (getekend door backdrop.js) -->
+  <div class="backdrop" aria-hidden="true">
+    <svg class="backdrop__board" data-board></svg>
+  </div>
+  <main class="stage" data-stage>
+    <div class="zone" data-zone="topLeft"></div>
+    <div class="zone" data-zone="topRight"></div>
+    <div class="zone" data-zone="center"></div>
+    <div class="zone" data-zone="bottomLeft"></div>
+    <div class="zone" data-zone="bottomRight"></div>
+  </main>
+
+  <script src="backdrop.js"></script>
+  <script src="../_shared/loader.js"></script>
+</body>
+</html>

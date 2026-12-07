@@ -1,0 +1,82 @@
+/* Code – zoals een donkere code-editor: schuivende code op de achtergrond, panelen als editorvensters. */
+
+:root {
+  --font-body: "Cascadia Code", "Cascadia Mono", Consolas, monospace;
+  --font-display: "Cascadia Code", "Cascadia Mono", Consolas, monospace;
+  --fg: #d4d4d4;
+  --muted: #8a8f98;
+  --panel-bg: rgba(30, 30, 30, 0.92);
+  --panel-border: #3c3c3c;
+  --c-key: #c586c0;
+  --c-str: #ce9178;
+  --c-num: #b5cea8;
+  --c-com: #6a9955;
+}
+
+body { background: #1e1e1e; }
+
+/* ---------- Achtergrond ---------- */
+
+.backdrop { position: fixed; inset: 0; z-index: 0; overflow: hidden; }
+.backdrop__code {
+  position: absolute; inset: 0;
+  font: 1.05rem/1.7 var(--font-body);
+  color: #9cdcfe;
+  opacity: 0.16;
+  mask-image: linear-gradient(90deg, #000 0%, #000 50%, transparent 85%);
+}
+.code-scroll { animation: scroll-code 180s linear infinite; }
+@keyframes scroll-code { to { transform: translateY(-50%); } }
+.code-line { white-space: pre; }
+.code-nr { display: inline-block; width: 3.5em; margin-right: 1.5em; text-align: right; color: #5a5a5a; }
+.c-key { color: var(--c-key); }
+.c-str { color: var(--c-str); }
+.c-num { color: var(--c-num); }
+.c-com { color: var(--c-com); font-style: italic; }
+
+.stage { z-index: 1; }
+
+/* ---------- Panelen als editorvensters ---------- */
+
+.zone:not([data-zone="center"]) > .widget,
+.free-slot > .widget:not(.widget--clock):not(.widget--date):not(.widget--message):not(.widget--greeting) {
+  padding: 0 1rem 0.9rem;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 0.45rem;
+  box-shadow: 0 0.8rem 2rem rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+/* Titel = tab van het venster: "weer.json" met de drie knopjes ervoor */
+.widget__title {
+  margin: 0 -1rem 0.7rem;
+  padding: 0.45rem 1rem;
+  background: #252526;
+  border-bottom: 1px solid var(--panel-border);
+  color: var(--fg);
+  letter-spacing: 0.02em;
+  text-transform: lowercase;
+}
+.widget__title::before {
+  content: "";
+  width: 2.6rem; height: 0.6rem; flex: none;
+  background:
+    radial-gradient(circle at 0.3rem 50%, #ff5f57 0.28rem, transparent 0.3rem),
+    radial-gradient(circle at 1.3rem 50%, #febc2e 0.28rem, transparent 0.3rem),
+    radial-gradient(circle at 2.3rem 50%, #28c840 0.28rem, transparent 0.3rem);
+}
+.widget__title .icon { display: none; }
+.widget__title span::after { content: ".json"; color: var(--muted); }
+.widget-group__tabs { margin: 0 -1rem 0.7rem; padding: 0.45rem 1rem 0; background: #252526; border-bottom: 1px solid var(--panel-border); }
+.widget-group__tab { text-transform: lowercase; letter-spacing: 0.02em; }
+
+/* ---------- Tijd als code ---------- */
+
+.clock__hm { font-weight: 600; letter-spacing: -0.02em; }
+.date__long { color: var(--c-com); font-style: italic; font-size: 1.4rem; text-shadow: 0 0 0.6rem #1e1e1e, 0 0 1.2rem #1e1e1e; }
+.clock { text-shadow: 0 0 1.5rem #1e1e1e; }
+.date__long::before { content: "// "; }
+.date__week { color: var(--c-key); text-transform: none; letter-spacing: 0.05em; }
+.date__week::before { content: "sprint "; color: var(--muted); }
+.greeting::before { content: "> "; color: var(--accent); }

@@ -39,6 +39,9 @@ themes/
   aurora/         bewegend noorderlicht, glazen panelen
   terminal/       retro beeldbuis, monospace (Cascadia Mono)
   kosmos/         sterrenhemel met planeet
+  printplaat/     printplaat met signalen (backdrop.js tekent de banen)
+  code/           code-editor (backdrop.js vult de code)
+  netwerk/        netwerkgraaf op een canvas (backdrop.js)
 plugins/          optionele plugins, los te kopiëren (bambu, tailscale, netbird, ...); niet in de build
 installer/        Inno Setup-script voor LiveSaver-Setup-*.exe
 docs/             documentatie voor ontwikkelaars (dit bestand)

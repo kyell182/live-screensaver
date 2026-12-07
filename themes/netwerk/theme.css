@@ -1,0 +1,54 @@
+/* Netwerk – levend netwerk op de achtergrond; panelen als switches met knipperende poortlampjes. */
+
+:root {
+  --fg: #e6eef8;
+  --muted: rgba(200, 215, 235, 0.55);
+  --panel-bg: rgba(8, 14, 26, 0.78);
+  --panel-border: rgba(140, 170, 210, 0.16);
+}
+
+body { background: radial-gradient(ellipse at 50% 40%, #0b1424 0%, #04070d 75%); }
+
+.backdrop { position: fixed; inset: 0; z-index: 0; }
+.backdrop__net { width: 100%; height: 100%; display: block; }
+.stage { z-index: 1; }
+
+/* ---------- Panelen als switch: rij poortlampjes rechtsboven ---------- */
+
+.zone:not([data-zone="center"]) > .widget,
+.free-slot > .widget:not(.widget--clock):not(.widget--date):not(.widget--message):not(.widget--greeting) {
+  position: relative;
+  padding: 0.9rem 1.1rem;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 0.5rem;
+  backdrop-filter: blur(6px);
+}
+.zone:not([data-zone="center"]) > .widget::before,
+.zone:not([data-zone="center"]) > .widget::after {
+  content: "";
+  position: absolute; top: -0.2rem; height: 0.4rem; border-radius: 0.1rem;
+}
+.zone:not([data-zone="center"]) > .widget::before {
+  right: 1.1rem; width: 3.8rem;
+  background: repeating-linear-gradient(to right, var(--ok) 0 0.4rem, transparent 0.4rem 0.7rem);
+  opacity: 0.75;
+  animation: ports 1.7s steps(2) infinite;
+}
+.zone:not([data-zone="center"]) > .widget::after {
+  right: 1.8rem; width: 0.4rem;
+  background: var(--accent);
+  animation: ports 0.9s steps(2) infinite reverse;
+}
+.zone:not([data-zone="center"]) > .widget:nth-child(2n)::before { animation-duration: 2.3s; }
+.zone:not([data-zone="center"]) > .widget:nth-child(3n)::after { animation-duration: 1.3s; }
+@keyframes ports { 50% { opacity: 0.25; } }
+
+.widget__title { letter-spacing: 0.16em; }
+.widget__title .icon { color: var(--accent); }
+
+/* ---------- Tijd ---------- */
+
+.clock__hm { font-weight: 600; letter-spacing: 0.02em; text-shadow: 0 0 2rem color-mix(in srgb, var(--accent) 30%, transparent); }
+.date__long { font-weight: 400; }
+.date__week::before { content: "VLAN "; }
