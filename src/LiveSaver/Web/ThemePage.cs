@@ -1,4 +1,5 @@
 using LiveSaver.Data;
+using LiveSaver.Infrastructure;
 using Microsoft.Web.WebView2.Wpf;
 
 namespace LiveSaver.Web;
@@ -13,7 +14,14 @@ public static class ThemePage
         WebViewSetup.Configure(view.CoreWebView2);
 
         var bridge = new WebBridge(view.CoreWebView2, hub, config);
+        view.CoreWebView2.NavigationCompleted += LogLoadTime;
         view.CoreWebView2.Navigate(theme.StartUrl);
         return bridge;
+    }
+
+    private static void LogLoadTime(object? sender, Microsoft.Web.WebView2.Core.CoreWebView2NavigationCompletedEventArgs e)
+    {
+        if (sender is Microsoft.Web.WebView2.Core.CoreWebView2 core) core.NavigationCompleted -= LogLoadTime;
+        AppLog.Info($"Thema geladen na {StartupClock.ElapsedMs} ms");
     }
 }

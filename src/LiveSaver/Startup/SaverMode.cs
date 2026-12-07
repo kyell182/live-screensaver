@@ -44,6 +44,8 @@ public sealed class SaverMode : IAppMode
         foreach (var monitor in monitors)
             OpenWindow(monitor, settings, policy, theme);
 
+        AppLog.Info($"{_windows.Count} scherm(en) getoond na {StartupClock.ElapsedMs} ms");
+
         _input = new InputWatcher(settings.Behaviour.MouseMoveThreshold);
         _input.UserReturned += Stop;
         _input.Start();
