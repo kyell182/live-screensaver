@@ -62,7 +62,7 @@ Source: "..\dist\win-{#Arch}\*"; DestDir: "{app}"; Flags: ignoreversion recurses
 
 [Icons]
 Name: "{autoprograms}\LiveSaver"; Filename: "{app}\LiveSaver.exe"; Comment: "Instellingen van LiveSaver"
-Name: "{autoprograms}\LiveSaver - scherm vergrendelen"; Filename: "{app}\LiveSaver.exe"; Parameters: "/lock"; Comment: "Live scherm tonen en daarna vergrendelen"
+Name: "{autoprograms}\LiveSaver - scherm vergrendelen"; Filename: "{app}\LiveSaver.exe"; Parameters: "/lock"; Comment: "Live scherm tonen en daarna vergrendelen (Ctrl+Alt+L)"; HotKey: ctrl+alt+l
 Name: "{autodesktop}\LiveSaver"; Filename: "{app}\LiveSaver.exe"; Tasks: desktopicon
 
 [Run]
