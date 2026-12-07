@@ -1,3 +1,5 @@
+<img src="assets/icon/LiveSaver-256.png" alt="LiveSaver-icoon" width="96" align="right">
+
 # LiveSaver
 
 Een live schermbeveiliging voor Windows 10/11, zoals Lively maar dan voor je schermbeveiliging.
@@ -180,6 +182,7 @@ themes/
   minimal/        zwart, dunne letters
 plugins/          optionele plugins, los te kopiëren (bambu, tailscale, netbird, ...); niet in de build
 installer/        Inno Setup-script voor LiveSaver-Setup-*.exe
+assets/icon/      icoon (icon.svg groot, icon-small.svg voor 16–40 px) → LiveSaver.ico
 .github/workflows build op Windows; een tag v* maakt een release
 ```
 

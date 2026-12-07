@@ -41,6 +41,7 @@ OutputBaseFilename=LiveSaver-Setup-{#Arch}
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
+SetupIconFile=..\assets\icon\LiveSaver.ico
 CloseApplications=yes
 RestartApplications=no
 UninstallDisplayIcon={app}\LiveSaver.exe

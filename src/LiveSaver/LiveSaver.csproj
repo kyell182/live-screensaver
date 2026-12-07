@@ -15,6 +15,7 @@
     <Version>1.0.0</Version>
     <Product>LiveSaver</Product>
     <Description>Live schermbeveiliging met widgets</Description>
+    <ApplicationIcon>..\..\assets\icon\LiveSaver.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
