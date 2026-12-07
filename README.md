@@ -134,8 +134,9 @@ snelkoppeling met `/lock`.
 Extra widgets zitten niet in de app zelf: je neemt enkel wat je nodig hebt. Ze staan in de map
 [`plugins/`](plugins) en bij elke release als losse `plugin-<naam>.zip`.
 
-1. LiveSaver → **Plugins** → **Plugins downloaden** (opent de nieuwste release) en download de zip.
-2. **Pluginmap openen** en zet de zip erin, niet uitpakken. LiveSaver pakt hem zelf uit.
+1. Kies welke plugins je wilt uit [`plugins/`](plugins) (of maak je eigen).
+2. LiveSaver → **Plugins** → **Pluginmap openen** en zet de map van de plugin erin, of een zip ervan
+   (zoals `plugin-bambu.zip` bij een release). Een zip pakt LiveSaver zelf uit.
 3. Open de instellingen opnieuw, zet de widget aan in **Widgets** en vul in **Plugins** in wat hij nodig heeft.
 
 Bijwerken = de nieuwe zip erin zetten (je sleutels blijven). Verwijderen = de map van de plugin weghalen.

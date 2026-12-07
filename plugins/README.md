@@ -12,10 +12,9 @@ Losse, optionele widgets. Neem enkel wat je nodig hebt.
 
 ## Installeren
 
-1. Download `plugin-<naam>.zip` bij de [nieuwste release](https://github.com/kyell182/live-screensaver/releases/latest)
-   (of klik in LiveSaver → Plugins op **Plugins downloaden**).
-2. Klik in LiveSaver → Plugins op **Pluginmap openen** en zet de zip daarin (niet uitpakken).
-3. Open de instellingen opnieuw: LiveSaver pakt de zip uit. Zet de widget aan in **Widgets** en vul
+1. Kies de plugins die je wilt: kopieer hun map uit deze map, of neem `plugin-<naam>.zip` bij een release.
+2. Klik in LiveSaver → Plugins op **Pluginmap openen** en zet de map of de zip daarin.
+3. Open de instellingen opnieuw (een zip wordt dan uitgepakt). Zet de widget aan in **Widgets** en vul
    in **Plugins** in wat hij nodig heeft.
 
 Een nieuwere versie installeren = de nieuwe zip er weer in zetten; de oude wordt vervangen, je
