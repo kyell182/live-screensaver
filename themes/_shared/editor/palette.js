@@ -22,7 +22,7 @@ LiveSaver.WidgetPalette = class WidgetPalette {
   render() {
     const { h } = LiveSaver.dom;
     const placed = this.editor.placedIds();
-    const free = this.available.filter((w) => !placed.has(w.id) && LiveSaver.widgetTypes.has(w.id));
+    const free = this.available.filter((w) => !placed.has(w.id) && LiveSaver.typeOf(w.id));
 
     if (free.length === 0) {
       this.panel.replaceChildren(h("div", "edit-palette__empty", "Alle widgets staan al op het scherm."));

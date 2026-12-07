@@ -58,7 +58,7 @@ LiveSaver.App = class App {
   }
 
   addWidget({ id, zone, group, rect }) {
-    const Type = LiveSaver.widgetTypes.get(id);
+    const Type = LiveSaver.typeOf(id);
     const zoneEl = this.root.querySelector(`[data-zone="${zone}"]`) || this.root.querySelector('[data-zone="center"]');
     if (!Type || (!zoneEl && !rect)) return;
 
@@ -66,7 +66,8 @@ LiveSaver.App = class App {
     const target = group ? this.groupFor(group, container) : null;
 
     const plugin = this.plugins.get(id);
-    const widget = new Type({ config: this.config, options: plugin?.options || {} });
+    const widget = new Type({ config: this.config, options: plugin?.options || {}, instanceName: plugin?.name || "" });
+    widget.el.dataset.instance = id;
     widget.mount(target ? target.zoneElement : container());
     target?.add(widget);
     this.widgets.push(widget);

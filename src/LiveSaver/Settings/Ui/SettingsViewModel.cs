@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Windows.Input;
 using LiveSaver.Infrastructure;
@@ -23,10 +24,10 @@ public sealed class SettingsViewModel : ObservableObject
         Sources = new SourcesViewModel(_settings);
         Screensaver = new ScreensaverViewModel(Save);
         Updates = new UpdatesViewModel(_settings);
-        Widgets = CreateWidgetItems(_settings);
+        Widgets = new ObservableCollection<WidgetItemViewModel>(CreateWidgetItems(_settings));
         Monitors = CreateMonitorItems(_settings);
         Layouts = new LayoutsViewModel(_settings, Save);
-        Plugins = new PluginsViewModel(_settings);
+        Plugins = new PluginsViewModel(_settings, OnPluginInstancesChanged);
 
         SaveCommand = new RelayCommand(Save);
         TestCommand = new RelayCommand(Test);
@@ -39,7 +40,7 @@ public sealed class SettingsViewModel : ObservableObject
     public SourcesViewModel Sources { get; }
     public ScreensaverViewModel Screensaver { get; }
     public UpdatesViewModel Updates { get; }
-    public IReadOnlyList<WidgetItemViewModel> Widgets { get; }
+    public ObservableCollection<WidgetItemViewModel> Widgets { get; }
     public IReadOnlyList<MonitorItemViewModel> Monitors { get; }
     public LayoutsViewModel Layouts { get; }
     public PluginsViewModel Plugins { get; }
@@ -60,6 +61,16 @@ public sealed class SettingsViewModel : ObservableObject
     {
         _store.Save(_settings);
         SaveStatus = $"Opgeslagen om {DateTime.Now:HH:mm:ss}";
+    }
+
+    /// <summary>Exemplaar toegevoegd, verwijderd of hernoemd: opslaan, catalogus herladen en widgetlijst vernieuwen.</summary>
+    private void OnPluginInstancesChanged()
+    {
+        Save();
+        WidgetCatalog.Reload();
+        WidgetSettingsMerger.Merge(_settings.Widgets);
+        Widgets.Clear();
+        foreach (var item in CreateWidgetItems(_settings)) Widgets.Add(item);
     }
 
     private void Test()

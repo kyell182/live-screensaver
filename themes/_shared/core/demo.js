@@ -34,7 +34,8 @@ LiveSaver.Demo = class Demo {
 
   /** Leest widget.json van elke plugin, zodat ook "scripts" en "options" kloppen. */
   async loadManifests() {
-    const entries = await Promise.all(this.pluginIds.map(async (id) => {
+    const typeIds = [...new Set(this.pluginIds.map((id) => id.split("~")[0]))];
+    const entries = await Promise.all(typeIds.map(async (id) => {
       try {
         const response = await fetch(`../../plugins/${id}/widget.json`);
         return [id, await response.json()];
@@ -45,12 +46,16 @@ LiveSaver.Demo = class Demo {
     return new Map(entries);
   }
 
+  /** "bambu~2" = tweede exemplaar van de plugin bambu (zoals in de app). */
   pluginAsset(id) {
-    const manifest = this.manifests.get(id) || {};
-    const base = `../../plugins/${id}/`;
+    const [typeId, key] = id.split("~");
+    const manifest = this.manifests.get(typeId) || {};
+    const base = `../../plugins/${typeId}/`;
     const scripts = manifest.scripts?.length ? manifest.scripts : [manifest.script || "widget.js"];
     return {
       id,
+      typeId,
+      name: key ? `Printer ${key}` : "",
       scriptUrls: scripts.map((script) => base + script),
       styleUrl: base + (manifest.style || "widget.css"),
       source: `plugin:${id}`,
@@ -90,7 +95,7 @@ LiveSaver.Demo = class Demo {
       startFromAutomatic: true,
       available: ids.map((id) => ({
         id,
-        label: LiveSaver.widgetTypes.get(id)?.title || id,
+        label: LiveSaver.typeOf(id)?.title || id,
         category: this.pluginIds.includes(id) ? "Plugins" : "Widgets",
         group: this.group.ids.includes(id) ? this.group.name : null,
       })),
@@ -108,7 +113,7 @@ LiveSaver.Demo = class Demo {
 
     // Plugins mogen zelf voorbeeldgegevens leveren via "static demo() { ... }".
     for (const id of this.pluginIds) {
-      const type = LiveSaver.widgetTypes.get(id);
+      const type = LiveSaver.typeOf(id);
       if (type?.demo) this.handler({ type: "data", source: `plugin:${id}`, payload: type.demo() });
     }
   }

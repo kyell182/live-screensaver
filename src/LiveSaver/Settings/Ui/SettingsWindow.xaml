@@ -274,6 +274,11 @@
                                         <StackPanel>
                                             <TextBlock Text="{Binding Name}" Style="{StaticResource Heading}" />
                                             <TextBlock Text="{Binding Details}" Style="{StaticResource Hint}" />
+                                            <StackPanel Margin="0,8,0,0" Visibility="{Binding IsMultiple, Converter={StaticResource Visible}}">
+                                                <TextBlock Text="Naam" FontWeight="SemiBold" />
+                                                <TextBlock Text="Om ze uit elkaar te houden, bv. de naam of plaats van de printer." Style="{StaticResource Hint}" />
+                                                <TextBox Text="{Binding InstanceName}" />
+                                            </StackPanel>
                                             <TextBlock Text="Deze plugin heeft geen instellingen nodig." Style="{StaticResource Hint}"
                                                        Visibility="{Binding HasNoFields, Converter={StaticResource Visible}}" />
                                             <ItemsControl ItemsSource="{Binding Fields}">
@@ -291,6 +296,14 @@
                                                     </DataTemplate>
                                                 </ItemsControl.ItemTemplate>
                                             </ItemsControl>
+                                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                                <Button Content="{Binding AddLabel}" Margin="0" Command="{Binding AddCommand}"
+                                                        Style="{StaticResource SecondaryButton}"
+                                                        Visibility="{Binding CanAdd, Converter={StaticResource Visible}}" />
+                                                <Button Content="Verwijderen" Margin="0" Command="{Binding RemoveCommand}"
+                                                        Style="{StaticResource SecondaryButton}"
+                                                        Visibility="{Binding CanRemove, Converter={StaticResource Visible}}" />
+                                            </StackPanel>
                                         </StackPanel>
                                     </Border>
                                 </DataTemplate>

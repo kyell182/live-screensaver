@@ -5,7 +5,7 @@ gebruikt en zet ze in je pluginmap. Elke plugin heeft een eigen README met wat h
 
 | Plugin | Wat | Nodig |
 |---|---|---|
-| [**bambu**](bambu/README.md) | Bambu Lab-printer (H2S, H2D, X1, P1, A1): status, voortgang, temperaturen, AMS | IP, serienummer, toegangscode |
+| [**bambu**](bambu/README.md) | Bambu Lab-printer (H2S, H2D, X1, P1, A1): status, fase, voortgang, temperaturen, AMS, ventilatoren, ... Meerdere printers mogelijk | IP, serienummer, toegangscode (per printer) |
 | [**tailscale**](tailscale/README.md) | Apparaten in je tailnet, online/offline | API access token (`tskey-api-…`) |
 | [**netbird**](netbird/README.md) | Peers in je NetBird-netwerk | Token, eventueel eigen server |
 | [**luchtkwaliteit**](luchtkwaliteit/README.md) | Europese luchtkwaliteitsindex (Open-Meteo) – voorbeeld met HTTP-bron | niets |
@@ -74,6 +74,10 @@ Heb je meer dan één script, gebruik dan `"scripts": ["helpers.js", "widget.js"
 - `source` is optioneel. LiveSaver haalt die URL periodiek op en geeft de JSON aan je widget.
   Zo kun je zonder C# alles tonen wat een JSON-API heeft: Home Assistant, Pi-hole, je eigen Raspberry Pi, ...
 - `options` is vrij; je widget leest het via `this.options`.
+- `"multiple": true` (optioneel): de gebruiker kan de plugin meerdere keren toevoegen in het tabblad Plugins
+  (bv. één per printer of server). Elk exemplaar krijgt een naam, eigen ingevulde velden, een eigen bron
+  en een eigen widget (id `jouw-id~2`, `~3`, ...). In je widget lees je de naam via `this.instanceName`;
+  de kop toont hem al vanzelf. Testen in de browser: `?plugins=jouw-id,jouw-id~2`.
 - Een bron kan ook **MQTT** zijn: de widget krijgt dan elk bericht op dat topic, zonder te pollen.
   `merge: true` voegt deelberichten samen tot één volledige status; `publish` stuurt af en toe
   een bericht (bv. "stuur alles opnieuw"). Velden `username`, `password`, `topic` en `publish`

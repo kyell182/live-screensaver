@@ -12,7 +12,10 @@ LiveSaver.PluginLoader = class PluginLoader {
   }
 
   async loadAll() {
-    await Promise.all([...this.plugins.values()].map((p) => this.load(p)));
+    // Exemplaren van dezelfde plugin delen hun scripts: elk bestand maar één keer laden.
+    const unique = new Map();
+    for (const p of this.plugins.values()) if (!unique.has(p.typeId || p.id)) unique.set(p.typeId || p.id, p);
+    await Promise.all([...unique.values()].map((p) => this.load(p)));
   }
 
   async load(plugin) {

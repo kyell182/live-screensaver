@@ -1,12 +1,15 @@
 {
   "id": "bambu",
   "label": "Bambu Lab-printer",
-  "version": "1.0.0",
+  "version": "1.1.0",
+  "multiple": true,
   "category": "3D-printen",
   "author": "LiveSaver",
   "defaultZone": "TopRight",
   "scripts": [
+    "bambu-labels.js",
     "bambu-state.js",
+    "bambu-view.js",
     "widget.js"
   ],
   "style": "widget.css",
@@ -44,6 +47,6 @@
     "intervalSeconds": 2
   },
   "options": {
-    "name": "Bambu H2S"
+    "name": ""
   }
 }

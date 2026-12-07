@@ -14,6 +14,13 @@ public static class WidgetCatalog
     public static IReadOnlyList<WidgetDefinition> All =>
         _all ??= BuiltIn.Concat(PluginCatalog.All.Select(p => p.ToDefinition())).ToList();
 
+    /// <summary>Plugins (en hun exemplaren) opnieuw inlezen.</summary>
+    public static void Reload()
+    {
+        PluginCatalog.Reload();
+        _all = null;
+    }
+
     public static IReadOnlyList<WidgetDefinition> BuiltIn { get; } =
     [
         new("clock", "Klok", "Tijd", null, WidgetZone.Center, true),

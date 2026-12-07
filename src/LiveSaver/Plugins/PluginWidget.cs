@@ -3,19 +3,31 @@ using LiveSaver.Widgets;
 
 namespace LiveSaver.Plugins;
 
-/// <summary>Een gevonden plugin: manifest + waar de bestanden staan.</summary>
-public sealed record PluginWidget(PluginManifest Manifest, string Folder, string HostName)
+/// <summary>
+/// Een gevonden plugin (manifest + map), of één exemplaar ervan als de plugin meerdere keren mag.
+/// </summary>
+public sealed record PluginWidget(PluginManifest Manifest, string Folder, string HostName, string InstanceKey = "", string InstanceName = "")
 {
     public const string SourcePrefix = "plugin:";
+    public const char InstanceSeparator = '~';
 
-    public string Id => Manifest.Id;
+    /// <summary>Widget-id: de plugin-id, of "plugin-id~sleutel" voor een extra exemplaar.</summary>
+    public string Id => InstanceKey.Length == 0 ? Manifest.Id : $"{Manifest.Id}{InstanceSeparator}{InstanceKey}";
+
+    /// <summary>Id van het widgettype in JavaScript (zelfde voor alle exemplaren).</summary>
+    public string TypeId => Manifest.Id;
+
+    public bool IsPrimary => InstanceKey.Length == 0;
     public string? SourceId => Manifest.Source is null ? null : SourcePrefix + Id;
+
+    public string BaseLabel => string.IsNullOrWhiteSpace(Manifest.Label) ? Manifest.Id : Manifest.Label;
+    public string Label => InstanceName.Length == 0 ? BaseLabel : $"{BaseLabel} – {InstanceName}";
 
     private string BaseUrl => $"https://{HostName}/{Uri.EscapeDataString(Path.GetFileName(Folder))}/";
 
     public WidgetDefinition ToDefinition() => new(
         Id,
-        string.IsNullOrWhiteSpace(Manifest.Label) ? Id : Manifest.Label,
+        Label,
         string.IsNullOrWhiteSpace(Manifest.Category) ? "Eigen" : Manifest.Category,
         SourceId,
         Manifest.DefaultZone,
@@ -24,6 +36,8 @@ public sealed record PluginWidget(PluginManifest Manifest, string Folder, string
 
     public PluginAsset ToAsset() => new(
         Id,
+        TypeId,
+        InstanceName,
         Manifest.AllScripts.Select(script => BaseUrl + script).ToArray(),
         string.IsNullOrWhiteSpace(Manifest.Style) ? null : BaseUrl + Manifest.Style,
         SourceId,

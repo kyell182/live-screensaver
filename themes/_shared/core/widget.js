@@ -26,12 +26,24 @@ LiveSaver.Widget = class Widget {
     if (type.title) {
       const head = LiveSaver.dom.h("header", "widget__title", [
         type.icon ? LiveSaver.dom.svg(type.icon) : null,
-        LiveSaver.dom.h("span", null, type.title),
+        LiveSaver.dom.h("span", null, this.displayTitle),
       ]);
       this.el.append(head);
     }
     this.body = LiveSaver.dom.h("div", "widget__body");
     this.el.append(this.body);
+  }
+
+  /** Kop van de widget; bij een plugin die meerdere keren mag, met de naam van het exemplaar erbij. */
+  get displayTitle() {
+    const name = this.context.instanceName;
+    const base = this.constructor.title || this.constructor.id;
+    return name ? `${base} · ${name}` : base;
+  }
+
+  /** Naam van dit exemplaar (leeg bij een gewone widget). */
+  get instanceName() {
+    return this.context.instanceName || "";
   }
 
   get config() {

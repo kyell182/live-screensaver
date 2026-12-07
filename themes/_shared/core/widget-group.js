@@ -21,7 +21,7 @@ LiveSaver.WidgetGroup = class WidgetGroup {
 
   /** Voegt een widget toe; zijn eigen kop verbergt de CSS, de tab neemt die rol over. */
   add(widget) {
-    const tab = LiveSaver.dom.h("span", "widget-group__tab", widget.constructor.title || widget.constructor.id);
+    const tab = LiveSaver.dom.h("span", "widget-group__tab", widget.displayTitle);
     tab.append(LiveSaver.dom.h("span", "widget-group__timer"));
     this.tabs.append(tab);
     this.members.push({ widget, tab });

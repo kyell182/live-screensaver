@@ -28,7 +28,7 @@ src/LiveSaver/
   Widgets/        catalogus van alle widgets
   Settings/       instellingen + opslag; Ui/ = instellingenvenster (MVVM)
   Install/        kopiëren naar Programs en registreren als schermbeveiliging
-  Plugins/        plugin-widgets zoeken (widget.json); Install/ = zips uitpakken en oude plugins verhuizen
+  Plugins/        plugin-widgets zoeken (widget.json), exemplaren ("multiple"); Install/ = zips uitpakken en oude plugins verhuizen
   Updates/        nieuwe versie zoeken op GitHub, downloaden, controleren en installeren
   Settings/Ui/Editor/  venster en sessie van de layout-editor
   Settings/Ui/Themes/  licht/donker-palet en titelbalk van het instellingenvenster

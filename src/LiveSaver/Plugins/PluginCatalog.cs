@@ -17,6 +17,9 @@ public static partial class PluginCatalog
 
     public static IReadOnlyList<PluginWidget> All => _all ??= Discover();
 
+    /// <summary>Opnieuw zoeken, bv. nadat er een exemplaar toegevoegd of verwijderd is.</summary>
+    public static void Reload() => _all = null;
+
     public static PluginWidget? Find(string id) =>
         All.FirstOrDefault(p => string.Equals(p.Id, id, StringComparison.OrdinalIgnoreCase));
 
@@ -27,11 +30,14 @@ public static partial class PluginCatalog
     {
         // Een plugin mag geen ingebouwde widget vervangen.
         var builtInIds = Widgets.WidgetCatalog.BuiltIn.Select(w => w.Id).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        return Scan(AppPaths.UserWidgetsDir, UserHost)
+        var plugins = Scan(AppPaths.UserWidgetsDir, UserHost)
             .Where(p => !builtInIds.Contains(p.Id))
             .GroupBy(p => p.Id, StringComparer.OrdinalIgnoreCase)
-            .Select(g => g.First())
-            .ToList();
+            .Select(g => g.First());
+
+        // Ruwe instellingen: Load() vraagt zelf de catalogus op en zou in een kring lopen.
+        var instances = new Settings.SettingsStore().LoadRaw().PluginInstances;
+        return plugins.SelectMany(p => PluginInstances.Expand(p, instances)).ToList();
     }
 
     private static IEnumerable<PluginWidget> Scan(string root, string host)

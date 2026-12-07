@@ -19,6 +19,9 @@ public sealed class SaverSettings
     /// </summary>
     public Dictionary<string, Dictionary<string, string>> PluginSettings { get; set; } = new();
 
+    /// <summary>Exemplaren per plugin-id, enkel voor plugins met "multiple": true (zie <see cref="PluginInstance"/>).</summary>
+    public Dictionary<string, List<PluginInstance>> PluginInstances { get; set; } = new();
+
     /// <summary>Zelf gesleepte indelingen per soort scherm (zie <see cref="LayoutProfiles"/>).</summary>
     public Dictionary<string, FreeLayout> FreeLayouts { get; set; } = new();
 }

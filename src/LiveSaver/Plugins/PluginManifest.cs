@@ -17,6 +17,8 @@ public sealed class PluginManifest
     public string? DefaultGroup { get; set; }
     /// <summary>Versie van de plugin, bv. "1.0.0" (enkel ter info in het tabblad Plugins).</summary>
     public string? Version { get; set; }
+    /// <summary>True: de gebruiker kan deze plugin meerdere keren toevoegen (bv. één per printer), elk met eigen instellingen.</summary>
+    public bool Multiple { get; set; }
     public string Script { get; set; } = "widget.js";
     /// <summary>Optioneel: meerdere scripts, in deze volgorde geladen (hulpbestanden eerst). Vervangt <see cref="Script"/>.</summary>
     public List<string> Scripts { get; set; } = new();
