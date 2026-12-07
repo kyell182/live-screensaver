@@ -36,6 +36,9 @@ themes/
   _shared/        loader, basis-CSS, core (app, brug, demo), editor/ en één bestand per widget
   neon/           Neon Grid-thema (Orbitron/Rajdhani, OFL-licentie)
   minimal/        zwart, dunne letters
+  aurora/         bewegend noorderlicht, glazen panelen
+  terminal/       retro beeldbuis, monospace (Cascadia Mono)
+  kosmos/         sterrenhemel met planeet
 plugins/          optionele plugins, los te kopiëren (bambu, tailscale, netbird, ...); niet in de build
 installer/        Inno Setup-script voor LiveSaver-Setup-*.exe
 docs/             documentatie voor ontwikkelaars (dit bestand)

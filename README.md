@@ -13,7 +13,7 @@ Elke widget zet je apart aan of uit, en het werkt op één of meerdere schermen,
 - Zelf slepen en schalen in een **editor**, of de automatische indeling met vaste hoeken
 - **Groepen**: meerdere widgets op één plek als tabs die vanzelf wisselen
 - **Meerdere schermen**, elk met eigen indeling of gewoon zwart
-- **Thema's** en **plugins** in HTML/JS, zonder opnieuw te bouwen
+- 5 **thema's** (Neon Grid, Minimal, Aurora, Terminal, Kosmos) en eigen thema's en **plugins** in HTML/JS, zonder opnieuw te bouwen
 - **Automatische updates** via GitHub Releases, met controle van het SHA-256-controlegetal
 - Instellingenvenster in **licht, donker of zoals Windows**
 - Echte **installer** (Startmenu, Apps, verwijderen), geen beheerdersrechten nodig
@@ -127,6 +127,19 @@ zelf welke je gebruikt uit de map [`plugins/`](plugins) en zet ze in je pluginma
 Alles over plugins staat in [`plugins/README.md`](plugins/README.md): installeren, bijwerken, en
 [zelf een plugin maken](plugins/README.md#zelf-een-plugin-maken--zonder-c-en-zonder-opnieuw-te-bouwen)
 (ook met MQTT). Elke plugin heeft een eigen README met hoe je hem instelt.
+
+## Thema's
+
+Kies het thema in het tabblad **Uiterlijk**. Je accentkleur kleurt elk thema mee.
+
+| | |
+|---|---|
+| **Neon Grid**: lichtgevend raster en glazen panelen | **Minimal**: puur zwart, dunne letters, ideaal voor OLED |
+| ![Neon Grid](docs/preview-neon.png) | ![Minimal](docs/preview-minimal.png) |
+| **Aurora**: zacht bewegend noorderlicht achter glazen panelen | **Terminal**: retro beeldbuis met scanlijnen en knipperende cursor (mooi met groen of amber) |
+| ![Aurora](docs/preview-aurora.jpg) | ![Terminal](docs/preview-terminal.jpg) |
+| **Kosmos**: sterren in drie lagen, een nevel en een planeet aan de horizon | |
+| ![Kosmos](docs/preview-kosmos.jpg) | |
 
 ## Eigen thema maken
 
