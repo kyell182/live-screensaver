@@ -7,15 +7,19 @@
   <link rel="stylesheet" href="theme.css">
 </head>
 <body>
-  <!-- Achtergrond: lichtbundels, een draaiende plaat en een equalizer (bars door backdrop.js) -->
+  <!-- Achtergrond: waveforms bovenaan en een mengpaneel onderaan, in de ruimte tussen de widgets -->
   <div class="backdrop" aria-hidden="true">
-    <div class="beam beam--1"></div>
-    <div class="beam beam--2"></div>
-    <div class="beam beam--3"></div>
-    <div class="beam beam--4"></div>
-    <div class="haze"></div>
-    <div class="vinyl"><div class="vinyl__label" data-vinyl-label></div></div>
-    <div class="eq" data-eq></div>
+    <section class="decks">
+      <div class="deck-wave">
+        <div class="deck-wave__label"><b>A</b><span data-deck-title="a">–</span></div>
+        <canvas data-wave="a"></canvas>
+      </div>
+      <div class="deck-wave">
+        <div class="deck-wave__label"><b>B</b><span data-deck-title="b">Cue</span></div>
+        <canvas data-wave="b"></canvas>
+      </div>
+    </section>
+    <section class="mixer" data-mixer></section>
   </div>
 
   <main class="stage" data-stage>
@@ -26,7 +30,9 @@
     <div class="zone" data-zone="bottomRight"></div>
   </main>
 
-  <script src="backdrop.js"></script>
+  <script src="dj-media.js"></script>
+  <script src="dj-waveform.js"></script>
+  <script src="dj-mixer.js"></script>
   <script src="../_shared/loader.js"></script>
 </body>
 </html>

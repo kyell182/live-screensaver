@@ -1,4 +1,4 @@
-/* DJ – clubsfeer: lichtbundels, een draaiende plaat en een equalizer die meedoet met je muziek. */
+/* DJ – waveforms zoals in DJ-software bovenaan, een mengpaneel onderaan; beweegt mee als er muziek speelt. */
 
 @font-face { font-family: "Orbitron"; font-weight: 500; src: url("../neon/fonts/orbitron-latin-500-normal.woff2") format("woff2"); }
 @font-face { font-family: "Orbitron"; font-weight: 700; src: url("../neon/fonts/orbitron-latin-700-normal.woff2") format("woff2"); }
@@ -8,134 +8,131 @@
 :root {
   --font-display: "Orbitron", "Segoe UI", sans-serif;
   --font-body: "Rajdhani", "Segoe UI", sans-serif;
-  --fg: #f4f0ff;
-  --muted: rgba(225, 215, 255, 0.55);
-  --panel-bg: rgba(14, 10, 24, 0.72);
-  --panel-border: rgba(255, 255, 255, 0.08);
-  --club: #ff2bd6;
+  --fg: #eef0f6;
+  --muted: rgba(210, 215, 230, 0.55);
+  --panel-bg: rgba(18, 19, 24, 0.85);
+  --panel-border: rgba(255, 255, 255, 0.07);
+  --metal: #1a1b21;
+  --metal-edge: #2a2c34;
+  --center-left: 31vw;   /* ruimte tussen de widgetkolommen */
+  --center-right: 31vw;
 }
 
-body { background: radial-gradient(ellipse at 50% 110%, #1d0b2e 0%, #07040d 60%); }
-
-/* ---------- Achtergrond ---------- */
+body { background: radial-gradient(ellipse at 50% 120%, #1a1c26 0%, #08090c 65%); }
 
 .backdrop { position: fixed; inset: 0; z-index: 0; overflow: hidden; }
-
-/* Lichtbundels uit de bovenhoeken die traag heen en weer zwaaien */
-.beam {
-  position: absolute; top: -10vh;
-  width: 90vmax; height: 90vmax;
-  background: conic-gradient(from 170deg at 50% 0%, transparent 0deg, var(--beam) 6deg, transparent 12deg);
-  filter: blur(6px);
-  mix-blend-mode: screen;
-  opacity: 0.5;
-  transform-origin: 50% 0%;
-  animation: sweep ease-in-out infinite alternate;
-}
-.beam--1 { --beam: var(--accent); left: -50vmax; animation-duration: 11s; }
-.beam--2 { --beam: var(--club); left: -45vmax; animation-duration: 15s; animation-delay: -6s; }
-.beam--3 { --beam: var(--club); right: -50vmax; animation-duration: 13s; animation-delay: -3s; animation-direction: alternate-reverse; }
-.beam--4 { --beam: var(--accent); right: -45vmax; animation-duration: 17s; animation-delay: -9s; animation-direction: alternate-reverse; }
-@keyframes sweep { from { transform: rotate(-28deg); } to { transform: rotate(28deg); } }
-
-.haze { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--club) 14%, transparent), transparent 60%); }
-
-/* Draaiende plaat achter de klok */
-.vinyl {
-  position: absolute; left: 50%; top: 50%;
-  width: 62vmin; height: 62vmin;
-  margin: -31vmin 0 0 -31vmin;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle, transparent 0 17%, rgba(255, 255, 255, 0.06) 17.4%, transparent 18%),
-    repeating-radial-gradient(circle, #121016 0 0.35%, #1b1822 0.35% 0.7%),
-    #111;
-  box-shadow: 0 0 6vmin rgba(0, 0, 0, 0.8), inset 0 0 0 0.4vmin rgba(255, 255, 255, 0.04);
-  opacity: 0.55;
-  animation: spin 6s linear infinite paused;
-}
-/* Glans die stilstaat terwijl de plaat draait */
-.vinyl::after {
-  content: ""; position: absolute; inset: 0; border-radius: 50%;
-  background: conic-gradient(from 30deg, transparent 0 15%, rgba(255, 255, 255, 0.07) 20%, transparent 26% 65%, rgba(255, 255, 255, 0.05) 70%, transparent 76%);
-  animation: spin 6s linear infinite reverse paused;
-}
-.vinyl__label {
-  position: absolute; inset: 33%;
-  border-radius: 50%;
-  background: radial-gradient(circle, #07040d 0 6%, transparent 6.5%), linear-gradient(135deg, var(--accent), var(--club));
-  background-size: cover; background-position: center;
-}
-.vinyl__label.has-art::after {
-  content: ""; position: absolute; left: 47%; top: 47%; width: 6%; height: 6%; border-radius: 50%; background: #07040d;
-}
-.is-playing .vinyl, .is-playing .vinyl::after { animation-play-state: running; }
-@keyframes spin { to { transform: rotate(360deg); } }
-
-/* Equalizer onderaan */
-.eq {
-  position: absolute; left: 0; right: 0; bottom: 0; height: 22vh;
-  display: flex; align-items: flex-end; gap: 0.35vw; padding: 0 0.5vw;
-  opacity: 0.4;
-  mask-image: linear-gradient(to top, #000 30%, transparent);
-}
-.eq i {
-  flex: 1; height: 100%;
-  background: linear-gradient(to top, var(--accent), var(--club));
-  border-radius: 0.3vw 0.3vw 0 0;
-  transform-origin: bottom;
-  transform: scaleY(0.06);
-  animation: eq ease-in-out infinite alternate paused;
-}
-.is-playing .eq i { animation-play-state: running; }
-@keyframes eq {
-  0% { transform: scaleY(0.1); }
-  35% { transform: scaleY(0.75); }
-  70% { transform: scaleY(0.35); }
-  100% { transform: scaleY(0.95); }
-}
-
 .stage { z-index: 1; }
 
-/* ---------- Panelen als mengpaneel: LED-meter langs de linkerkant ---------- */
+/* ---------- Waveforms ---------- */
+
+.decks {
+  position: absolute; top: 4vh; left: var(--center-left); right: var(--center-right);
+  display: flex; flex-direction: column; gap: 0.6vh;
+}
+.deck-wave {
+  position: relative; height: 8.5vh;
+  background: #050608; border: 1px solid var(--metal-edge); border-radius: 0.5rem; overflow: hidden;
+}
+.deck-wave canvas { width: 100%; height: 100%; display: block; }
+.deck-wave__label {
+  position: absolute; left: 0.5rem; top: 0.35rem; z-index: 1;
+  display: flex; gap: 0.5rem; align-items: center; max-width: 60%;
+  font-size: 0.75rem; color: var(--fg);
+  text-shadow: 0 0 0.4rem #000, 0 0 0.4rem #000;
+}
+.deck-wave__label b {
+  font-family: var(--font-display); font-size: 0.6rem;
+  padding: 0.05rem 0.35rem; border-radius: 0.2rem; background: var(--accent); color: #000;
+}
+.deck-wave__label span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Mengpaneel ---------- */
+
+.mixer {
+  position: absolute; bottom: 3vh; left: var(--center-left); right: var(--center-right);
+  height: 30vh;
+  display: flex; align-items: center; justify-content: space-between; gap: 1vw;
+}
+.jog {
+  position: relative; flex: none;
+  width: 11vw; height: 11vw; max-height: 26vh; max-width: 26vh;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #0c0d10 0 30%, transparent 31%),
+    repeating-conic-gradient(#1d1f26 0 2deg, #15161b 2deg 4deg),
+    var(--metal);
+  border: 0.35vw solid var(--metal-edge);
+  box-shadow: 0 0 0 1px #000, 0 1vh 3vh rgba(0, 0, 0, 0.6), inset 0 0 2vw rgba(0, 0, 0, 0.7);
+  animation: spin 1.8s linear infinite paused;
+}
+.jog__marker { position: absolute; left: 50%; top: 6%; width: 0.4vw; height: 14%; margin-left: -0.2vw; border-radius: 0.2vw; background: var(--accent); box-shadow: 0 0 0.8vw var(--accent); }
+.jog__center { position: absolute; inset: 38%; border-radius: 50%; background: #0a0b0e; border: 1px solid var(--metal-edge); }
+.jog--right .jog__marker { background: #ff9d2e; box-shadow: 0 0 0.8vw #ff9d2e; }
+.is-playing .jog--left { animation-play-state: running; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.mixer__center {
+  flex: 1; height: 100%; min-width: 0;
+  display: flex; flex-direction: column; gap: 1vh;
+  padding: 1.2vh 1vw;
+  background: linear-gradient(180deg, #1d1e25, #131419);
+  border: 1px solid var(--metal-edge); border-radius: 0.7rem;
+  box-shadow: 0 1vh 3vh rgba(0, 0, 0, 0.6);
+}
+.mixer__channels { flex: 1; display: flex; justify-content: space-around; min-height: 0; }
+.channel { display: flex; flex-direction: column; align-items: center; gap: 0.5vh; }
+.channel__name { font-family: var(--font-display); font-size: 0.55rem; letter-spacing: 0.2em; color: var(--muted); }
+
+.knob { display: flex; align-items: center; gap: 0.4vw; }
+.knob__cap {
+  position: relative; width: 2.6vh; height: 2.6vh; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #4a4c57, #1b1c22);
+  border: 1px solid #000;
+  transform: rotate(var(--turn, 0deg));
+  transition: transform 1.2s ease-in-out;
+}
+.knob__cap::after { content: ""; position: absolute; left: 50%; top: 8%; width: 2px; height: 38%; margin-left: -1px; background: #fff; }
+.knob__label { width: 2.2em; font-size: 0.55rem; color: var(--muted); letter-spacing: 0.1em; }
+
+.channel__bottom { flex: 1; display: flex; gap: 0.6vw; align-items: stretch; min-height: 0; }
+.vu { display: flex; flex-direction: column-reverse; gap: 2px; width: 0.55vw; }
+.vu i { flex: 1; border-radius: 1px; background: #0b2414; }
+.vu i:nth-child(n + 10) { background: #2b250b; }
+.vu i:nth-child(n + 13) { background: #2b0b10; }
+.vu i.is-on { background: #2bff88; box-shadow: 0 0 0.4vw #2bff88; }
+.vu i:nth-child(n + 10).is-on { background: #ffd22b; box-shadow: 0 0 0.4vw #ffd22b; }
+.vu i:nth-child(n + 13).is-on { background: #ff3b5c; box-shadow: 0 0 0.4vw #ff3b5c; }
+
+.fader { position: relative; width: 0.35vw; background: #050608; border-radius: 0.2vw; }
+.fader__cap {
+  position: absolute; left: 50%; bottom: calc(var(--level) * 100% - 1vh);
+  width: 1.8vw; height: 2vh; margin-left: -0.9vw;
+  background: linear-gradient(180deg, #5a5c66, #2a2c34); border-radius: 0.2vw;
+}
+.fader__cap::after { content: ""; position: absolute; left: 10%; right: 10%; top: 50%; height: 2px; margin-top: -1px; background: var(--accent); }
+
+.crossfader { position: relative; height: 0.5vh; margin: 1vh 18% 0.5vh; background: #050608; border-radius: 0.3vh; }
+.crossfader__cap {
+  position: absolute; left: 50%; top: 50%; width: 1.6vw; height: 2.6vh; transform: translate(-50%, -50%);
+  background: linear-gradient(90deg, #2a2c34, #5a5c66, #2a2c34); border-radius: 0.2vw;
+}
+
+/* ---------- Panelen: strak zoals het mengpaneel ---------- */
 
 .zone:not([data-zone="center"]) > .widget,
 .free-slot > .widget:not(.widget--clock):not(.widget--date):not(.widget--message):not(.widget--greeting) {
-  position: relative;
-  padding: 0.9rem 1.1rem 0.9rem 1.5rem;
+  padding: 0.9rem 1.1rem;
   background: var(--panel-bg);
   border: 1px solid var(--panel-border);
-  border-radius: 0.7rem;
-  backdrop-filter: blur(10px);
+  border-radius: 0.6rem;
   box-shadow: 0 0.6rem 2rem rgba(0, 0, 0, 0.5);
 }
-.zone:not([data-zone="center"]) > .widget::before {
-  content: "";
-  position: absolute; left: 0.55rem; top: 0.8rem; bottom: 0.8rem; width: 0.28rem;
-  border-radius: 0.2rem;
-  background: repeating-linear-gradient(to top, transparent 0 0.15rem, #07040d 0.15rem 0.3rem),
-              linear-gradient(to top, #2bff88 0 55%, #ffd22b 55% 80%, #ff3b5c 80%);
-  opacity: 0.35;
-}
-.is-playing .zone:not([data-zone="center"]) > .widget::before { animation: meter 0.9s ease-in-out infinite alternate; opacity: 0.8; }
-.is-playing .zone:not([data-zone="center"]) > .widget:nth-child(2n)::before { animation-duration: 1.3s; }
-.is-playing .zone:not([data-zone="center"]) > .widget:nth-child(3n)::before { animation-duration: 0.7s; }
-@keyframes meter { from { clip-path: inset(70% 0 0 0); } to { clip-path: inset(10% 0 0 0); } }
-
-.widget__title { font-family: var(--font-display); font-size: 0.62rem; letter-spacing: 0.22em; color: var(--club); }
-.widget__title .icon { color: var(--club); }
-
-/* De mediawidget in de kijker als "deck" */
-.widget--media { border-color: color-mix(in srgb, var(--club) 35%, transparent) !important; }
-.media__app { color: var(--club); }
+.widget__title { font-family: var(--font-display); font-size: 0.6rem; letter-spacing: 0.22em; color: var(--accent); }
+.widget--media { border-color: color-mix(in srgb, var(--accent) 40%, transparent) !important; }
 
 /* ---------- Tijd ---------- */
 
-.clock__hm {
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-shadow: 0 0 1.5rem color-mix(in srgb, var(--accent) 60%, transparent), 0 0 4rem color-mix(in srgb, var(--club) 35%, transparent);
-}
-.clock__sec { color: var(--club); }
-.date__long { font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; font-size: 1.15rem; }
-.date__week { color: var(--club); }
+.clock__hm { font-weight: 700; letter-spacing: 0.04em; text-shadow: 0 0 2rem color-mix(in srgb, var(--accent) 45%, transparent); }
+.clock__sec { color: #ff9d2e; }
+.date__long { font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; font-size: 1.1rem; }
+.date__week { color: #ff9d2e; }

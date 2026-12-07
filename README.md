@@ -142,7 +142,7 @@ Kies het thema in het tabblad **Uiterlijk**. Je accentkleur kleurt elk thema mee
 | ![Kosmos](docs/preview-kosmos.jpg) | ![Printplaat](docs/preview-printplaat.jpg) |
 | **Code**: schuivende code met regelnummers, panelen als editorvensters (`batterij.json`) | **Netwerk**: knooppunten met pakketjes die rondgaan, panelen met knipperende poortlampjes |
 | ![Code](docs/preview-code.jpg) | ![Netwerk](docs/preview-netwerk.jpg) |
-| **DJ**: lichtbundels, een draaiende plaat met je albumhoes en een equalizer die meedoet als er muziek speelt | |
+| **DJ**: waveforms zoals in DJ-software en een mengpaneel met jogwheels, EQ-knoppen, VU-meters en faders; beweegt mee met je muziek | |
 | ![DJ](docs/preview-dj.jpg) | |
 
 ## Eigen thema maken

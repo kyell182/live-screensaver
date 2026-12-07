@@ -42,7 +42,7 @@ themes/
   printplaat/     printplaat met signalen (backdrop.js tekent de banen)
   code/           code-editor (backdrop.js vult de code)
   netwerk/        netwerkgraaf op een canvas (backdrop.js)
-  dj/             club: bundels, plaat en equalizer die de mediawidget volgen (backdrop.js)
+  dj/             waveforms (dj-waveform.js) en mengpaneel (dj-mixer.js) die de mediawidget volgen (dj-media.js)
 plugins/          optionele plugins, los te kopiëren (bambu, tailscale, netbird, ...); niet in de build
 installer/        Inno Setup-script voor LiveSaver-Setup-*.exe
 docs/             documentatie voor ontwikkelaars (dit bestand)
