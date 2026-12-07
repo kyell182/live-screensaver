@@ -15,9 +15,11 @@ public sealed class SaverWindow : Window
     private WebView2? _webView;
     private WebBridge? _bridge;
 
-    public SaverWindow(MonitorInfo monitor)
+    /// <param name="blockScreensaver">Bij live vergrendelen: de schermbeveiliging van Windows tegenhouden.</param>
+    public SaverWindow(MonitorInfo monitor, bool blockScreensaver = false)
     {
         _monitor = monitor;
+        if (blockScreensaver) ScreensaverBlocker.Attach(this);
 
         WindowStyle = WindowStyle.None;
         ResizeMode = ResizeMode.NoResize;

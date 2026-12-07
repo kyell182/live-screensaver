@@ -29,7 +29,8 @@ public sealed class SaverMode : IAppMode
         _guard = SingleInstanceGuard.TryAcquire("LiveSaver.Saver");
         if (_guard is null)
         {
-            Application.Current.Shutdown(); // er draait er al één
+            AppLog.Info("Er draait al een schermbeveiliging, deze start niet");
+            Application.Current.Shutdown();
             return;
         }
 
@@ -63,7 +64,7 @@ public sealed class SaverMode : IAppMode
 
     private void OpenWindow(MonitorInfo monitor, SaverSettings settings, MonitorLayoutPolicy policy, ThemeInfo? theme)
     {
-        var window = new SaverWindow(monitor);
+        var window = new SaverWindow(monitor, blockScreensaver: _lockOnExit);
         _windows.Add(window);
         window.Show();
 
