@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>LiveSaver – DJ</title>
+  <link rel="stylesheet" href="../_shared/base.css">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+  <!-- Achtergrond: lichtbundels, een draaiende plaat en een equalizer (bars door backdrop.js) -->
+  <div class="backdrop" aria-hidden="true">
+    <div class="beam beam--1"></div>
+    <div class="beam beam--2"></div>
+    <div class="beam beam--3"></div>
+    <div class="beam beam--4"></div>
+    <div class="haze"></div>
+    <div class="vinyl"><div class="vinyl__label" data-vinyl-label></div></div>
+    <div class="eq" data-eq></div>
+  </div>
+
+  <main class="stage" data-stage>
+    <div class="zone" data-zone="topLeft"></div>
+    <div class="zone" data-zone="topRight"></div>
+    <div class="zone" data-zone="center"></div>
+    <div class="zone" data-zone="bottomLeft"></div>
+    <div class="zone" data-zone="bottomRight"></div>
+  </main>
+
+  <script src="backdrop.js"></script>
+  <script src="../_shared/loader.js"></script>
+</body>
+</html>

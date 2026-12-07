@@ -13,7 +13,7 @@ Elke widget zet je apart aan of uit, en het werkt op één of meerdere schermen,
 - Zelf slepen en schalen in een **editor**, of de automatische indeling met vaste hoeken
 - **Groepen**: meerdere widgets op één plek als tabs die vanzelf wisselen
 - **Meerdere schermen**, elk met eigen indeling of gewoon zwart
-- 8 **thema's** (Neon Grid, Minimal, Aurora, Terminal, Kosmos, Printplaat, Code, Netwerk) en eigen thema's en **plugins** in HTML/JS, zonder opnieuw te bouwen
+- 9 **thema's** (Neon Grid, Minimal, Aurora, Terminal, Kosmos, Printplaat, Code, Netwerk, DJ) en eigen thema's en **plugins** in HTML/JS, zonder opnieuw te bouwen
 - **Automatische updates** via GitHub Releases, met controle van het SHA-256-controlegetal
 - Instellingenvenster in **licht, donker of zoals Windows**
 - Echte **installer** (Startmenu, Apps, verwijderen), geen beheerdersrechten nodig
@@ -142,6 +142,8 @@ Kies het thema in het tabblad **Uiterlijk**. Je accentkleur kleurt elk thema mee
 | ![Kosmos](docs/preview-kosmos.jpg) | ![Printplaat](docs/preview-printplaat.jpg) |
 | **Code**: schuivende code met regelnummers, panelen als editorvensters (`batterij.json`) | **Netwerk**: knooppunten met pakketjes die rondgaan, panelen met knipperende poortlampjes |
 | ![Code](docs/preview-code.jpg) | ![Netwerk](docs/preview-netwerk.jpg) |
+| **DJ**: lichtbundels, een draaiende plaat met je albumhoes en een equalizer die meedoet als er muziek speelt | |
+| ![DJ](docs/preview-dj.jpg) | |
 
 ## Eigen thema maken
 
