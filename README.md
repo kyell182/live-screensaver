@@ -20,8 +20,7 @@ Elke widget zet je apart aan of uit, en het werkt op één of meerdere schermen,
 
 [Widgets](#widgets) · [Indeling bewerken](#indeling-bewerken-slepen) · [Meerdere schermen](#meerdere-schermen) ·
 [Downloaden](#downloaden) · [Installeren](#installeren-op-een-pc) · [Updates](#updates) ·
-[Tailscale & NetBird](#tailscale--en-netbird-widget) · [Eigen thema](#eigen-thema-maken) ·
-[Eigen widgets](#eigen-widgets-plugins--zonder-c-en-zonder-opnieuw-te-bouwen) · [Code](#opbouw-van-de-code)
+[Plugins](#plugins-optioneel) · [Eigen thema](#eigen-thema-maken) · [Code](#opbouw-van-de-code)
 
 ## Widgets
 
@@ -33,7 +32,7 @@ Elke widget zet je apart aan of uit, en het werkt op één of meerdere schermen,
 | Systeem | CPU, RAM, GPU, uptime, schijven, netwerk (met grafiekje), batterij       | Windows-prestatiemeters                |
 | Online  | Agenda (iCal, ook herhalende afspraken), nieuws (RSS/Atom)               | jouw links                             |
 | Homelab | Apparaten online (ping), Proxmox (nodes, CPU/RAM, VM's)                   | jouw netwerk                           |
-| Plugins (los te downloaden) | Bambu Lab-printer, Tailscale-apparaten, NetBird-peers, luchtkwaliteit, aftellen | zie [Plugins](#plugins-optioneel) |
+| Plugins (optioneel) | Bambu Lab-printer, Tailscale-apparaten, NetBird-peers, luchtkwaliteit, aftellen | zie [`plugins/`](plugins/README.md) |
 
 Per widget kies je ook de plaats: linksboven, rechtsboven, midden, linksonder of rechtsonder.
 Geef widgets dezelfde **groepsnaam** (bv. `Homelab`) en ze delen één plek als **tabs die vanzelf wisselen**
@@ -131,55 +130,13 @@ snelkoppeling met `/lock`.
 
 ## Plugins (optioneel)
 
-Extra widgets zitten niet in de app zelf en niet in de release: je neemt enkel wat je nodig hebt
-uit de map [`plugins/`](plugins) van de repo, of je maakt je eigen.
+Extra widgets zoals de **Bambu Lab-printer**, **Tailscale** en **NetBird** zitten niet in de app: je kiest
+zelf welke je gebruikt uit de map [`plugins/`](plugins) en zet ze in je pluginmap
+(LiveSaver → Plugins → **Pluginmap openen**).
 
-1. Kies welke plugins je wilt uit [`plugins/`](plugins) (of maak je eigen).
-2. LiveSaver → **Plugins** → **Pluginmap openen** en zet de map van de plugin erin, of een zip ervan
-   als je die zelf gemaakt hebt. Een zip pakt LiveSaver zelf uit.
-3. Open de instellingen opnieuw, zet de widget aan in **Widgets** en vul in **Plugins** in wat hij nodig heeft.
-
-Bijwerken = de nieuwe versie erover zetten. Je ingevulde sleutels en tokens blijven: ze staan
-versleuteld in je instellingen (per plugin-id), niet in de pluginmap. Verwijderen = de map van de plugin weghalen.
-Kwam je van v1.4 of ouder: plugins die je gebruikte (bv. Tailscale/NetBird) worden automatisch
-naar je pluginmap verhuisd.
-
-## Tailscale- en NetBird-widget
-
-Zet `plugins/tailscale` en/of `plugins/netbird` in je pluginmap, zet ze aan in **Widgets** (standaard in de groep *Homelab*) en vul in het tabblad **Plugins** in:
-
-- **Tailscale:** een API-sleutel uit de adminconsole: **Settings → Keys → Generate access token**
-  (maximaal 90 dagen geldig; daarna een nieuwe invullen).
-- **NetBird:** een token uit het dashboard: **Team → Users → jezelf → Create Token**. Eigen NetBird-server?
-  Vul bij *Beheerserver* het adres in (bij sommige installaties met `:33073`).
-
-Sleutels worden versleuteld bewaard. Klopt een sleutel niet, dan staat er `401` in het logbestand.
-
-## Bambu Lab-printer (H2S, H2D, X1, P1, A1)
-
-Toont live wat je printer doet: status, bestandsnaam, voortgang, resterende tijd en eindtijd, laag,
-temperaturen van nozzle, bed en kamer, en de spoelen in de AMS (de actieve licht op).
-LiveSaver praat rechtstreeks met de printer in je eigen netwerk (MQTT, poort 8883), niet via de cloud.
-
-Zet `plugins/bambu` in je pluginmap, zet de widget aan en vul in het tabblad **Plugins** drie dingen in:
-
-| Veld | Waar vind je het |
-|---|---|
-| **IP-adres** | Op de printer: instellingen-icoon (links) → **Settings** → **LAN Only** → veld *IP*. Of in je router bij de verbonden apparaten. |
-| **Toegangscode** | Zelfde scherm, veld *Access Code* (8 tekens). Enkel op de printer te zien. |
-| **Serienummer** | In Bambu Studio: **Device → Update** (15 tekens). Of op de printer bij de apparaatinfo. |
-
-- Je hoeft **LAN Only niet aan te zetten** om het IP en de toegangscode te zien.
-- Staat de toegangscode op alleen nullen? Druk op het vernieuw-icoon ernaast, of zet LAN Only even aan
-  en weer uit. De code blijft daarna geldig.
-- Geef de printer in je router een **vast IP** (DHCP-reservering). Anders kan hij na een herstart een
-  ander adres krijgen en vindt de widget hem niet meer.
-- De toegangscode wordt versleuteld bewaard. Vernieuw je hem op de printer, vul hem dan ook hier opnieuw in.
-
-Probeer het eerst gewoon zo. Blijft de widget op *Verbinden met de printer…* staan en staat er in het
-logbestand een verbindingsfout, dan laat je firmware lokaal lezen alleen toe in **LAN only** met
-**Developer Mode**. Let op: dan werken de cloud en Bambu Handy niet meer; printen gaat dan via
-Bambu Studio in je eigen netwerk.
+Alles over plugins staat in [`plugins/README.md`](plugins/README.md): installeren, bijwerken, en
+[zelf een plugin maken](plugins/README.md#zelf-een-plugin-maken--zonder-c-en-zonder-opnieuw-te-bouwen)
+(ook met MQTT). Elke plugin heeft een eigen README met hoe je hem instelt.
 
 ## Eigen thema maken
 
@@ -199,109 +156,6 @@ uit `_shared/base.css` blijven hetzelfde.
 **Ontwerpen in je browser:** open `themes\neon\index.html` rechtstreeks in Chrome of Edge.
 Buiten LiveSaver draait hij in demo-modus met voorbeeldgegevens. URL-opties:
 `?accent=ff2e88`, `?layout=minimal`, `?widgets=clock,date,weather`, `?message=Terug%20om%2014u`, `?h12`.
-
-## Eigen widgets (plugins) – zonder C# en zonder opnieuw te bouwen
-
-Een plugin is een map met een `widget.json` en een JavaScript-bestand. Zet de map in
-`%AppData%\LiveSaver\widgets\` (knop **Pluginmap openen** in het tabblad Plugins), of zet er een zip van
-in. Hij verschijnt in de widgetlijst onder de categorie uit `widget.json` (standaard *Eigen*).
-
-```
-%AppData%\LiveSaver\widgets\mijn-widget\
-  widget.json
-  widget.js
-  widget.css      (optioneel)
-```
-
-Heb je meer dan één script, gebruik dan `"scripts": ["helpers.js", "widget.js"]` in plaats van
-`"script"`: ze worden in die volgorde geladen (zie `plugins/bambu`).
-
-**widget.json**
-
-```json
-{
-  "id": "mijn-widget",
-  "label": "Mijn widget",
-  "version": "1.0.0",
-  "defaultZone": "TopRight",
-  "script": "widget.js",
-  "style": "widget.css",
-  "settings": [
-    { "key": "server", "label": "Home Assistant-adres", "default": "http://homeassistant.local:8123" },
-    { "key": "token", "label": "Long-lived access token", "secret": true }
-  ],
-  "source": {
-    "url": "{{server}}/api/states/sensor.woonkamer_temperatuur",
-    "intervalSeconds": 30,
-    "headers": { "Authorization": "Bearer {{token}}" }
-  },
-  "options": { "eenheid": "°C" }
-}
-```
-
-- `settings` (optioneel): velden die de gebruiker invult in het tabblad **Plugins**. Gebruik ze in
-  `source.url` en `source.headers` als `{{sleutel}}`. Met `"secret": true` wordt een veld versleuteld
-  bewaard en verborgen getoond. Zolang een gebruikt veld leeg is, haalt LiveSaver niets op.
-- `source` is optioneel. LiveSaver haalt die URL periodiek op en geeft de JSON aan je widget.
-  Zo kun je zonder C# alles tonen wat een JSON-API heeft: Home Assistant, Pi-hole, je eigen Raspberry Pi, ...
-- `options` is vrij; je widget leest het via `this.options`.
-- Een bron kan ook **MQTT** zijn: de widget krijgt dan elk bericht op dat topic, zonder te pollen.
-  `merge: true` voegt deelberichten samen tot één volledige status; `publish` stuurt af en toe
-  een bericht (bv. "stuur alles opnieuw"). Velden `username`, `password`, `topic` en `publish`
-  mogen ook `{{sleutel}}` bevatten. Gebruik `mqtts://` voor TLS; `ignoreCertificateErrors` voor
-  apparaten met een eigen certificaat.
-
-  ```json
-  "source": {
-    "type": "mqtt",
-    "url": "mqtt://{{broker}}:1883",
-    "username": "{{gebruiker}}",
-    "password": "{{wachtwoord}}",
-    "topic": "zigbee2mqtt/woonkamer",
-    "merge": true
-  }
-  ```
-- `id`: kleine letters, cijfers en `-`.
-
-**widget.js**
-
-```js
-class MijnWidget extends LiveSaver.Widget {
-  static id = "mijn-widget";      // zelfde id als in widget.json
-  static title = "Woonkamer";
-
-  static demo() {                 // voorbeeldgegevens voor de demo-modus (optioneel)
-    return { state: "21.4" };
-  }
-
-  build(body) {                   // één keer: opbouwen
-    this.value = LiveSaver.dom.h("div", "stat", "–");
-    body.append(this.value);
-  }
-
-  update(json) {                  // elke keer dat de URL opgehaald is
-    this.value.textContent = `${json.state} ${this.options.eenheid}`;
-  }
-
-  tick(now) {}                    // elke seconde (optioneel)
-}
-LiveSaver.registerWidget(MijnWidget);
-```
-
-Beschikbare hulpjes: `LiveSaver.dom.h()`, `LiveSaver.format` (bytes, tijd, datum, ...),
-`LiveSaver.Gauge`, `LiveSaver.Bar`, `LiveSaver.icons` en alle CSS-klassen uit `themes/_shared/base.css`.
-
-**Testen zonder installeren:** zet je map in `plugins/` van dit project en open
-`themes/neon/index.html?plugins=mijn-widget` in Chrome of Edge.
-
-Voorbeelden in [`plugins/`](plugins): **tailscale**, **netbird** en **luchtkwaliteit** (HTTP-bron), **bambu** (MQTT-bron) en
-**aftellen** (zonder databron, instelbaar via `options`).
-
-Zet geheimen (tokens, API-sleutels) niet rechtstreeks in `widget.json`, maar gebruik `settings` met
-`"secret": true`: dan vult de gebruiker ze in het tabblad Plugins in en worden ze versleuteld bewaard.
-
-> Een plugin draait alleen op jouw pc, maar installeer enkel plugins die je vertrouwt:
-> het is code die je schermbeveiliging uitvoert, en tokens in `widget.json` staan er leesbaar in.
 
 ## Opbouw van de code
 
