@@ -1,7 +1,6 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using LiveSaver.Infrastructure;
-using LiveSaver.Plugins.Install;
 
 namespace LiveSaver.Plugins;
 
@@ -26,9 +25,6 @@ public static partial class PluginCatalog
 
     private static List<PluginWidget> Discover()
     {
-        LegacyPluginMigration.Run();
-        PluginZipInstaller.InstallAll(AppPaths.UserWidgetsDir);
-
         // Een plugin mag geen ingebouwde widget vervangen.
         var builtInIds = Widgets.WidgetCatalog.BuiltIn.Select(w => w.Id).ToHashSet(StringComparer.OrdinalIgnoreCase);
         return Scan(AppPaths.UserWidgetsDir, UserHost)

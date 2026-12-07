@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Threading;
 using LiveSaver.Infrastructure;
+using LiveSaver.Plugins.Install;
 using LiveSaver.Startup;
 using LiveSaver.Updates;
 
@@ -16,6 +17,7 @@ public partial class App : Application
         DispatcherUnhandledException += OnUnhandledException;
 
         UpdateCleanup.Run();
+        PluginSetup.Run();
         var args = CommandLineArgs.Parse(e.Args);
         AppLog.Info($"Start in modus {args.Mode} ({string.Join(' ', e.Args)})");
 

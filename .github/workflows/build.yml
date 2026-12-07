@@ -37,6 +37,9 @@ jobs:
       - name: Zelftest (instellingenvenster openen in licht en donker)
         shell: pwsh
         run: |
+          # Oude installatie nabootsen (plugins naast de exe, zoals tot v1.4) zodat ook het verhuizen getest wordt
+          New-Item -ItemType Directory -Force dist/win-x64/widgets | Out-Null
+          Copy-Item plugins/tailscale dist/win-x64/widgets/ -Recurse
           $exe = Resolve-Path "dist/win-x64/LiveSaver.exe"
           $p = Start-Process -FilePath $exe -ArgumentList "/selftest" -PassThru
           $null = $p.Handle  # nodig om de exitcode achteraf te kunnen lezen
@@ -44,6 +47,7 @@ jobs:
           $log = Join-Path $env:LOCALAPPDATA "LiveSaver\livesaver.log"
           if (Test-Path $log) { Get-Content $log -Tail 20 }
           if ($p.ExitCode -ne 0) { throw "Zelftest mislukt (exitcode $($p.ExitCode))" }
+          if (Test-Path dist/win-x64/widgets) { throw "Oude pluginmap werd niet opgeruimd" }
 
       - name: Installers bouwen (Inno Setup)
         shell: pwsh

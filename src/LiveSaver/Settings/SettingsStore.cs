@@ -9,6 +9,12 @@ public sealed class SettingsStore
 
     public SettingsStore(string? path = null) => _path = path ?? AppPaths.SettingsFile;
 
+    /// <summary>
+    /// Instellingen zoals ze op schijf staan, zonder ze aan te vullen met de widgetcatalogus.
+    /// Voor code die vóór de catalogus draait (bv. plugins verhuizen) – anders lopen ze in een kring.
+    /// </summary>
+    public SaverSettings LoadRaw() => TryRead() ?? new SaverSettings();
+
     public SaverSettings Load()
     {
         var settings = TryRead() ?? new SaverSettings();

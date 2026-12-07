@@ -38,7 +38,7 @@ public static class LegacyPluginMigration
 
     private static HashSet<string> UsedPluginIds()
     {
-        var settings = new SettingsStore().Load();
+        var settings = new SettingsStore().LoadRaw();
         return settings.Widgets.Where(w => w.Enabled).Select(w => w.Id)
             .Concat(settings.PluginSettings.Keys)
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
