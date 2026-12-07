@@ -14,17 +14,17 @@
     {
       "key": "ip",
       "label": "IP-adres van de printer",
-      "help": "Op het scherm van de printer bij de netwerkinstellingen, of in je router (bv. de UniFi-console). Geef de printer best een vast IP."
+      "help": "Op de printer: instellingen → Settings → LAN Only → veld IP (LAN Only hoeft niet aan). Of in je router. Geef de printer best een vast IP."
     },
     {
       "key": "serial",
       "label": "Serienummer",
-      "help": "Op het scherm van de printer bij Apparaat/Info, of in Bambu Studio bij de printer."
+      "help": "In Bambu Studio: Device → Update (15 tekens). Of op de printer bij de apparaatinfo."
     },
     {
       "key": "accessCode",
       "label": "Toegangscode (LAN access code)",
-      "help": "Op het scherm van de printer bij de netwerkinstellingen, naast 'LAN only'. Je hoeft LAN only daarvoor niet aan te zetten.",
+      "help": "Op de printer: instellingen → Settings → LAN Only → veld Access Code (8 tekens). Alleen nullen? Druk op vernieuwen ernaast.",
       "secret": true
     }
   ],

@@ -161,11 +161,20 @@ Toont live wat je printer doet: status, bestandsnaam, voortgang, resterende tijd
 temperaturen van nozzle, bed en kamer, en de spoelen in de AMS (de actieve licht op).
 LiveSaver praat rechtstreeks met de printer in je eigen netwerk (MQTT, poort 8883), niet via de cloud.
 
-Zet `plugins/bambu` in je pluginmap, zet de widget aan en vul in het tabblad **Plugins** in, alles te vinden op het scherm van de printer:
+Zet `plugins/bambu` in je pluginmap, zet de widget aan en vul in het tabblad **Plugins** drie dingen in:
 
-- **IP-adres:** bij de netwerk-/wifi-instellingen. Geef de printer in je router best een vast IP.
-- **Serienummer:** bij de apparaatinfo (of in Bambu Studio bij de printer).
-- **Toegangscode:** bij de netwerkinstellingen, naast *LAN only* (8 tekens). Wordt versleuteld bewaard.
+| Veld | Waar vind je het |
+|---|---|
+| **IP-adres** | Op de printer: instellingen-icoon (links) → **Settings** → **LAN Only** → veld *IP*. Of in je router bij de verbonden apparaten. |
+| **Toegangscode** | Zelfde scherm, veld *Access Code* (8 tekens). Enkel op de printer te zien. |
+| **Serienummer** | In Bambu Studio: **Device → Update** (15 tekens). Of op de printer bij de apparaatinfo. |
+
+- Je hoeft **LAN Only niet aan te zetten** om het IP en de toegangscode te zien.
+- Staat de toegangscode op alleen nullen? Druk op het vernieuw-icoon ernaast, of zet LAN Only even aan
+  en weer uit. De code blijft daarna geldig.
+- Geef de printer in je router een **vast IP** (DHCP-reservering). Anders kan hij na een herstart een
+  ander adres krijgen en vindt de widget hem niet meer.
+- De toegangscode wordt versleuteld bewaard. Vernieuw je hem op de printer, vul hem dan ook hier opnieuw in.
 
 Probeer het eerst gewoon zo. Blijft de widget op *Verbinden met de printer…* staan en staat er in het
 logbestand een verbindingsfout, dan laat je firmware lokaal lezen alleen toe in **LAN only** met
