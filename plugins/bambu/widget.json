@@ -1,6 +1,7 @@
 {
   "id": "bambu",
   "label": "Bambu Lab-printer",
+  "version": "1.0.0",
   "category": "3D-printen",
   "author": "LiveSaver",
   "defaultZone": "TopRight",

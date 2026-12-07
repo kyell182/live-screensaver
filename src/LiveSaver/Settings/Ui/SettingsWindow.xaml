@@ -263,7 +263,12 @@
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,12,0,0">
                     <StackPanel MaxWidth="700" HorizontalAlignment="Left">
                         <TextBlock Style="{StaticResource Hint}" Margin="0,0,0,10"
-                                   Text="Vul hier sleutels en adressen in voor plugins. Geheimen worden versleuteld bewaard (alleen leesbaar voor jouw Windows-account). Aanzetten en plaatsen doe je in Widgets of met de editor. Nieuwe plugins verschijnen na herstarten van dit venster." />
+                                   Text="Plugins zijn losse extra widgets (Bambu-printer, Tailscale, NetBird, ...). Download de zip van wat je nodig hebt en zet hem in de pluginmap: LiveSaver pakt hem zelf uit. Open daarna dit venster opnieuw, zet de widget aan in Widgets en vul hieronder de sleutels en adressen in. Geheimen worden versleuteld bewaard (alleen leesbaar voor jouw Windows-account)." />
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <Button Content="Plugins downloaden" Margin="0" Command="{Binding DownloadCommand}" />
+                            <Button Content="Pluginmap openen" Command="{Binding OpenFolderCommand}"
+                                    Style="{StaticResource SecondaryButton}" />
+                        </StackPanel>
                         <ItemsControl ItemsSource="{Binding Cards}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate DataType="{x:Type plugins:PluginCardViewModel}">

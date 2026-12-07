@@ -33,7 +33,7 @@ Elke widget zet je apart aan of uit, en het werkt op één of meerdere schermen,
 | Systeem | CPU, RAM, GPU, uptime, schijven, netwerk (met grafiekje), batterij       | Windows-prestatiemeters                |
 | Online  | Agenda (iCal, ook herhalende afspraken), nieuws (RSS/Atom)               | jouw links                             |
 | Homelab | Apparaten online (ping), Proxmox (nodes, CPU/RAM, VM's)                   | jouw netwerk                           |
-| Plugins | Tailscale-apparaten, NetBird-peers, Bambu Lab-printer, luchtkwaliteit, aftellen | API's via `widget.json` (zie hieronder) |
+| Plugins (los te downloaden) | Bambu Lab-printer, Tailscale-apparaten, NetBird-peers, luchtkwaliteit, aftellen | zie [Plugins](#plugins-optioneel) |
 
 Per widget kies je ook de plaats: linksboven, rechtsboven, midden, linksonder of rechtsonder.
 Geef widgets dezelfde **groepsnaam** (bv. `Homelab`) en ze delen één plek als **tabs die vanzelf wisselen**
@@ -129,9 +129,22 @@ schermbeveiliging zelf, ook na een herstart. Zolang de pc vergrendeld is (Win+L)
 toont Windows wel zijn eigen vergrendelscherm. Gebruik daarom "aanmeldingsscherm tonen" of de
 snelkoppeling met `/lock`.
 
+## Plugins (optioneel)
+
+Extra widgets zitten niet in de app zelf: je neemt enkel wat je nodig hebt. Ze staan in de map
+[`plugins/`](plugins) en bij elke release als losse `plugin-<naam>.zip`.
+
+1. LiveSaver → **Plugins** → **Plugins downloaden** (opent de nieuwste release) en download de zip.
+2. **Pluginmap openen** en zet de zip erin, niet uitpakken. LiveSaver pakt hem zelf uit.
+3. Open de instellingen opnieuw, zet de widget aan in **Widgets** en vul in **Plugins** in wat hij nodig heeft.
+
+Bijwerken = de nieuwe zip erin zetten (je sleutels blijven). Verwijderen = de map van de plugin weghalen.
+Kwam je van v1.4 of ouder: plugins die je gebruikte (bv. Tailscale/NetBird) worden automatisch
+naar je pluginmap verhuisd.
+
 ## Tailscale- en NetBird-widget
 
-Zet ze aan in **Widgets** (standaard in de groep *Homelab*) en vul in het tabblad **Plugins** in:
+Installeer `plugin-tailscale.zip` en/of `plugin-netbird.zip`, zet ze aan in **Widgets** (standaard in de groep *Homelab*) en vul in het tabblad **Plugins** in:
 
 - **Tailscale:** een API-sleutel uit de adminconsole: **Settings → Keys → Generate access token**
   (maximaal 90 dagen geldig; daarna een nieuwe invullen).
@@ -146,7 +159,7 @@ Toont live wat je printer doet: status, bestandsnaam, voortgang, resterende tijd
 temperaturen van nozzle, bed en kamer, en de spoelen in de AMS (de actieve licht op).
 LiveSaver praat rechtstreeks met de printer in je eigen netwerk (MQTT, poort 8883), niet via de cloud.
 
-Vul in het tabblad **Plugins** in, alles te vinden op het scherm van de printer:
+Installeer `plugin-bambu.zip`, zet de widget aan en vul in het tabblad **Plugins** in, alles te vinden op het scherm van de printer:
 
 - **IP-adres:** bij de netwerk-/wifi-instellingen. Geef de printer in je router best een vast IP.
 - **Serienummer:** bij de apparaatinfo (of in Bambu Studio bij de printer).
@@ -179,8 +192,8 @@ Buiten LiveSaver draait hij in demo-modus met voorbeeldgegevens. URL-opties:
 ## Eigen widgets (plugins) – zonder C# en zonder opnieuw te bouwen
 
 Een plugin is een map met een `widget.json` en een JavaScript-bestand. Zet de map in
-`%AppData%\LiveSaver\widgets\` (knop **Map eigen widgets** in de instellingen) en hij verschijnt
-in de widgetlijst onder de categorie *Eigen*.
+`%AppData%\LiveSaver\widgets\` (knop **Pluginmap openen** in het tabblad Plugins), of zet er een zip van
+in. Hij verschijnt in de widgetlijst onder de categorie uit `widget.json` (standaard *Eigen*).
 
 ```
 %AppData%\LiveSaver\widgets\mijn-widget\
@@ -190,7 +203,7 @@ in de widgetlijst onder de categorie *Eigen*.
 ```
 
 Heb je meer dan één script, gebruik dan `"scripts": ["helpers.js", "widget.js"]` in plaats van
-`"script"`: ze worden in die volgorde geladen (zie `widgets/bambu`).
+`"script"`: ze worden in die volgorde geladen (zie `plugins/bambu`).
 
 **widget.json**
 
@@ -198,6 +211,7 @@ Heb je meer dan één script, gebruik dan `"scripts": ["helpers.js", "widget.js"
 {
   "id": "mijn-widget",
   "label": "Mijn widget",
+  "version": "1.0.0",
   "defaultZone": "TopRight",
   "script": "widget.js",
   "style": "widget.css",
@@ -266,10 +280,10 @@ LiveSaver.registerWidget(MijnWidget);
 Beschikbare hulpjes: `LiveSaver.dom.h()`, `LiveSaver.format` (bytes, tijd, datum, ...),
 `LiveSaver.Gauge`, `LiveSaver.Bar`, `LiveSaver.icons` en alle CSS-klassen uit `themes/_shared/base.css`.
 
-**Testen zonder installeren:** zet je map in `widgets/` van dit project en open
+**Testen zonder installeren:** zet je map in `plugins/` van dit project en open
 `themes/neon/index.html?plugins=mijn-widget` in Chrome of Edge.
 
-Voorbeelden in [`widgets/`](widgets): **tailscale**, **netbird** en **luchtkwaliteit** (HTTP-bron), **bambu** (MQTT-bron) en
+Voorbeelden in [`plugins/`](plugins): **tailscale**, **netbird** en **luchtkwaliteit** (HTTP-bron), **bambu** (MQTT-bron) en
 **aftellen** (zonder databron, instelbaar via `options`).
 
 Zet geheimen (tokens, API-sleutels) niet rechtstreeks in `widget.json`, maar gebruik `settings` met
@@ -291,7 +305,7 @@ src/LiveSaver/
   Widgets/        catalogus van alle widgets
   Settings/       instellingen + opslag; Ui/ = instellingenvenster (MVVM)
   Install/        kopiëren naar Programs en registreren als schermbeveiliging
-  Plugins/        plugin-widgets zoeken (widget.json)
+  Plugins/        plugin-widgets zoeken (widget.json); Install/ = zips uitpakken en oude plugins verhuizen
   Updates/        nieuwe versie zoeken op GitHub, downloaden, controleren en installeren
   Settings/Ui/Editor/  venster en sessie van de layout-editor
   Settings/Ui/Themes/  licht/donker-palet en titelbalk van het instellingenvenster
@@ -299,7 +313,7 @@ themes/
   _shared/        loader, basis-CSS, core (app, brug, demo), editor/ en één bestand per widget
   neon/           Neon Grid-thema (Orbitron/Rajdhani, OFL-licentie)
   minimal/        zwart, dunne letters
-widgets/          meegeleverde plugins (tailscale, netbird, bambu, luchtkwaliteit, aftellen)
+plugins/          optionele plugins, elk als eigen zip bij een release (bambu, tailscale, netbird, ...)
 installer/        Inno Setup-script voor LiveSaver-Setup-*.exe
 .github/workflows build op Windows; een tag v* maakt een release
 ```

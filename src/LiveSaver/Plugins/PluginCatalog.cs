@@ -1,16 +1,17 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using LiveSaver.Infrastructure;
+using LiveSaver.Plugins.Install;
 
 namespace LiveSaver.Plugins;
 
 /// <summary>
-/// Zoekt plugin-widgets: ingebouwd (map "widgets" naast de .scr) en eigen
-/// (%AppData%\LiveSaver\widgets). Elke submap met een geldige widget.json is één widget.
+/// Zoekt plugin-widgets in %AppData%\LiveSaver\widgets. Elke submap met een geldige widget.json is
+/// één widget; zips in die map worden eerst uitgepakt. Plugins zitten niet meer in de app zelf,
+/// je downloadt ze los (map plugins/ in de repo, of plugin-*.zip bij elke release).
 /// </summary>
 public static partial class PluginCatalog
 {
-    public const string BuiltInHost = "builtin-widgets.livesaver";
     public const string UserHost = "user-widgets.livesaver";
 
     private static IReadOnlyList<PluginWidget>? _all;
@@ -25,26 +26,26 @@ public static partial class PluginCatalog
 
     private static List<PluginWidget> Discover()
     {
-        var found = Scan(AppPaths.BuiltInWidgetsDir, BuiltInHost, isBuiltIn: true)
-            .Concat(Scan(AppPaths.UserWidgetsDir, UserHost, isBuiltIn: false));
+        LegacyPluginMigration.Run();
+        PluginZipInstaller.InstallAll(AppPaths.UserWidgetsDir);
 
-        // Eigen plugins mogen een ingebouwde met dezelfde id vervangen; ingebouwde widgets niet.
+        // Een plugin mag geen ingebouwde widget vervangen.
         var builtInIds = Widgets.WidgetCatalog.BuiltIn.Select(w => w.Id).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        return found
+        return Scan(AppPaths.UserWidgetsDir, UserHost)
             .Where(p => !builtInIds.Contains(p.Id))
             .GroupBy(p => p.Id, StringComparer.OrdinalIgnoreCase)
-            .Select(g => g.OrderBy(p => p.IsBuiltIn).First())
+            .Select(g => g.First())
             .ToList();
     }
 
-    private static IEnumerable<PluginWidget> Scan(string root, string host, bool isBuiltIn)
+    private static IEnumerable<PluginWidget> Scan(string root, string host)
     {
         if (!Directory.Exists(root)) yield break;
 
         foreach (var folder in Directory.GetDirectories(root).Order())
         {
             if (TryLoad(folder) is { } manifest)
-                yield return new PluginWidget(manifest, folder, host, isBuiltIn);
+                yield return new PluginWidget(manifest, folder, host);
         }
     }
 
@@ -56,8 +57,9 @@ public static partial class PluginCatalog
         try
         {
             var manifest = JsonSerializer.Deserialize<PluginManifest>(File.ReadAllText(file), JsonDefaults.File);
-            if (manifest is null || !ValidId().IsMatch(manifest.Id)) throw new InvalidDataException("ongeldige id");
-            if (!File.Exists(Path.Combine(folder, manifest.Script))) throw new FileNotFoundException(manifest.Script);
+            if (manifest is null || !IsValidId(manifest.Id)) throw new InvalidDataException("ongeldige id");
+            if (manifest.AllScripts.FirstOrDefault(s => !File.Exists(Path.Combine(folder, s))) is { } missing)
+                throw new FileNotFoundException(missing);
             return manifest;
         }
         catch (Exception ex)
@@ -66,6 +68,8 @@ public static partial class PluginCatalog
             return null;
         }
     }
+
+    public static bool IsValidId(string id) => ValidId().IsMatch(id);
 
     [GeneratedRegex("^[a-z0-9][a-z0-9-]{1,40}$")]
     private static partial Regex ValidId();

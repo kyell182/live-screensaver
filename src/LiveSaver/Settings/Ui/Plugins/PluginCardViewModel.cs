@@ -11,7 +11,7 @@ public sealed class PluginCardViewModel
         Name = string.IsNullOrWhiteSpace(plugin.Manifest.Label) ? plugin.Id : plugin.Manifest.Label;
         Details = string.Join(" · ", new[]
         {
-            plugin.IsBuiltIn ? "meegeleverd" : "eigen plugin",
+            string.IsNullOrWhiteSpace(plugin.Manifest.Version) ? null : $"versie {plugin.Manifest.Version}",
             string.IsNullOrWhiteSpace(plugin.Manifest.Author) ? null : $"door {plugin.Manifest.Author}",
             plugin.Manifest.Source is null ? "geen internetbron" : "haalt gegevens op"
         }.Where(s => s is not null));

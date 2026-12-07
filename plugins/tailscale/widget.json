@@ -1,6 +1,7 @@
 {
   "id": "tailscale",
   "label": "Tailscale-apparaten",
+  "version": "1.0.0",
   "category": "Homelab",
   "author": "LiveSaver",
   "defaultZone": "TopLeft",

@@ -15,6 +15,8 @@ public sealed class PluginManifest
 
     /// <summary>Optioneel: standaard in deze groep (wisselende tabs), bv. "Homelab".</summary>
     public string? DefaultGroup { get; set; }
+    /// <summary>Versie van de plugin, bv. "1.0.0" (enkel ter info in het tabblad Plugins).</summary>
+    public string? Version { get; set; }
     public string Script { get; set; } = "widget.js";
     /// <summary>Optioneel: meerdere scripts, in deze volgorde geladen (hulpbestanden eerst). Vervangt <see cref="Script"/>.</summary>
     public List<string> Scripts { get; set; } = new();

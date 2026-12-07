@@ -1,4 +1,4 @@
-# LiveSaver bouwen – maakt per processortype een map in .\dist met LiveSaver.exe, themes\ en widgets\
+# LiveSaver bouwen – maakt per processortype een map in .\dist met LiveSaver.exe en themes\
 # (de .scr maakt het programma zelf aan bij "Installeren en instellen")
 # Vereist: .NET 8 SDK (winget install Microsoft.DotNet.SDK.8)
 #

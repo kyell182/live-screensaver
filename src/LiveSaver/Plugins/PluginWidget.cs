@@ -4,7 +4,7 @@ using LiveSaver.Widgets;
 namespace LiveSaver.Plugins;
 
 /// <summary>Een gevonden plugin: manifest + waar de bestanden staan.</summary>
-public sealed record PluginWidget(PluginManifest Manifest, string Folder, string HostName, bool IsBuiltIn)
+public sealed record PluginWidget(PluginManifest Manifest, string Folder, string HostName)
 {
     public const string SourcePrefix = "plugin:";
 

@@ -31,11 +31,6 @@
           CopyToOutputDirectory="PreserveNewest"
           CopyToPublishDirectory="PreserveNewest"
           ExcludeFromSingleFile="true" />
-    <None Include="..\..\widgets\**\*"
-          LinkBase="widgets"
-          CopyToOutputDirectory="PreserveNewest"
-          CopyToPublishDirectory="PreserveNewest"
-          ExcludeFromSingleFile="true" />
   </ItemGroup>
 
 </Project>

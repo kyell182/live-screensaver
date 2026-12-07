@@ -1,6 +1,7 @@
 {
   "id": "aftellen",
   "label": "Aftellen (voorbeeldplugin)",
+  "version": "1.0.0",
   "category": "Eigen",
   "author": "LiveSaver",
   "defaultZone": "Center",

@@ -17,7 +17,6 @@ public static class AppPaths
     public static string UserThemesDir => Ensure(Path.Combine(RoamingDir, "themes"));
     public static string BuiltInThemesDir => Path.Combine(AppContext.BaseDirectory, "themes");
     public static string UserWidgetsDir => Ensure(Path.Combine(RoamingDir, "widgets"));
-    public static string BuiltInWidgetsDir => Path.Combine(AppContext.BaseDirectory, "widgets");
 
     public static string InstallDir => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", AppName);

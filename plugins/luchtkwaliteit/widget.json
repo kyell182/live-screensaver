@@ -1,6 +1,7 @@
 {
   "id": "luchtkwaliteit",
   "label": "Luchtkwaliteit (voorbeeldplugin)",
+  "version": "1.0.0",
   "category": "Eigen",
   "author": "LiveSaver",
   "defaultZone": "TopRight",

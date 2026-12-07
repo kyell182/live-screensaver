@@ -27,7 +27,6 @@ public static class AppInstaller
         var targetExe = Path.Combine(AppPaths.InstallDir, "LiveSaver.exe");
         File.Copy(exe, targetExe, overwrite: true);
         CopyDirectory(AppPaths.BuiltInThemesDir, Path.Combine(AppPaths.InstallDir, "themes"));
-        CopyDirectory(AppPaths.BuiltInWidgetsDir, Path.Combine(AppPaths.InstallDir, "widgets"));
 
         AppLog.Info($"Geïnstalleerd in {AppPaths.InstallDir}");
         return EnsureScrBeside(targetExe);

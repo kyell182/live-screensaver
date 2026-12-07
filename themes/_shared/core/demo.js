@@ -1,7 +1,7 @@
 /*
  * Demo-modus: speelt het programma na met voorbeeldgegevens.
  * Opties via de URL, bv. index.html?accent=ff2e88&layout=minimal&widgets=clock,date,weather
- * Plugins testen: index.html?plugins=luchtkwaliteit,aftellen (uit de map widgets/ van het project)
+ * Plugins testen: index.html?plugins=luchtkwaliteit,aftellen (uit de map plugins/ van het project)
  * Groep testen:   index.html?plugins=tailscale,netbird&group=Homelab:hosts,proxmox,tailscale,netbird
  */
 LiveSaver.Demo = class Demo {
@@ -36,7 +36,7 @@ LiveSaver.Demo = class Demo {
   async loadManifests() {
     const entries = await Promise.all(this.pluginIds.map(async (id) => {
       try {
-        const response = await fetch(`../../widgets/${id}/widget.json`);
+        const response = await fetch(`../../plugins/${id}/widget.json`);
         return [id, await response.json()];
       } catch {
         return [id, {}];
@@ -47,7 +47,7 @@ LiveSaver.Demo = class Demo {
 
   pluginAsset(id) {
     const manifest = this.manifests.get(id) || {};
-    const base = `../../widgets/${id}/`;
+    const base = `../../plugins/${id}/`;
     const scripts = manifest.scripts?.length ? manifest.scripts : [manifest.script || "widget.js"];
     return {
       id,

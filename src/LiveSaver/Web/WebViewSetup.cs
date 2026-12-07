@@ -28,9 +28,5 @@ public static class WebViewSetup
             ThemeCatalog.UserHost, AppPaths.UserThemesDir, CoreWebView2HostResourceAccessKind.Allow);
         core.SetVirtualHostNameToFolderMapping(
             PluginCatalog.UserHost, AppPaths.UserWidgetsDir, CoreWebView2HostResourceAccessKind.Allow);
-
-        if (Directory.Exists(AppPaths.BuiltInWidgetsDir))
-            core.SetVirtualHostNameToFolderMapping(
-                PluginCatalog.BuiltInHost, AppPaths.BuiltInWidgetsDir, CoreWebView2HostResourceAccessKind.Allow);
     }
 }
