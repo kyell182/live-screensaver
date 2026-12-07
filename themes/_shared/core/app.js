@@ -126,15 +126,20 @@ LiveSaver.App = class App {
 
   /** Elke seconde, precies op de seconde. */
   startClock() {
-    const run = () => {
+    const tickWidgets = () => {
       const now = new Date();
       for (const widget of this.widgets) {
         try { widget.tick(now); } catch (err) { console.error(err); }
       }
+    };
+    const run = () => {
+      tickWidgets();
       for (const group of this.groups.values()) group.tick();
       setTimeout(run, 1000 - (Date.now() % 1000) + 5);
     };
     run();
+    // Klaargezet scherm (snel vergrendelen) wordt zichtbaar: meteen de juiste tijd, niet pas bij de volgende tik.
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) tickWidgets(); });
   }
 
   markEmptyZones() {

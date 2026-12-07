@@ -41,6 +41,9 @@ public sealed class BehaviourOptions
 
     /// <summary>Eén keer per dag op GitHub kijken naar een nieuwe versie en die stil installeren.</summary>
     public bool AutoUpdate { get; set; } = true;
+
+    /// <summary>Snel vergrendelen: een achtergrondproces houdt het live scherm klaar voor Ctrl+Alt+L.</summary>
+    public bool FastLock { get; set; }
 }
 
 public sealed class WeatherOptions

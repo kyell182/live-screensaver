@@ -118,6 +118,19 @@ schermbeveiliging zelf, ook na een herstart. Zolang de pc vergrendeld is (Win+L)
 toont Windows wel zijn eigen vergrendelscherm. Gebruik daarom "aanmeldingsscherm tonen" of de
 snelkoppeling met `/lock`.
 
+## Snel vergrendelen (Ctrl+Alt+L)
+
+Ctrl+Alt+L toont je live scherm en vergrendelt Windows zodra je terugkomt (een Win+L met widgets).
+Standaard start dat telkens LiveSaver op (ruim een seconde). Zet in **Schermbeveiliging → Snel vergrendelen**
+het vinkje aan, dan blijft LiveSaver op de achtergrond klaarstaan en verschijnt het scherm meteen.
+
+- Start mee bij het aanmelden; kost ongeveer 150–300 MB geheugen, bijna geen processor zolang het verborgen is.
+- Het achtergrondproces vangt Ctrl+Alt+L zelf op; de sneltoets gaat daarom van de snelkoppeling
+  *LiveSaver - scherm vergrendelen* (de snelkoppeling zelf blijft en werkt ook gewoon). Zet je het uit,
+  dan komt de sneltoets terug op de snelkoppeling.
+- Gebruikt een ander programma Ctrl+Alt+L al, dan houdt de snelkoppeling de sneltoets (zie het logbestand).
+- Gewijzigde instellingen en schermen neemt het vanzelf over; na een update herstart het zichzelf.
+
 ## Plugins (optioneel)
 
 Extra widgets zoals de **Bambu Lab-printer**, **Tailscale** en **NetBird** zitten niet in de app: je kiest

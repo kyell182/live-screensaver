@@ -46,6 +46,7 @@ public sealed class UpdateInstaller
         if (File.Exists(scr)) Replace(Path.Combine(extractedDir, "LiveSaver.exe"), scr);
 
         AppLog.Info($"Update geïnstalleerd in {targetDir}");
+        Agent.AgentSignals.TrySend(Agent.AgentSignals.Restart); // achtergrondproces start de nieuwe versie
     }
 
     private static void Replace(string source, string target)

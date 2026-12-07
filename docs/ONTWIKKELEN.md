@@ -19,6 +19,7 @@ alleen de **WebView2 Runtime**, die standaard op Windows 10 (bijgewerkt) en 11 s
 
 ```
 src/LiveSaver/
+  Agent/          snel vergrendelen: achtergrondproces (/agent), seintjes tussen processen, klaargezet scherm
   Startup/        start (/s, /p, /c, /lock), de schermbeveiliging zelf, voorbeeldvenster
   Screens/        schermen opsommen, venster per scherm, layout per scherm
   Input/          globale muis-/toetsenbordhook: stoppen bij invoer

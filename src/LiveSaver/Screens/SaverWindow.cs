@@ -14,12 +14,20 @@ public sealed class SaverWindow : Window
     private readonly MonitorInfo _monitor;
     private WebView2? _webView;
     private WebBridge? _bridge;
+    private bool _parked;
 
     /// <param name="blockScreensaver">Bij live vergrendelen: de schermbeveiliging van Windows tegenhouden.</param>
-    public SaverWindow(MonitorInfo monitor, bool blockScreensaver = false)
+    /// <param name="parked">Buiten beeld klaarzetten (snel vergrendelen); <see cref="Present"/> toont het venster.</param>
+    public SaverWindow(MonitorInfo monitor, bool blockScreensaver = false, bool parked = false)
     {
         _monitor = monitor;
+        _parked = parked;
         if (blockScreensaver) ScreensaverBlocker.Attach(this);
+        if (parked)
+        {
+            ShowActivated = false;
+            HiddenFromAltTab.Apply(this);
+        }
 
         WindowStyle = WindowStyle.None;
         ResizeMode = ResizeMode.NoResize;
@@ -41,6 +49,7 @@ public sealed class SaverWindow : Window
             _webView = new WebView2();
             Content = _webView;
             _bridge = await ThemePage.LoadAsync(_webView, theme, hub, config);
+            if (_parked) _webView.Visibility = Visibility.Hidden; // niet tekenen zolang het buiten beeld staat
         }
         catch (Exception ex)
         {
@@ -56,5 +65,26 @@ public sealed class SaverWindow : Window
         base.OnClosed(e);
     }
 
-    private void PlaceOnMonitor() => WindowPlacer.Cover(this, _monitor.Bounds, activate: _monitor.IsPrimary);
+    /// <summary>Klaargezet venster meteen tonen over zijn scherm.</summary>
+    public void Present()
+    {
+        _parked = false;
+        if (_webView is not null) _webView.Visibility = Visibility.Visible;
+        PlaceOnMonitor();
+        if (_monitor.IsPrimary) Activate();
+    }
+
+    /// <summary>Terug buiten beeld zetten en niet meer tekenen, klaar voor de volgende keer.</summary>
+    public void Park()
+    {
+        _parked = true;
+        if (_webView is not null) _webView.Visibility = Visibility.Hidden;
+        PlaceOnMonitor();
+    }
+
+    private void PlaceOnMonitor()
+    {
+        if (_parked) WindowPlacer.Park(this, _monitor.Bounds);
+        else WindowPlacer.Cover(this, _monitor.Bounds, activate: _monitor.IsPrimary);
+    }
 }

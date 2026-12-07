@@ -1,6 +1,8 @@
 using System.Windows;
 using LiveSaver.Infrastructure;
+using LiveSaver.Agent;
 using LiveSaver.Install;
+using LiveSaver.Settings;
 
 namespace LiveSaver.Startup;
 
@@ -28,14 +30,29 @@ public sealed class RegistrationMode : IAppMode
             var lockOnResume = !current.IsOurs || current.LockOnResume;
             ScreensaverRegistration.Apply(scr, timeout, lockOnResume);
             AppLog.Info($"Ingesteld als schermbeveiliging ({timeout} min)");
+            RestartAgentIfEnabled(exe);
         }
-        else if (current.IsOurs)
+        else
         {
-            ScreensaverRegistration.Disable();
-            AppLog.Info("Schermbeveiliging uitgeschakeld (verwijderd)");
+            // Verwijderen: ook het achtergrondproces stoppen en niet meer laten meestarten.
+            AgentSignals.TrySend(AgentSignals.Quit);
+            AgentAutostart.Set(false, exe);
+            if (current.IsOurs)
+            {
+                ScreensaverRegistration.Disable();
+                AppLog.Info("Schermbeveiliging uitgeschakeld (verwijderd)");
+            }
         }
 
         Application.Current.Shutdown(0);
+    }
+
+    /// <summary>Na (her)installeren: snel vergrendelen aan? Dan de nieuwe versie van het achtergrondproces starten.</summary>
+    private static void RestartAgentIfEnabled(string exe)
+    {
+        if (!new SettingsStore().LoadRaw().Behaviour.FastLock) return;
+        AgentAutostart.Set(true, exe);
+        if (!AgentSignals.TrySend(AgentSignals.Restart)) AgentControl.Start();
     }
 
     public void Dispose() { }

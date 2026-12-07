@@ -23,6 +23,7 @@ public sealed class SettingsViewModel : ObservableObject
         Appearance = new AppearanceViewModel(_settings);
         Sources = new SourcesViewModel(_settings);
         Screensaver = new ScreensaverViewModel(Save);
+        FastLock = new FastLockViewModel(_settings, Save);
         Updates = new UpdatesViewModel(_settings);
         Widgets = new ObservableCollection<WidgetItemViewModel>(CreateWidgetItems(_settings));
         Monitors = CreateMonitorItems(_settings);
@@ -39,6 +40,7 @@ public sealed class SettingsViewModel : ObservableObject
     public AppearanceViewModel Appearance { get; }
     public SourcesViewModel Sources { get; }
     public ScreensaverViewModel Screensaver { get; }
+    public FastLockViewModel FastLock { get; }
     public UpdatesViewModel Updates { get; }
     public ObservableCollection<WidgetItemViewModel> Widgets { get; }
     public IReadOnlyList<MonitorItemViewModel> Monitors { get; }

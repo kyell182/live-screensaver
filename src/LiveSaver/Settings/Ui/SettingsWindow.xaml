@@ -366,6 +366,16 @@
                             </StackPanel>
                         </Border>
 
+                        <Border Style="{StaticResource Card}" DataContext="{Binding FastLock}">
+                            <StackPanel>
+                                <TextBlock Text="Snel vergrendelen (Ctrl+Alt+L)" Style="{StaticResource Heading}" />
+                                <TextBlock Style="{StaticResource Hint}"
+                                           Text="LiveSaver blijft op de achtergrond klaarstaan, zodat Ctrl+Alt+L je live scherm meteen toont in plaats van na ruim een seconde. Kost ongeveer 150–300 MB geheugen; zolang het scherm verborgen is, gebruikt het bijna geen processor. Start mee bij het aanmelden." />
+                                <CheckBox Content="Snel vergrendelen (blijft op de achtergrond actief)" IsChecked="{Binding Enabled}" />
+                                <TextBlock Text="{Binding Status}" Foreground="{DynamicResource Accent}" Margin="0,6,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+
                         <Border Style="{StaticResource Card}" DataContext="{Binding Updates}">
                             <StackPanel>
                                 <TextBlock Text="Updates" Style="{StaticResource Heading}" />
