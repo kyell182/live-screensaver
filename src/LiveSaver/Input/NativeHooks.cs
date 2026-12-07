@@ -8,6 +8,9 @@ internal static class NativeHooks
     public const int KeyboardLowLevel = 13;
     public const int MouseLowLevel = 14;
 
+    public const int WmKeyDown = 0x0100;
+    public const int WmSysKeyDown = 0x0104;
+
     public const int WmMouseMove = 0x0200;
     public const int WmMouseWheel = 0x020A;
     public const int WmMouseHWheel = 0x020E;

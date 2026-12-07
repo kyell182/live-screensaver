@@ -44,7 +44,9 @@ public sealed class InputWatcher : IDisposable
 
     private IntPtr OnKeyboard(int code, IntPtr wParam, IntPtr lParam)
     {
-        if (code >= 0) Fire();
+        // Alleen indrukken telt: het loslaten van de sneltoets (bv. Ctrl+Alt+L) mag niet stoppen.
+        var message = wParam.ToInt32();
+        if (code >= 0 && message is NativeHooks.WmKeyDown or NativeHooks.WmSysKeyDown) Fire();
         return NativeHooks.CallNextHookEx(_keyboardHook, code, wParam, lParam);
     }
 
