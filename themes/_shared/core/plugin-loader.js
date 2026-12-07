@@ -17,10 +17,14 @@ LiveSaver.PluginLoader = class PluginLoader {
 
   async load(plugin) {
     if (plugin.styleUrl) this.addStyle(plugin.styleUrl);
-    try {
-      await this.addScript(plugin.scriptUrl);
-    } catch {
-      console.error(`Plugin ${plugin.id} kon niet laden (${plugin.scriptUrl})`);
+    // Hulpscripts eerst, in volgorde: het laatste script registreert de widget.
+    for (const url of plugin.scriptUrls || [plugin.scriptUrl]) {
+      try {
+        await this.addScript(url);
+      } catch {
+        console.error(`Plugin ${plugin.id} kon niet laden (${url})`);
+        return;
+      }
     }
   }
 

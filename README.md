@@ -33,7 +33,7 @@ Elke widget zet je apart aan of uit, en het werkt op één of meerdere schermen,
 | Systeem | CPU, RAM, GPU, uptime, schijven, netwerk (met grafiekje), batterij       | Windows-prestatiemeters                |
 | Online  | Agenda (iCal, ook herhalende afspraken), nieuws (RSS/Atom)               | jouw links                             |
 | Homelab | Apparaten online (ping), Proxmox (nodes, CPU/RAM, VM's)                   | jouw netwerk                           |
-| Plugins | Tailscale-apparaten, NetBird-peers, luchtkwaliteit, aftellen              | API's via `widget.json` (zie hieronder) |
+| Plugins | Tailscale-apparaten, NetBird-peers, Bambu Lab-printer, luchtkwaliteit, aftellen | API's via `widget.json` (zie hieronder) |
 
 Per widget kies je ook de plaats: linksboven, rechtsboven, midden, linksonder of rechtsonder.
 Geef widgets dezelfde **groepsnaam** (bv. `Homelab`) en ze delen één plek als **tabs die vanzelf wisselen**
@@ -140,6 +140,23 @@ Zet ze aan in **Widgets** (standaard in de groep *Homelab*) en vul in het tabbla
 
 Sleutels worden versleuteld bewaard. Klopt een sleutel niet, dan staat er `401` in het logbestand.
 
+## Bambu Lab-printer (H2S, H2D, X1, P1, A1)
+
+Toont live wat je printer doet: status, bestandsnaam, voortgang, resterende tijd en eindtijd, laag,
+temperaturen van nozzle, bed en kamer, en de spoelen in de AMS (de actieve licht op).
+LiveSaver praat rechtstreeks met de printer in je eigen netwerk (MQTT, poort 8883), niet via de cloud.
+
+Vul in het tabblad **Plugins** in, alles te vinden op het scherm van de printer:
+
+- **IP-adres:** bij de netwerk-/wifi-instellingen. Geef de printer in je router best een vast IP.
+- **Serienummer:** bij de apparaatinfo (of in Bambu Studio bij de printer).
+- **Toegangscode:** bij de netwerkinstellingen, naast *LAN only* (8 tekens). Wordt versleuteld bewaard.
+
+Probeer het eerst gewoon zo. Blijft de widget op *Verbinden met de printer…* staan en staat er in het
+logbestand een verbindingsfout, dan laat je firmware lokaal lezen alleen toe in **LAN only** met
+**Developer Mode**. Let op: dan werken de cloud en Bambu Handy niet meer; printen gaat dan via
+Bambu Studio in je eigen netwerk.
+
 ## Eigen thema maken
 
 Een thema is gewoon een map met HTML/CSS:
@@ -172,6 +189,9 @@ in de widgetlijst onder de categorie *Eigen*.
   widget.css      (optioneel)
 ```
 
+Heb je meer dan één script, gebruik dan `"scripts": ["helpers.js", "widget.js"]` in plaats van
+`"script"`: ze worden in die volgorde geladen (zie `widgets/bambu`).
+
 **widget.json**
 
 ```json
@@ -200,6 +220,22 @@ in de widgetlijst onder de categorie *Eigen*.
 - `source` is optioneel. LiveSaver haalt die URL periodiek op en geeft de JSON aan je widget.
   Zo kun je zonder C# alles tonen wat een JSON-API heeft: Home Assistant, Pi-hole, je eigen Raspberry Pi, ...
 - `options` is vrij; je widget leest het via `this.options`.
+- Een bron kan ook **MQTT** zijn: de widget krijgt dan elk bericht op dat topic, zonder te pollen.
+  `merge: true` voegt deelberichten samen tot één volledige status; `publish` stuurt af en toe
+  een bericht (bv. "stuur alles opnieuw"). Velden `username`, `password`, `topic` en `publish`
+  mogen ook `{{sleutel}}` bevatten. Gebruik `mqtts://` voor TLS; `ignoreCertificateErrors` voor
+  apparaten met een eigen certificaat.
+
+  ```json
+  "source": {
+    "type": "mqtt",
+    "url": "mqtt://{{broker}}:1883",
+    "username": "{{gebruiker}}",
+    "password": "{{wachtwoord}}",
+    "topic": "zigbee2mqtt/woonkamer",
+    "merge": true
+  }
+  ```
 - `id`: kleine letters, cijfers en `-`.
 
 **widget.js**
@@ -233,7 +269,7 @@ Beschikbare hulpjes: `LiveSaver.dom.h()`, `LiveSaver.format` (bytes, tijd, datum
 **Testen zonder installeren:** zet je map in `widgets/` van dit project en open
 `themes/neon/index.html?plugins=mijn-widget` in Chrome of Edge.
 
-Voorbeelden in [`widgets/`](widgets): **tailscale**, **netbird** en **luchtkwaliteit** (met databron) en
+Voorbeelden in [`widgets/`](widgets): **tailscale**, **netbird** en **luchtkwaliteit** (HTTP-bron), **bambu** (MQTT-bron) en
 **aftellen** (zonder databron, instelbaar via `options`).
 
 Zet geheimen (tokens, API-sleutels) niet rechtstreeks in `widget.json`, maar gebruik `settings` met
@@ -250,7 +286,7 @@ src/LiveSaver/
   Screens/        schermen opsommen, venster per scherm, layout per scherm
   Input/          globale muis-/toetsenbordhook: stoppen bij invoer
   Data/           DataHub: laat providers lopen en verdeelt updates over de schermen
-  Providers/      één map per bron (Weather, Media, Hardware, Network, Calendar, ...)
+  Providers/      één map per bron (Weather, Media, Hardware, Network, Calendar, Mqtt, ...)
   Web/            thema's zoeken, WebView2 instellen, brug naar de pagina
   Widgets/        catalogus van alle widgets
   Settings/       instellingen + opslag; Ui/ = instellingenvenster (MVVM)
@@ -263,7 +299,7 @@ themes/
   _shared/        loader, basis-CSS, core (app, brug, demo), editor/ en één bestand per widget
   neon/           Neon Grid-thema (Orbitron/Rajdhani, OFL-licentie)
   minimal/        zwart, dunne letters
-widgets/          meegeleverde plugins (tailscale, netbird, luchtkwaliteit, aftellen)
+widgets/          meegeleverde plugins (tailscale, netbird, bambu, luchtkwaliteit, aftellen)
 installer/        Inno Setup-script voor LiveSaver-Setup-*.exe
 .github/workflows build op Windows; een tag v* maakt een release
 ```

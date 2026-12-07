@@ -24,7 +24,7 @@ public sealed record PluginWidget(PluginManifest Manifest, string Folder, string
 
     public PluginAsset ToAsset() => new(
         Id,
-        BaseUrl + Manifest.Script,
+        Manifest.AllScripts.Select(script => BaseUrl + script).ToArray(),
         string.IsNullOrWhiteSpace(Manifest.Style) ? null : BaseUrl + Manifest.Style,
         SourceId,
         Manifest.Options);

@@ -16,6 +16,9 @@ public sealed class PluginManifest
     /// <summary>Optioneel: standaard in deze groep (wisselende tabs), bv. "Homelab".</summary>
     public string? DefaultGroup { get; set; }
     public string Script { get; set; } = "widget.js";
+    /// <summary>Optioneel: meerdere scripts, in deze volgorde geladen (hulpbestanden eerst). Vervangt <see cref="Script"/>.</summary>
+    public List<string> Scripts { get; set; } = new();
+    public IReadOnlyList<string> AllScripts => Scripts.Count > 0 ? Scripts : new[] { Script };
     public string? Style { get; set; }
 
     /// <summary>Optioneel: JSON die LiveSaver periodiek ophaalt en aan de widget geeft.</summary>
@@ -42,10 +45,41 @@ public sealed class PluginSettingDefinition
     public bool Secret { get; set; }
 }
 
+/// <summary>
+/// Waar een plugin zijn gegevens haalt. Twee soorten:
+///   "http" (standaard): periodiek een URL met JSON opvragen;
+///   "mqtt": verbinden met een MQTT-broker en berichten op een topic ontvangen (live).
+/// Overal mag {{sleutel}} staan voor een veld uit "settings".
+/// </summary>
 public sealed class PluginSource
 {
+    public string Type { get; set; } = "http";
+
+    /// <summary>http(s)://... voor HTTP, mqtt://host:1883 of mqtts://host:8883 voor MQTT.</summary>
     public string Url { get; set; } = "";
     public int IntervalSeconds { get; set; } = 60;
     public Dictionary<string, string> Headers { get; set; } = new();
     public bool IgnoreCertificateErrors { get; set; }
+
+    // ---- alleen voor MQTT ----
+    public string? Username { get; set; }
+    public string? Password { get; set; }
+    public string? Topic { get; set; }
+
+    /// <summary>Optioneel bericht dat na het verbinden (en eventueel periodiek) verstuurd wordt.</summary>
+    public PluginPublish? Publish { get; set; }
+
+    /// <summary>True: deelberichten samenvoegen tot één volledige toestand (zoals bij Bambu-printers).</summary>
+    public bool Merge { get; set; }
+
+    public bool IsMqtt => string.Equals(Type, "mqtt", StringComparison.OrdinalIgnoreCase);
+}
+
+public sealed class PluginPublish
+{
+    public string Topic { get; set; } = "";
+    public string Payload { get; set; } = "";
+
+    /// <summary>0 = alleen na het verbinden.</summary>
+    public int EverySeconds { get; set; }
 }

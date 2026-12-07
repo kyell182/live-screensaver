@@ -7,6 +7,7 @@ using LiveSaver.Providers.Network;
 using LiveSaver.Providers.News;
 using LiveSaver.Providers.Hosts;
 using LiveSaver.Providers.HttpJson;
+using LiveSaver.Providers.Mqtt;
 using LiveSaver.Providers.Proxmox;
 using LiveSaver.Providers.Hardware;
 using LiveSaver.Providers.Weather;
@@ -42,6 +43,9 @@ public sealed class ProviderFactory
 
     private IDataProvider? CreatePluginProvider(string sourceId) =>
         PluginCatalog.FindBySource(sourceId) is { } plugin && PluginSourceResolver.Resolve(plugin, _settings) is { } source
-            ? new HttpJsonProvider(sourceId, source)
+            ? CreateForSource(sourceId, source)
             : null;
+
+    private static IDataProvider CreateForSource(string sourceId, PluginSource source) =>
+        source.IsMqtt ? new MqttJsonProvider(sourceId, source) : new HttpJsonProvider(sourceId, source);
 }

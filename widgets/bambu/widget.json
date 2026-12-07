@@ -1,0 +1,48 @@
+{
+  "id": "bambu",
+  "label": "Bambu Lab-printer",
+  "category": "3D-printen",
+  "author": "LiveSaver",
+  "defaultZone": "TopRight",
+  "scripts": [
+    "bambu-state.js",
+    "widget.js"
+  ],
+  "style": "widget.css",
+  "settings": [
+    {
+      "key": "ip",
+      "label": "IP-adres van de printer",
+      "help": "Op het scherm van de printer bij de netwerkinstellingen, of in je router (bv. de UniFi-console). Geef de printer best een vast IP."
+    },
+    {
+      "key": "serial",
+      "label": "Serienummer",
+      "help": "Op het scherm van de printer bij Apparaat/Info, of in Bambu Studio bij de printer."
+    },
+    {
+      "key": "accessCode",
+      "label": "Toegangscode (LAN access code)",
+      "help": "Op het scherm van de printer bij de netwerkinstellingen, naast 'LAN only'. Je hoeft LAN only daarvoor niet aan te zetten.",
+      "secret": true
+    }
+  ],
+  "source": {
+    "type": "mqtt",
+    "url": "mqtts://{{ip}}:8883",
+    "username": "bblp",
+    "password": "{{accessCode}}",
+    "topic": "device/{{serial}}/report",
+    "publish": {
+      "topic": "device/{{serial}}/request",
+      "payload": "{\"pushing\":{\"sequence_id\":\"0\",\"command\":\"pushall\"}}",
+      "everySeconds": 300
+    },
+    "merge": true,
+    "ignoreCertificateErrors": true,
+    "intervalSeconds": 2
+  },
+  "options": {
+    "name": "Bambu H2S"
+  }
+}

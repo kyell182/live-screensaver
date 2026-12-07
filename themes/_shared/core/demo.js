@@ -25,10 +25,37 @@ LiveSaver.Demo = class Demo {
     this.group = { name: groupName, ids: (groupIds || "").split(",").filter(Boolean) };
   }
 
-  start() {
+  async start() {
+    this.manifests = await this.loadManifests();
     this.handler({ type: "config", config: this.buildConfig() });
     this.pushAll();
     setInterval(() => this.pushAll(), 2000);
+  }
+
+  /** Leest widget.json van elke plugin, zodat ook "scripts" en "options" kloppen. */
+  async loadManifests() {
+    const entries = await Promise.all(this.pluginIds.map(async (id) => {
+      try {
+        const response = await fetch(`../../widgets/${id}/widget.json`);
+        return [id, await response.json()];
+      } catch {
+        return [id, {}];
+      }
+    }));
+    return new Map(entries);
+  }
+
+  pluginAsset(id) {
+    const manifest = this.manifests.get(id) || {};
+    const base = `../../widgets/${id}/`;
+    const scripts = manifest.scripts?.length ? manifest.scripts : [manifest.script || "widget.js"];
+    return {
+      id,
+      scriptUrls: scripts.map((script) => base + script),
+      styleUrl: base + (manifest.style || "widget.css"),
+      source: `plugin:${id}`,
+      options: manifest.options || {},
+    };
   }
 
   buildConfig() {
@@ -48,13 +75,7 @@ LiveSaver.Demo = class Demo {
       widgets: ids.map((id) => ({ id, zone: Demo.DEFAULT_ZONES[id] || "center" }))
         .concat(this.pluginIds.map((id) => ({ id, zone: "topLeft" })))
         .map(withGroup),
-      plugins: this.pluginIds.map((id) => ({
-        id,
-        scriptUrl: `../../widgets/${id}/widget.js`,
-        styleUrl: `../../widgets/${id}/widget.css`,
-        source: `plugin:${id}`,
-        options: {},
-      })),
+      plugins: this.pluginIds.map((id) => this.pluginAsset(id)),
       monitor: { index: 0, isPrimary: true, layout },
       demo: true,
       edit: this.params.has("edit") ? this.editConfig() : null,
