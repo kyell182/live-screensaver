@@ -55,22 +55,12 @@ jobs:
             if ($LASTEXITCODE -ne 0) { throw "Installer voor $arch mislukt" }
           }
 
-      - name: Plugins inpakken (één zip per plugin)
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force dist/plugins | Out-Null
-          foreach ($dir in Get-ChildItem plugins -Directory) {
-            Compress-Archive -Path "$($dir.FullName)\*" -DestinationPath "dist/plugins/plugin-$($dir.Name).zip" -Force
-          }
-          Get-ChildItem dist/plugins
-
       - uses: actions/upload-artifact@v5
         with:
           name: LiveSaver
           path: |
             dist/*.zip
             dist/*.exe
-            dist/plugins/*.zip
 
       - name: Release maken
         if: github.ref_type == 'tag'
@@ -79,7 +69,6 @@ jobs:
           files: |
             dist/*.zip
             dist/*.exe
-            dist/plugins/*.zip
           generate_release_notes: true
           body: |
             ## Installeren
@@ -89,9 +78,5 @@ jobs:
 
             De **zip**-bestanden zijn de draagbare versie (uitpakken en `LiveSaver.exe` starten) en worden ook
             door de automatische updates gebruikt.
-
-            ## Plugins (optioneel)
-            De **plugin-*.zip**-bestanden zijn losse extra widgets (Bambu Lab-printer, Tailscale, NetBird, ...).
-            Download wat je nodig hebt en zet de zip in de pluginmap (LiveSaver → Plugins → *Pluginmap openen*).
 
             Windows SmartScreen kan waarschuwen omdat het programma niet ondertekend is: kies *Meer informatie* → *Toch uitvoeren*.

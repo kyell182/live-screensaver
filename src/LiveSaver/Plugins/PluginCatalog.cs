@@ -8,7 +8,7 @@ namespace LiveSaver.Plugins;
 /// <summary>
 /// Zoekt plugin-widgets in %AppData%\LiveSaver\widgets. Elke submap met een geldige widget.json is
 /// één widget; zips in die map worden eerst uitgepakt. Plugins zitten niet meer in de app zelf,
-/// je downloadt ze los (map plugins/ in de repo, of plugin-*.zip bij elke release).
+/// je kopieert ze zelf (bv. uit de map plugins/ van de repo).
 /// </summary>
 public static partial class PluginCatalog
 {

@@ -12,13 +12,13 @@ Losse, optionele widgets. Neem enkel wat je nodig hebt.
 
 ## Installeren
 
-1. Kies de plugins die je wilt: kopieer hun map uit deze map, of neem `plugin-<naam>.zip` bij een release.
+1. Kies de plugins die je wilt en kopieer hun map uit deze map (of een zip ervan).
 2. Klik in LiveSaver → Plugins op **Pluginmap openen** en zet de map of de zip daarin.
 3. Open de instellingen opnieuw (een zip wordt dan uitgepakt). Zet de widget aan in **Widgets** en vul
    in **Plugins** in wat hij nodig heeft.
 
-Een nieuwere versie installeren = de nieuwe zip er weer in zetten; de oude wordt vervangen, je
-ingevulde sleutels blijven. Verwijderen = de map van de plugin uit de pluginmap halen.
+Een nieuwere versie installeren = de nieuwe map of zip erover zetten. Je ingevulde sleutels en tokens
+blijven: die staan versleuteld in je instellingen, niet in de pluginmap. Verwijderen = de map van de plugin uit de pluginmap halen.
 
 ## Zelf een plugin maken
 

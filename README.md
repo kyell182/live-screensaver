@@ -131,21 +131,22 @@ snelkoppeling met `/lock`.
 
 ## Plugins (optioneel)
 
-Extra widgets zitten niet in de app zelf: je neemt enkel wat je nodig hebt. Ze staan in de map
-[`plugins/`](plugins) en bij elke release als losse `plugin-<naam>.zip`.
+Extra widgets zitten niet in de app zelf en niet in de release: je neemt enkel wat je nodig hebt
+uit de map [`plugins/`](plugins) van de repo, of je maakt je eigen.
 
 1. Kies welke plugins je wilt uit [`plugins/`](plugins) (of maak je eigen).
 2. LiveSaver → **Plugins** → **Pluginmap openen** en zet de map van de plugin erin, of een zip ervan
-   (zoals `plugin-bambu.zip` bij een release). Een zip pakt LiveSaver zelf uit.
+   als je die zelf gemaakt hebt. Een zip pakt LiveSaver zelf uit.
 3. Open de instellingen opnieuw, zet de widget aan in **Widgets** en vul in **Plugins** in wat hij nodig heeft.
 
-Bijwerken = de nieuwe zip erin zetten (je sleutels blijven). Verwijderen = de map van de plugin weghalen.
+Bijwerken = de nieuwe versie erover zetten. Je ingevulde sleutels en tokens blijven: ze staan
+versleuteld in je instellingen (per plugin-id), niet in de pluginmap. Verwijderen = de map van de plugin weghalen.
 Kwam je van v1.4 of ouder: plugins die je gebruikte (bv. Tailscale/NetBird) worden automatisch
 naar je pluginmap verhuisd.
 
 ## Tailscale- en NetBird-widget
 
-Installeer `plugin-tailscale.zip` en/of `plugin-netbird.zip`, zet ze aan in **Widgets** (standaard in de groep *Homelab*) en vul in het tabblad **Plugins** in:
+Zet `plugins/tailscale` en/of `plugins/netbird` in je pluginmap, zet ze aan in **Widgets** (standaard in de groep *Homelab*) en vul in het tabblad **Plugins** in:
 
 - **Tailscale:** een API-sleutel uit de adminconsole: **Settings → Keys → Generate access token**
   (maximaal 90 dagen geldig; daarna een nieuwe invullen).
@@ -160,7 +161,7 @@ Toont live wat je printer doet: status, bestandsnaam, voortgang, resterende tijd
 temperaturen van nozzle, bed en kamer, en de spoelen in de AMS (de actieve licht op).
 LiveSaver praat rechtstreeks met de printer in je eigen netwerk (MQTT, poort 8883), niet via de cloud.
 
-Installeer `plugin-bambu.zip`, zet de widget aan en vul in het tabblad **Plugins** in, alles te vinden op het scherm van de printer:
+Zet `plugins/bambu` in je pluginmap, zet de widget aan en vul in het tabblad **Plugins** in, alles te vinden op het scherm van de printer:
 
 - **IP-adres:** bij de netwerk-/wifi-instellingen. Geef de printer in je router best een vast IP.
 - **Serienummer:** bij de apparaatinfo (of in Bambu Studio bij de printer).
@@ -314,7 +315,7 @@ themes/
   _shared/        loader, basis-CSS, core (app, brug, demo), editor/ en één bestand per widget
   neon/           Neon Grid-thema (Orbitron/Rajdhani, OFL-licentie)
   minimal/        zwart, dunne letters
-plugins/          optionele plugins, elk als eigen zip bij een release (bambu, tailscale, netbird, ...)
+plugins/          optionele plugins, los te kopiëren (bambu, tailscale, netbird, ...); niet in de build
 installer/        Inno Setup-script voor LiveSaver-Setup-*.exe
 .github/workflows build op Windows; een tag v* maakt een release
 ```
