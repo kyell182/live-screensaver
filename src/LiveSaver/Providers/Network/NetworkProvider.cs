@@ -1,46 +1,48 @@
-using System.Diagnostics;
-using System.Net.NetworkInformation;
 using LiveSaver.Providers.Abstractions;
+using LiveSaver.Settings;
 
 namespace LiveSaver.Providers.Network;
 
-public sealed record NetworkSnapshot(string? Adapter, string? Ipv4, double DownBytesPerSec, double UpBytesPerSec, bool Online);
-
-/// <summary>Download-/uploadsnelheid en IP-adres van de actieve netwerkkaart.</summary>
+/// <summary>
+/// Alle actieve netwerkinterfaces (ethernet, wifi, VPN zoals Tailscale/NetBird) met hun snelheid,
+/// plus een samenvatting. Wat in de instellingen verborgen is, wordt hier al weggelaten.
+/// </summary>
 public sealed class NetworkProvider : DataProviderBase
 {
-    private readonly Stopwatch _clock = Stopwatch.StartNew();
-    private long _lastReceived;
-    private long _lastSent;
-    private TimeSpan _lastTime;
+    private readonly NetworkOptions _options;
+    private readonly InterfaceRates _rates = new();
+    private readonly InterfaceReader _reader;
 
-    public NetworkProvider() : base(SourceIds.Network, TimeSpan.FromSeconds(2)) { }
+    public NetworkProvider(NetworkOptions options) : base(SourceIds.Network, TimeSpan.FromSeconds(2))
+    {
+        _options = options;
+        _reader = new InterfaceReader(options);
+    }
 
     public override Task<object?> FetchAsync(CancellationToken ct)
     {
-        var adapters = ActiveAdapters.List();
-        var (received, sent) = TotalBytes(adapters);
-        var now = _clock.Elapsed;
-        var seconds = (now - _lastTime).TotalSeconds;
+        var active = AdapterCatalog.All().Where(a => a.IsUp).ToList();
+        var main = active.FirstOrDefault(a => a.HasGateway && a.Kind != AdapterKind.Vpn) ?? active.FirstOrDefault(a => a.HasGateway);
 
-        var down = _lastTime == TimeSpan.Zero || seconds <= 0 ? 0 : Math.Max(0, (received - _lastReceived) / seconds);
-        var up = _lastTime == TimeSpan.Zero || seconds <= 0 ? 0 : Math.Max(0, (sent - _lastSent) / seconds);
-        (_lastReceived, _lastSent, _lastTime) = (received, sent, now);
+        // Snelheden van álle actieve interfaces meten, zodat de tellers kloppen als je er een weer aanzet.
+        var rates = active.ToDictionary(a => a.Id, a => _rates.Measure(a.Adapter));
+        var visible = active.Where(a => AdapterCatalog.IsVisible(a, _options)).ToList();
 
-        var main = ActiveAdapters.WithGateway(adapters);
-        var snapshot = new NetworkSnapshot(main?.Name, ActiveAdapters.Ipv4Of(main), down, up, main is not null);
+        var interfaces = visible
+            .OrderByDescending(a => a == main).ThenBy(a => a.Kind).ThenBy(a => a.Name)
+            .Select(a => _reader.Read(a, a == main, rates[a.Id]))
+            .ToList();
+
+        // Totaal enkel over fysieke verbindingen: VPN-verkeer loopt er ook al over (anders dubbel geteld).
+        var physical = active.Where(a => a.Kind is AdapterKind.Ethernet or AdapterKind.Wifi).ToList();
+        var snapshot = new NetworkSnapshot(
+            main?.Name,
+            main is null ? null : _reader.Ipv4Of(main.Adapter),
+            physical.Sum(a => rates[a.Id].Down),
+            physical.Sum(a => rates[a.Id].Up),
+            main is not null,
+            interfaces,
+            active.Count - visible.Count);
         return Task.FromResult<object?>(snapshot);
-    }
-
-    private static (long Received, long Sent) TotalBytes(IEnumerable<NetworkInterface> adapters)
-    {
-        long received = 0, sent = 0;
-        foreach (var adapter in adapters)
-        {
-            var stats = adapter.GetIPStatistics();
-            received += stats.BytesReceived;
-            sent += stats.BytesSent;
-        }
-        return (received, sent);
     }
 }

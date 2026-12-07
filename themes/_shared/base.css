@@ -226,6 +226,25 @@ html, body {
 .net__meta { font-size: 0.75rem; color: var(--muted); }
 .widget--network.is-offline .net__meta { color: var(--danger); }
 
+/* Interfaces in de netwerkwidget */
+.net__list { display: flex; flex-direction: column; gap: 0.45rem; margin: 0.3rem 0; }
+.net-if__head { display: flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; }
+.net-if__kind {
+  flex: none; padding: 0.05rem 0.35rem; border-radius: 0.25rem;
+  font-size: 0.6rem; letter-spacing: 0.1em; color: var(--muted);
+  border: 1px solid var(--panel-border);
+}
+.net-if.is-main .net-if__kind { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.net-if--vpn .net-if__kind { color: var(--ok); }
+.net-if__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.net-if__rate { margin-left: auto; flex: none; font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: pre; }
+.net-if__details { margin-top: 0.1rem; font-size: 0.7rem; color: var(--muted); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.net-if__bars { display: inline-flex; align-items: flex-end; gap: 1px; height: 0.7rem; flex: none; }
+.net-if__bars i { width: 0.18rem; background: var(--muted); opacity: 0.35; }
+.net-if__bars i:nth-child(1) { height: 30%; } .net-if__bars i:nth-child(2) { height: 55%; }
+.net-if__bars i:nth-child(3) { height: 80%; } .net-if__bars i:nth-child(4) { height: 100%; }
+.net-if__bars i.is-on { background: var(--accent); opacity: 1; }
+
 /* ---------- Lijsten ---------- */
 
 .event {

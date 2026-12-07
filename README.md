@@ -31,7 +31,7 @@ Elke widget zet je apart aan of uit, en het werkt op één of meerdere schermen,
 | Tijd    | Klok, datum + weeknummer, begroeting, eigen bericht                       | de pagina zelf                         |
 | Weer    | Weer nu, 5-daagse verwachting                                            | Open-Meteo (gratis, geen account)      |
 | Media   | Nu aan het spelen, met hoes en voortgang                                 | Windows-mediasessie (Spotify, browser, VLC, ...) |
-| Systeem | CPU, RAM, GPU, uptime, schijven, netwerk (met grafiekje), batterij       | Windows-prestatiemeters                |
+| Systeem | CPU, RAM, GPU, uptime, schijven, batterij, netwerk: alle interfaces (LAN, wifi, VPN zoals Tailscale/NetBird) met IP, gateway, DNS en snelheid | Windows-prestatiemeters                |
 | Online  | Agenda (iCal, ook herhalende afspraken), nieuws (RSS/Atom)               | jouw links                             |
 | Homelab | Apparaten online (ping), Proxmox (nodes, CPU/RAM, VM's)                   | jouw netwerk                           |
 | Plugins (optioneel) | Bambu Lab-printer, Tailscale-apparaten, NetBird-peers, luchtkwaliteit, aftellen | zie [`plugins/`](plugins/README.md) |
@@ -169,6 +169,9 @@ Buiten LiveSaver draait hij in demo-modus met voorbeeldgegevens. URL-opties:
 - Een widget toont minder regels dan verwacht: er is niet genoeg plaats. Maak zijn vak groter in de editor,
   of zet een paar widgets samen in een groep.
 - GPU toont "n.v.t." op oudere Windows-versies zonder GPU-prestatiemeters.
+- Netwerk: welke interfaces en gegevens (IP, IPv6, MAC, gateway/DNS, wifi-naam) je toont, kies je in **Bronnen → Netwerk**.
+  Virtuele adapters (Hyper-V, WSL, ...) staan standaard uit. Toont hij de wifi-naam niet? Recente Windows-versies
+  geven die enkel als *Locatie* aan staat voor apps (Instellingen → Privacy → Locatie).
 - Een bedrijfsbeleid (GPO) kan de schermbeveiliging vastzetten; dan wint dat beleid.
 
 ---

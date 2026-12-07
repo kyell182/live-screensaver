@@ -1,4 +1,7 @@
-/* Download/upload met een mini-grafiekje van de laatste 2 minuten. */
+/*
+ * Netwerk: totale download/upload met een grafiekje van de laatste 2 minuten, en daaronder
+ * elke interface die je in de instellingen aanzet (LAN, wifi, VPN zoals Tailscale/NetBird).
+ */
 class NetworkWidget extends LiveSaver.Widget {
   static id = "network";
   static source = "network";
@@ -12,6 +15,7 @@ class NetworkWidget extends LiveSaver.Widget {
     this.up = h("span", "net__value", "–");
     this.meta = h("div", "net__meta", "");
     this.spark = h("div", "net__spark");
+    this.list = h("div", "net__list");
 
     body.append(
       h("div", "net__rates", [
@@ -19,6 +23,7 @@ class NetworkWidget extends LiveSaver.Widget {
         h("div", "net__rate", [svg(LiveSaver.icons.up), this.up]),
       ]),
       this.spark,
+      this.list,
       this.meta
     );
   }
@@ -27,12 +32,24 @@ class NetworkWidget extends LiveSaver.Widget {
     const f = LiveSaver.format;
     this.down.textContent = f.bitrate(n.downBytesPerSec);
     this.up.textContent = f.bitrate(n.upBytesPerSec);
-    this.meta.textContent = n.online ? [n.adapter, n.ipv4].filter(Boolean).join(" · ") : "Geen verbinding";
     this.el.classList.toggle("is-offline", !n.online);
+    this.renderInterfaces(n);
 
     this.history.push(n.downBytesPerSec || 0);
     if (this.history.length > NetworkWidget.HISTORY) this.history.shift();
     this.drawSpark();
+  }
+
+  /** Lijst van interfaces; oudere gegevens zonder lijst tonen enkel de hoofdverbinding. */
+  renderInterfaces(n) {
+    const interfaces = n.interfaces || [];
+    this.list.replaceChildren(...interfaces.map((i) => LiveSaver.NetworkInterfaceRow.render(i)));
+
+    const notes = [];
+    if (!n.online) notes.push("Geen verbinding");
+    else if (!interfaces.length) notes.push([n.adapter, n.ipv4].filter(Boolean).join(" · "));
+    if (n.hiddenCount) notes.push(`${n.hiddenCount} verborgen`);
+    this.meta.textContent = notes.join(" · ");
   }
 
   drawSpark() {

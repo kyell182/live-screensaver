@@ -30,7 +30,20 @@ LiveSaver.demoData = (() => {
         { name: "D:", label: "Data", totalBytes: 2e12, freeBytes: 1.2e12, percentUsed: 40 },
       ],
     }),
-    network: () => ({ adapter: "Wi-Fi", ipv4: "192.168.1.42", online: true, downBytesPerSec: wave(2.5e6, 2e6, 1.3), upBytesPerSec: wave(3e5, 2e5) }),
+    network: () => {
+      const down = wave(2.5e6, 2e6, 1.3), up = wave(3e5, 2e5);
+      return {
+        adapter: "Ethernet", ipv4: "192.168.1.42/24", online: true, downBytesPerSec: down, upBytesPerSec: up, hiddenCount: 2,
+        interfaces: [
+          { name: "Ethernet", kind: "ethernet", isMain: true, ipv4: "192.168.1.42/24", gateway: "192.168.1.1", dns: ["192.168.1.1", "1.1.1.1"],
+            linkBitsPerSec: 2.5e9, ipv6: null, mac: null, ssid: null, signalBars: null, downBytesPerSec: down * 0.8, upBytesPerSec: up * 0.7 },
+          { name: "Wi-Fi", kind: "wifi", isMain: false, ipv4: "192.168.1.57/24", gateway: "192.168.1.1", dns: ["192.168.1.1"],
+            linkBitsPerSec: 8.66e8, ipv6: null, mac: null, ssid: "Thuis-5G", signalBars: 4, downBytesPerSec: down * 0.2, upBytesPerSec: up * 0.3 },
+          { name: "Tailscale", kind: "vpn", isMain: false, ipv4: "100.101.12.7/32", gateway: null, dns: ["100.100.100.100"],
+            linkBitsPerSec: null, ipv6: null, mac: null, ssid: null, signalBars: null, downBytesPerSec: wave(4e4, 3e4), upBytesPerSec: wave(1e4, 8e3) },
+        ],
+      };
+    },
     battery: () => ({ hasBattery: true, percent: 76, charging: false, pluggedIn: false, remainingMinutes: 214 }),
     calendar: () => ({
       events: [

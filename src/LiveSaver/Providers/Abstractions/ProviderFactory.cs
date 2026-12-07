@@ -31,7 +31,7 @@ public sealed class ProviderFactory
         SourceIds.Media => new MediaProvider(),
         SourceIds.System => new SystemProvider(),
         SourceIds.Disks => new DisksProvider(),
-        SourceIds.Network => new NetworkProvider(),
+        SourceIds.Network => new NetworkProvider(_settings.Network),
         SourceIds.Battery => new BatteryProvider(),
         SourceIds.Calendar => new CalendarProvider(_settings.Calendar),
         SourceIds.News => new NewsProvider(_settings.News),

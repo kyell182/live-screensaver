@@ -12,6 +12,7 @@ public sealed class SaverSettings
     public NewsOptions News { get; set; } = new();
     public HostsOptions Ping { get; set; } = new();
     public ProxmoxOptions Proxmox { get; set; } = new();
+    public NetworkOptions Network { get; set; } = new();
 
     /// <summary>
     /// Ingevulde plugin-instellingen: plugin-id → (veld → waarde). Geheime velden zijn versleuteld

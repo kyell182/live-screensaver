@@ -231,6 +231,32 @@
                             </StackPanel>
                         </Border>
 
+                        <Border Style="{StaticResource Card}" DataContext="{Binding Network}">
+                            <StackPanel>
+                                <TextBlock Text="Netwerk" Style="{StaticResource Heading}" />
+                                <TextBlock Style="{StaticResource Hint}"
+                                           Text="Wat de netwerkwidget toont. Je schermbeveiliging is te zien voor iedereen die voorbijloopt: wat je hier uitzet, verlaat LiveSaver niet." />
+                                <TextBlock Text="Interfaces" FontWeight="SemiBold" Margin="0,8,0,2" />
+                                <ItemsControl ItemsSource="{Binding Interfaces}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Margin="0,2">
+                                                <CheckBox IsChecked="{Binding Visible}" Content="{Binding Name}" Margin="0" />
+                                                <TextBlock Text="{Binding Detail}" Style="{StaticResource Hint}" Margin="24,0,0,0" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <TextBlock Text="Gegevens" FontWeight="SemiBold" Margin="0,10,0,2" />
+                                <CheckBox Content="IPv4-adressen" IsChecked="{Binding ShowIpv4}" />
+                                <CheckBox Content="IPv6-adressen" IsChecked="{Binding ShowIpv6}" />
+                                <CheckBox Content="Gateway en DNS-servers" IsChecked="{Binding ShowGatewayDns}" />
+                                <CheckBox Content="Naam van het wifi-netwerk" IsChecked="{Binding ShowWifiName}" />
+                                <CheckBox Content="Linksnelheid" IsChecked="{Binding ShowLinkSpeed}" />
+                                <CheckBox Content="MAC-adressen" IsChecked="{Binding ShowMac}" />
+                            </StackPanel>
+                        </Border>
+
                         <Border Style="{StaticResource Card}">
                             <StackPanel>
                                 <TextBlock Text="Apparaten (ping)" Style="{StaticResource Heading}" />

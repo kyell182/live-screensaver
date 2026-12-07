@@ -28,6 +28,7 @@
     "widgets/gpu.js",
     "widgets/uptime.js",
     "widgets/disks.js",
+    "widgets/network-interface.js",
     "widgets/network.js",
     "widgets/battery.js",
     "widgets/calendar.js",

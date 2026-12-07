@@ -10,7 +10,11 @@ public sealed class SourcesViewModel : ObservableObject
     {
         _s = settings;
         _proxmoxSecret = SecretProtector.Unprotect(settings.Proxmox.ProtectedSecret);
+        Network = new NetworkOptionsViewModel(settings.Network);
     }
+
+    /// <summary>Welke interfaces en gegevens de netwerkwidget toont.</summary>
+    public NetworkOptionsViewModel Network { get; }
 
     public string City
     {
