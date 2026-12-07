@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Windows;
+using System.Windows.Threading;
 using LiveSaver.Agent;
 using LiveSaver.Infrastructure;
 using LiveSaver.Input;
@@ -20,6 +21,8 @@ public sealed class AgentMode : IAppMode
     private readonly List<IDisposable> _listeners = [];
     private bool _disposed;
     private bool _restartPending;
+    private DispatcherTimer? _hotkeyRetry;
+    private int _hotkeyAttempts;
 
     public void Start()
     {
@@ -51,25 +54,43 @@ public sealed class AgentMode : IAppMode
         _disposed = true;
         _updates?.Dispose();
         foreach (var listener in _listeners) listener.Dispose();
+        _hotkeyRetry?.Stop();
         _hotkey?.Dispose();
         _screen?.Dispose();
         _guard?.Dispose();
     }
 
-    /// <summary>Lukt het niet (een ander programma gebruikt Ctrl+Alt+L), dan houdt de snelkoppeling de sneltoets.</summary>
+    /// <summary>
+    /// Eerst de sneltoets van de snelkoppeling halen: Verkenner houdt Ctrl+Alt+L vast zolang de snelkoppeling
+    /// hem heeft. Verkenner laat hem niet altijd meteen los, dus blijven we proberen (eerst elke 2 s, daarna
+    /// elke 30 s). Tot dan werkt Ctrl+Alt+L gewoon via de snelkoppeling, die het seintje doorgeeft.
+    /// </summary>
     private void RegisterHotkey()
     {
         _hotkey = new GlobalHotkey('L');
-        if (_hotkey.IsRegistered)
+        _hotkey.Pressed += () => _screen?.Show();
+        LockShortcut.SetHotkey(enabled: false);
+        if (TryHotkey()) return;
+
+        _hotkeyRetry = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
+        _hotkeyRetry.Tick += (_, _) =>
         {
-            _hotkey.Pressed += () => _screen?.Show();
-            LockShortcut.SetHotkey(enabled: false);
-        }
-        else
-        {
-            AppLog.Info("Ctrl+Alt+L is al in gebruik door een ander programma; de snelkoppeling houdt de sneltoets");
-            LockShortcut.SetHotkey(enabled: true);
-        }
+            if (TryHotkey()) _hotkeyRetry?.Stop();
+            else if (++_hotkeyAttempts == 15)
+            {
+                _hotkeyRetry!.Interval = TimeSpan.FromSeconds(30);
+                AppLog.Info("Ctrl+Alt+L wordt nog vastgehouden (meestal door Verkenner tot die herstart of je opnieuw aanmeldt); " +
+                            "tot dan werkt de sneltoets via de snelkoppeling");
+            }
+        };
+        _hotkeyRetry.Start();
+    }
+
+    private bool TryHotkey()
+    {
+        if (_hotkey?.TryRegister() != true) return false;
+        AppLog.Info("Ctrl+Alt+L aangemeld door het achtergrondproces");
+        return true;
     }
 
     private void Quit()

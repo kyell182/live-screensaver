@@ -17,19 +17,26 @@ public sealed class GlobalHotkey : IDisposable
     private static readonly IntPtr MessageOnlyParent = new(-3);
 
     private readonly HwndSource _window;
+    private readonly uint _key;
 
-    /// <param name="key">Letter van de toets, bv. 'L'.</param>
+    /// <param name="key">Letter van de toets, bv. 'L'. Aanmelden gebeurt met <see cref="TryRegister"/>.</param>
     public GlobalHotkey(char key)
     {
+        _key = char.ToUpperInvariant(key);
         _window = new HwndSource(new HwndSourceParameters("LiveSaverHotkey") { ParentWindow = MessageOnlyParent });
         _window.AddHook(Hook);
-        IsRegistered = RegisterHotKey(_window.Handle, HotkeyId, ModControl | ModAlt | ModNoRepeat, char.ToUpperInvariant(key));
     }
 
     public event Action? Pressed;
 
-    /// <summary>False als een ander programma deze sneltoets al gebruikt.</summary>
-    public bool IsRegistered { get; }
+    public bool IsRegistered { get; private set; }
+
+    /// <summary>Probeert de sneltoets aan te melden; false zolang een ander programma (bv. Verkenner) hem nog vasthoudt.</summary>
+    public bool TryRegister()
+    {
+        if (!IsRegistered) IsRegistered = RegisterHotKey(_window.Handle, HotkeyId, ModControl | ModAlt | ModNoRepeat, _key);
+        return IsRegistered;
+    }
 
     public void Dispose()
     {
