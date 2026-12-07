@@ -9,9 +9,11 @@ namespace LiveSaver.Settings.Ui.Controls;
 /// </summary>
 public static class PasswordBoxAssist
 {
+    // Standaardwaarde null (niet ""): zo komt er ook bij een leeg veld een eerste wijziging binnen,
+    // en wordt de PasswordBox altijd aan dit hulpje gekoppeld.
     public static readonly DependencyProperty PasswordProperty = DependencyProperty.RegisterAttached(
         "Password", typeof(string), typeof(PasswordBoxAssist),
-        new FrameworkPropertyMetadata("", FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnPasswordChanged));
+        new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnPasswordChanged));
 
     private static readonly DependencyProperty IsSyncingProperty = DependencyProperty.RegisterAttached(
         "IsSyncing", typeof(bool), typeof(PasswordBoxAssist));
@@ -24,9 +26,13 @@ public static class PasswordBoxAssist
     {
         if (d is not PasswordBox box) return;
 
+        // Altijd (opnieuw) koppelen: eerst loskoppelen voorkomt dubbele meldingen.
         box.PasswordChanged -= OnBoxChanged;
-        if (!(bool)box.GetValue(IsSyncingProperty)) box.Password = e.NewValue as string ?? "";
         box.PasswordChanged += OnBoxChanged;
+
+        var value = e.NewValue as string ?? "";
+        if (!(bool)box.GetValue(IsSyncingProperty) && box.Password != value)
+            box.Password = value;
     }
 
     private static void OnBoxChanged(object sender, RoutedEventArgs e)

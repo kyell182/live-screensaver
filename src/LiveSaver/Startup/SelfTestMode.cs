@@ -1,7 +1,10 @@
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
 using LiveSaver.Infrastructure;
 using LiveSaver.Settings;
 using LiveSaver.Settings.Ui;
+using LiveSaver.Settings.Ui.Controls;
 using LiveSaver.Settings.Ui.Themes;
 
 namespace LiveSaver.Startup;
@@ -23,6 +26,7 @@ public sealed class SelfTestMode : IAppMode
                 ThemeManager.Apply(theme);
                 OpenAndClose(new SettingsWindow(new SettingsViewModel(new SettingsStore(settingsFile))));
             }
+            CheckPasswordFieldSavesTyping();
             AppLog.Info("Zelftest geslaagd");
             Application.Current.Shutdown(0);
         }
@@ -33,6 +37,30 @@ public sealed class SelfTestMode : IAppMode
     }
 
     public void Dispose() { }
+
+    /// <summary>Een leeg geheim veld moet wat je typt doorgeven (fout in v1.4.0).</summary>
+    private static void CheckPasswordFieldSavesTyping()
+    {
+        var probe = new Probe();
+        var box = new PasswordBox { DataContext = probe };
+        BindingOperations.SetBinding(box, PasswordBoxAssist.PasswordProperty,
+            new Binding(nameof(Probe.Value)) { Mode = BindingMode.TwoWay });
+
+        box.Password = "zelftest";
+        if (probe.Value != "zelftest")
+            throw new InvalidOperationException("Geheim invulveld bewaart getypte tekst niet");
+    }
+
+    private sealed class Probe : ObservableObject
+    {
+        private string _value = "";
+
+        public string Value
+        {
+            get => _value;
+            set => Set(ref _value, value);
+        }
+    }
 
     private static void OpenAndClose(Window window)
     {
