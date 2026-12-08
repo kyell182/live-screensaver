@@ -4,6 +4,7 @@ using System.Windows.Media;
 using LiveSaver.Data;
 using LiveSaver.Infrastructure;
 using LiveSaver.Web;
+using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.Wpf;
 
 namespace LiveSaver.Screens;
