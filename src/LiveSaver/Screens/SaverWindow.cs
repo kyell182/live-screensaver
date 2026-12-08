@@ -51,10 +51,15 @@ public sealed class SaverWindow : Window
             _bridge = await ThemePage.LoadAsync(_webView, theme, hub, config);
             if (_parked) _webView.Visibility = Visibility.Hidden; // niet tekenen zolang het buiten beeld staat
         }
+        catch (WebView2RuntimeNotFoundException ex)
+        {
+            AppLog.Error("WebView2 Runtime ontbreekt", ex);
+            Content = FallbackView.Create("WebView2 Runtime ontbreekt – installeer hem via go.microsoft.com/fwlink/p/?LinkId=2124703");
+        }
         catch (Exception ex)
         {
-            AppLog.Error("WebView2 kon niet starten (is de WebView2 Runtime geïnstalleerd?)", ex);
-            Content = FallbackView.Create("WebView2 Runtime ontbreekt – installeer hem via go.microsoft.com/fwlink/p/?LinkId=2124703");
+            AppLog.Error("Webweergave kon niet starten", ex);
+            Content = FallbackView.Create($"Webweergave kon niet starten ({ex.GetType().Name}) – meer in het logbestand");
         }
     }
 

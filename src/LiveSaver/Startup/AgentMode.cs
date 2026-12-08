@@ -34,6 +34,7 @@ public sealed class AgentMode : IAppMode
             return;
         }
 
+        AppPaths.WebViewProfile = "WebView2-agent"; // eigen map, zie AppPaths.WebViewProfile
         var dispatcher = Application.Current.Dispatcher;
         _screen = new ReadyScreen(dispatcher);
         _screen.Hidden += () => { if (_restartPending) Restart(); };

@@ -23,6 +23,7 @@ public sealed class MqttJsonProvider : DataProviderBase
     private bool _hasNewData;
     private DateTime _lastPublish = DateTime.MinValue;
     private DateTime _nextConnectAttempt = DateTime.MinValue;
+    private bool _unreachable;
 
     public MqttJsonProvider(string sourceId, PluginSource source)
         : base(sourceId, Max(TimeSpan.FromSeconds(source.IntervalSeconds), MinimumInterval))
@@ -45,13 +46,28 @@ public sealed class MqttJsonProvider : DataProviderBase
         }
     }
 
-    /// <summary>Verbindt opnieuw, maar na een mislukte poging pas na <see cref="RetryDelay"/> (printer uit = geen logspam).</summary>
+    /// <summary>
+    /// Verbindt opnieuw, maar na een mislukte poging pas na <see cref="RetryDelay"/>. Een toestel dat uit staat
+    /// (printer 's nachts) geeft één regel in het logbestand, niet elke halve minuut een nieuwe.
+    /// </summary>
     private async Task<bool> TryConnectAsync(CancellationToken ct)
     {
         if (DateTime.UtcNow < _nextConnectAttempt) return false;
         _nextConnectAttempt = DateTime.UtcNow + RetryDelay;
 
-        await _connection.ConnectAsync(ct); // fout → DataHub logt ze
+        try
+        {
+            await _connection.ConnectAsync(ct);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            if (!_unreachable)
+                AppLog.Info($"MQTT voor '{SourceId}' niet bereikbaar ({ex.GetType().Name}); nieuwe poging elke {RetryDelay.TotalSeconds:0} s");
+            _unreachable = true;
+            return false;
+        }
+
+        _unreachable = false;
         AppLog.Info($"MQTT verbonden voor '{SourceId}'");
         _nextConnectAttempt = DateTime.MinValue;
         _lastPublish = DateTime.MinValue; // na (her)verbinden meteen de volledige toestand vragen
