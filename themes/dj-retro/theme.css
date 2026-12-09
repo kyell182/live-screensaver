@@ -1,0 +1,18 @@
+/* DJ – Retro hifi: voorkant van een oude versterker (zie rig.js). Basis in ../_dj/. */
+
+:root { --display-ink: #6fffd6; }
+
+.amp { width: 100%; display: flex; flex-direction: column; gap: 1.6vh; padding: 2vh 1.8vw 1.4vh; }
+.amp__meters { display: flex; gap: 2vw; }
+.amp__meter { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.7vh; }
+.amp__meter .needle-meter { width: 100%; }
+
+.amp__controls { display: flex; align-items: center; gap: 1.6vw; padding-top: 1.2vh; border-top: 1px solid #0b0c10; }
+.amp__controls .vfd { flex: 1; }
+.amp__power { display: flex; flex-direction: column; align-items: center; gap: 0.4vh; }
+.amp__led { width: 0.9vh; height: 0.9vh; border-radius: 50%; background: #2a1d08; }
+.amp__led.is-on { background: #ffb21e; box-shadow: 0 0 0.9vh #ffb21e; }
+.knob--big { --knob-size: 4.2vh; }
+
+/* VFD-display zoals op oude hifi: turquoise op zwart */
+.vfd { letter-spacing: 0.08em; }

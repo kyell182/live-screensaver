@@ -76,14 +76,35 @@ LiveSaver.Demo = class Demo {
       showSeconds: true,
       userName: this.params.get("name") ?? "Kyell",
       message: this.params.get("message") ?? "",
-      burnInProtection: false,
+      care: this.care(),
       widgets: ids.map((id) => ({ id, zone: Demo.DEFAULT_ZONES[id] || "center" }))
         .concat(this.pluginIds.map((id) => ({ id, zone: "topLeft" })))
         .map(withGroup),
       plugins: this.pluginIds.map((id) => this.pluginAsset(id)),
       monitor: { index: 0, isPrimary: true, layout },
       demo: true,
+      audioBackground: this.params.has("spectrum"),
       edit: this.params.has("edit") ? this.editConfig() : null,
+    };
+  }
+
+  /**
+   * ?panel=oled → schermbescherming van dat soort scherm uitproberen; ?care=snel → in seconden i.p.v. minuten.
+   * Zonder ?panel geen bescherming (handig tijdens het ontwerpen).
+   */
+  care() {
+    const panel = this.params.get("panel");
+    if (!panel) return null;
+    const profiles = {
+      lcd: [120, 4, 1, 0, 1, 0], miniled: [120, 4, 0.9, 0, 0.9, 0],
+      oled: [30, 12, 1, 10, 0.6, 30], plasma: [30, 12, 0.9, 10, 0.6, 30],
+    };
+    const [shiftSeconds, shiftPixels, brightness, dimAfterMinutes, dimTo, blackAfterMinutes] = profiles[panel] || profiles.lcd;
+    const fast = this.params.get("care") === "snel" ? 1 / 60 : 1;
+    return {
+      shiftSeconds: fast === 1 ? shiftSeconds : 2,
+      shiftPixels, brightness, dimTo,
+      dimAfterMinutes: dimAfterMinutes * fast, blackAfterMinutes: blackAfterMinutes * fast,
     };
   }
 

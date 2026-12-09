@@ -1,0 +1,9 @@
+{
+  "name": "DJ – Platenspeler",
+  "author": "LiveSaver",
+  "description": "Een platenspeler van bovenaf met je albumhoes als label en een toonarm die meeloopt met het nummer, plus twee analoge naaldmeters op het echte geluid van je pc.",
+  "sources": [
+    "audio",
+    "media"
+  ]
+}

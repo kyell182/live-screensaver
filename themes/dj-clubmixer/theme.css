@@ -1,0 +1,13 @@
+/* DJ – Clubmixer: één groot mixerfront (zie rig.js). Basis in ../_dj/. */
+
+.clubmixer {
+  height: 34vh; width: min(100%, 24vw);
+  display: flex; flex-direction: column; gap: 1.2vh; padding: 1.4vh 1.2vw;
+}
+.clubmixer__head { display: flex; align-items: center; gap: 0.8vw; }
+.clubmixer__head .track-display { flex: 1; }
+.clubmixer__knobs { display: flex; justify-content: space-between; padding: 0 0.6vw; }
+.clubmixer__meters { flex: 1; min-height: 0; display: flex; justify-content: center; gap: 2vw; }
+.clubmixer__bands, .clubmixer__master { display: flex; gap: 0.9vw; }
+.clubmixer__bands { --led-width: 0.9vw; }
+.clubmixer__master { --led-width: 1.2vw; padding-left: 1vw; border-left: 1px solid #0b0c10; }

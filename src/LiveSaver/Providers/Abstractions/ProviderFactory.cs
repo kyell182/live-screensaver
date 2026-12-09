@@ -1,4 +1,5 @@
 using LiveSaver.Plugins;
+using LiveSaver.Providers.Audio;
 using LiveSaver.Providers.Battery;
 using LiveSaver.Providers.Calendar;
 using LiveSaver.Providers.Disks;
@@ -37,6 +38,7 @@ public sealed class ProviderFactory
         SourceIds.News => new NewsProvider(_settings.News),
         SourceIds.Ping => new PingProvider(_settings.Ping),
         SourceIds.Proxmox => new ProxmoxProvider(_settings.Proxmox),
+        SourceIds.Audio => new AudioProvider(),
         _ when sourceId.StartsWith(PluginWidget.SourcePrefix, StringComparison.Ordinal) => CreatePluginProvider(sourceId),
         _ => null
     };

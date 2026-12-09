@@ -3,25 +3,25 @@ using System.Runtime.InteropServices;
 namespace LiveSaver.Input;
 
 /// <summary>
-/// Meldt wanneer de gebruiker terug is: een toets, een muisklik of scrol, of een muisbeweging
-/// groter dan de drempel. Werkt globaal, dus ook als de webpagina de focus heeft.
+/// Meldt wanneer de gebruiker terug is: een toets, een muisklik of scrol, of een duidelijke muisbeweging
+/// (zie <see cref="MovementBurst"/>; een tik tegen de muis telt niet). Werkt globaal, dus ook als de webpagina de focus heeft.
 /// </summary>
 public sealed class InputWatcher : IDisposable
 {
     private static readonly TimeSpan GracePeriod = TimeSpan.FromSeconds(1.5);
 
-    private readonly int _threshold;
+    private readonly MovementBurst? _movement;
     private readonly DateTime _startedAt = DateTime.UtcNow;
     private readonly NativeHooks.HookProc _keyboardProc; // velden houden de delegates in leven
     private readonly NativeHooks.HookProc _mouseProc;
     private IntPtr _keyboardHook;
     private IntPtr _mouseHook;
-    private NativeHooks.Point? _origin;
     private bool _fired;
 
-    public InputWatcher(int mouseThresholdPixels)
+    public InputWatcher(WakeSensitivity sensitivity)
     {
-        _threshold = Math.Max(2, mouseThresholdPixels);
+        // Afstand meegeschaald met de Windows-schaling: op een 4K-scherm op 200% is 60 px maar een klein schokje.
+        if (sensitivity.Distance() is { } distance) _movement = new MovementBurst(distance * NativeHooks.SystemScale());
         _keyboardProc = OnKeyboard;
         _mouseProc = OnMouse;
     }
@@ -56,24 +56,14 @@ public sealed class InputWatcher : IDisposable
         {
             var message = wParam.ToInt32();
             if (message == NativeHooks.WmMouseMove)
-                CheckMovement(Marshal.PtrToStructure<NativeHooks.MouseHookData>(lParam).Position);
+            {
+                var data = Marshal.PtrToStructure<NativeHooks.MouseHookData>(lParam);
+                if (_movement?.Add(data.Position.X, data.Position.Y, data.Time) == true) Fire();
+            }
             else
                 Fire(); // klik of scrol
         }
         return NativeHooks.CallNextHookEx(_mouseHook, code, wParam, lParam);
-    }
-
-    private void CheckMovement(NativeHooks.Point position)
-    {
-        if (_origin is not { } origin)
-        {
-            _origin = position;
-            return;
-        }
-
-        var dx = position.X - origin.X;
-        var dy = position.Y - origin.Y;
-        if (dx * dx + dy * dy > _threshold * _threshold) Fire();
     }
 
     private void Fire()

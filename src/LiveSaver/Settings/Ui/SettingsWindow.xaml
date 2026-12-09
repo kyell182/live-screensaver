@@ -91,6 +91,8 @@
                                 <TextBlock Text="Thema van de schermbeveiliging" Style="{StaticResource Heading}" />
                                 <ComboBox ItemsSource="{Binding Themes}" SelectedValuePath="Id"
                                           SelectedValue="{Binding ThemeId}" HorizontalAlignment="Left" MinWidth="260" />
+                                <CheckBox Content="Geluidsmeter op de achtergrond (regenboogbalken die meebewegen met het geluid van je pc)"
+                                          IsChecked="{Binding AudioBackground}" Margin="0,8,0,0" />
                                 <TextBlock Text="Accentkleur" Style="{StaticResource Heading}" />
                                 <StackPanel Orientation="Horizontal">
                                     <ItemsControl ItemsSource="{Binding AccentPresets}">
@@ -125,12 +127,20 @@
                         <Border Style="{StaticResource Card}">
                             <StackPanel>
                                 <TextBlock Text="Gedrag" Style="{StaticResource Heading}" />
-                                <CheckBox Content="Inbrandbescherming (inhoud schuift af en toe een paar pixels)"
+                                <CheckBox Content="Schermbescherming (inhoud schuift af en toe; OLED en plasma worden na 10 min gedimd)"
                                           IsChecked="{Binding BurnInProtection}" />
-                                <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
-                                    <TextBlock Text="Muisbeweging voor de schermbeveiliging stopt (pixels):" Style="{StaticResource Label}" />
-                                    <TextBox Text="{Binding MouseMoveThreshold}" Width="70" Margin="0" />
-                                </StackPanel>
+                                <TextBlock Style="{StaticResource Hint}"
+                                           Text="Hoeveel hangt af van het soort scherm; dat kies je per scherm in het tabblad Schermen." />
+                                <TextBlock Text="Scherm helemaal zwart" Style="{StaticResource Label}" Margin="0,8,0,0" />
+                                <ComboBox ItemsSource="{x:Static ui:Choices.BlackAfter}"
+                                          DisplayMemberPath="Label" SelectedValuePath="Value"
+                                          SelectedValue="{Binding BlackAfterMinutes}" />
+                                <TextBlock Text="Stoppen als je de muis beweegt" Style="{StaticResource Label}" Margin="0,8,0,0" />
+                                <ComboBox ItemsSource="{x:Static ui:Choices.WakeSensitivities}"
+                                          DisplayMemberPath="Label" SelectedValuePath="Value"
+                                          SelectedValue="{Binding WakeOnMouse}" />
+                                <TextBlock Style="{StaticResource Hint}"
+                                           Text="Een toets of muisklik stopt altijd. Bij 'Normaal' stopt een tik tegen je muis of bureau hem niet meer." />
                             </StackPanel>
                         </Border>
                     </StackPanel>
@@ -174,19 +184,29 @@
                             <StackPanel>
                                 <TextBlock Text="Wat toont elk scherm?" Style="{StaticResource Heading}" />
                                 <TextBlock Style="{StaticResource Hint}"
-                                           Text="Elk aangesloten scherm krijgt een eigen venster; gegevens worden maar één keer opgehaald. 'Zwart scherm' gaat altijd voor. De andere keuzes gelden alleen zolang dat soort scherm geen eigen indeling heeft." />
+                                           Text="Elk aangesloten scherm krijgt een eigen venster; gegevens worden maar één keer opgehaald. 'Zwart scherm' gaat altijd voor. De andere keuzes gelden alleen zolang dat soort scherm geen eigen indeling heeft. Daarnaast kies je per scherm een eigen thema en het soort scherm. Dat wordt automatisch herkend (wijs het aan voor de reden); klopt het niet, kies het dan zelf. OLED wordt extra gespaard: vaker verschuiven, dimmen en na een tijd zwart." />
                                 <ItemsControl ItemsSource="{Binding Monitors}" Margin="0,6,0,0">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate DataType="{x:Type ui:MonitorItemViewModel}">
                                             <Grid Margin="0,4">
                                                 <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="320" />
+                                                    <ColumnDefinition Width="200" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="8" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="8" />
                                                     <ColumnDefinition Width="*" />
                                                 </Grid.ColumnDefinitions>
-                                                <TextBlock Text="{Binding Name}" />
+                                                <TextBlock Text="{Binding Name}" VerticalAlignment="Center" TextWrapping="Wrap" />
                                                 <ComboBox Grid.Column="1" ItemsSource="{x:Static ui:Choices.Layouts}"
                                                           DisplayMemberPath="Label" SelectedValuePath="Value"
-                                                          SelectedValue="{Binding Layout}" />
+                                                          SelectedValue="{Binding Layout}" ToolTip="Wat dit scherm toont" />
+                                                <ComboBox Grid.Column="3" ItemsSource="{Binding Themes}"
+                                                          DisplayMemberPath="Label" SelectedValuePath="Value"
+                                                          SelectedValue="{Binding ThemeId}" ToolTip="Thema van dit scherm" />
+                                                <ComboBox Grid.Column="5" ItemsSource="{Binding PanelChoices}"
+                                                          DisplayMemberPath="Label" SelectedValuePath="Value"
+                                                          SelectedValue="{Binding PanelKey}" ToolTip="{Binding PanelReason}" />
                                             </Grid>
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>

@@ -35,7 +35,8 @@ LiveSaver.App = class App {
     this.render(config.widgets);
     this.startFitter();
 
-    if (config.burnInProtection) new LiveSaver.BurnInShifter(this.root).start();
+    this.startSpectrum(config);
+    if (config.care) new LiveSaver.ScreenCare(this.root, config.care).start();
     this.pending.splice(0).forEach(({ source, payload }) => this.onData(source, payload));
     if (config.edit) new LiveSaver.LayoutEditor(this, config.edit).start();
   }
@@ -92,6 +93,23 @@ LiveSaver.App = class App {
     return this.groups.get(key);
   }
 
+  /**
+   * Regenboog-spectrummeter: op elk <canvas data-spectrum> dat een thema zelf meebrengt, en als achtergrond
+   * als "Geluidsmeter op de achtergrond" aan staat (en het thema er nog geen heeft).
+   */
+  startSpectrum(config) {
+    if (config.audioBackground && !document.querySelector("[data-spectrum]")) {
+      const canvas = document.createElement("canvas");
+      canvas.className = "spectrum-bg";
+      canvas.dataset.spectrum = "";
+      canvas.setAttribute("aria-hidden", "true");
+      document.body.prepend(canvas);
+    }
+    for (const canvas of document.querySelectorAll("[data-spectrum]")) {
+      new LiveSaver.Spectrum(canvas, { simulate: Boolean(config.demo) }).start();
+    }
+  }
+
   onData(source, payload) {
     if (!this.config) {
       this.pending.push({ source, payload });
@@ -99,6 +117,8 @@ LiveSaver.App = class App {
     }
     this.lastData.set(source, payload);
     this.dispatch(source, payload);
+    // Ook voor scripts van het thema zelf (bv. VU-meters die "audio" gebruiken, zie theme.json "sources").
+    window.dispatchEvent(new CustomEvent("livesaver:data", { detail: { source, payload } }));
     LiveSaver.requestFit?.();
   }
 

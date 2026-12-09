@@ -30,22 +30,29 @@ public static class ThemeCatalog
         {
             var id = Path.GetFileName(folder);
             if (id.StartsWith('_') || !File.Exists(Path.Combine(folder, "index.html"))) continue;
-            yield return new ThemeInfo(id, ReadName(folder) ?? id, folder, host, isBuiltIn);
+            var (name, sources) = ReadManifest(folder);
+            yield return new ThemeInfo(id, name ?? id, folder, host, isBuiltIn, sources);
         }
     }
 
-    private static string? ReadName(string folder)
+    /// <summary>Naam en databronnen uit theme.json (beide optioneel).</summary>
+    private static (string? Name, IReadOnlyList<string> Sources) ReadManifest(string folder)
     {
         var manifest = Path.Combine(folder, "theme.json");
-        if (!File.Exists(manifest)) return null;
+        if (!File.Exists(manifest)) return (null, Array.Empty<string>());
         try
         {
             using var doc = JsonDocument.Parse(File.ReadAllText(manifest));
-            return doc.RootElement.TryGetProperty("name", out var name) ? name.GetString() : null;
+            var root = doc.RootElement;
+            var name = root.TryGetProperty("name", out var n) ? n.GetString() : null;
+            IReadOnlyList<string> sources = root.TryGetProperty("sources", out var s) && s.ValueKind == JsonValueKind.Array
+                ? s.EnumerateArray().Select(e => e.GetString()).OfType<string>().ToList()
+                : Array.Empty<string>();
+            return (name, sources);
         }
         catch
         {
-            return null;
+            return (null, Array.Empty<string>());
         }
     }
 }

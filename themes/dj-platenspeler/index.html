@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>LiveSaver – DJ – Platenspeler</title>
+  <link rel="stylesheet" href="../_shared/base.css">
+  <link rel="stylesheet" href="../_dj/dj-base.css">
+  <link rel="stylesheet" href="../_dj/parts.css">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+  <!-- Achtergrond: regenboog-spectrum en het toestel (Platenspeler) onderaan, tussen de widgets. Zie rig.js. -->
+  <div class="backdrop" aria-hidden="true">
+    <canvas class="dj-spectrum" data-spectrum></canvas>
+    <section class="rig" data-rig></section>
+  </div>
+
+  <main class="stage" data-stage>
+    <div class="zone" data-zone="topLeft"></div>
+    <div class="zone" data-zone="topRight"></div>
+    <div class="zone" data-zone="center"></div>
+    <div class="zone" data-zone="bottomLeft"></div>
+    <div class="zone" data-zone="bottomRight"></div>
+  </main>
+
+  <script src="../_dj/dj-media.js"></script>
+  <script src="../_dj/dj-audio.js"></script>
+  <script src="../_dj/parts/core.js"></script>
+  <script src="../_dj/parts/led-meter.js"></script>
+  <script src="../_dj/parts/knob.js"></script>
+  <script src="../_dj/parts/fader.js"></script>
+  <script src="../_dj/parts/needle-meter.js"></script>
+  <script src="../_dj/parts/artwork.js"></script>
+  <script src="../_dj/parts/record.js"></script>
+  <script src="../_dj/parts/track-display.js"></script>
+  <script src="rig.js"></script>
+  <script src="../_shared/loader.js"></script>
+</body>
+</html>

@@ -43,7 +43,11 @@ themes/
   printplaat/     printplaat met signalen (backdrop.js tekent de banen)
   code/           code-editor (backdrop.js vult de code)
   netwerk/        netwerkgraaf op een canvas (backdrop.js)
-  dj/             waveforms (dj-waveform.js) en mengpaneel (dj-mixer.js) die de mediawidget volgen (dj-media.js)
+  _dj/            gedeeld door de DJ-thema's: echt geluid (dj-audio.js, bron "audio"), muziek (dj-media.js, bron "media"),
+                  waveform (dj-waveform.js) en onderdelen in parts/ (led-meter, knob, fader, needle-meter, record, artwork,
+                  track-display); dj-base.css en parts.css
+  dj/             DJ – Controller (rig.js zet de onderdelen samen)
+  dj-platenspeler/, dj-retro/, dj-clubmixer/   de andere DJ-stijlen, elk met een eigen rig.js
 plugins/          optionele plugins, los te kopiëren (bambu, tailscale, netbird, ...); niet in de build
 installer/        Inno Setup-script voor LiveSaver-Setup-*.exe
 docs/             documentatie voor ontwikkelaars (dit bestand)

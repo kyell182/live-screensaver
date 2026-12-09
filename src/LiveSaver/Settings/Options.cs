@@ -1,3 +1,5 @@
+using LiveSaver.Input;
+using LiveSaver.Screens.Care;
 using LiveSaver.Widgets;
 
 namespace LiveSaver.Settings;
@@ -19,6 +21,9 @@ public sealed class AppearanceOptions
     public bool ShowSeconds { get; set; } = true;
     public string UserName { get; set; } = "";
     public string Message { get; set; } = "";
+
+    /// <summary>Spectrum-VU-meter (regenboogbalken) op de achtergrond van elk thema, op het geluid van de pc.</summary>
+    public bool AudioBackground { get; set; }
 }
 
 public sealed class WidgetSetting
@@ -33,11 +38,14 @@ public sealed class WidgetSetting
 
 public sealed class BehaviourOptions
 {
-    /// <summary>Hoeveel pixels de muis mag bewegen voor de schermbeveiliging stopt.</summary>
-    public int MouseMoveThreshold { get; set; } = 12;
+    /// <summary>Hoe snel een muisbeweging de schermbeveiliging stopt (een toets of klik stopt altijd).</summary>
+    public WakeSensitivity WakeOnMouse { get; set; } = WakeSensitivity.Normal;
 
-    /// <summary>Verschuift de inhoud af en toe een paar pixels (beschermt OLED-schermen).</summary>
+    /// <summary>Schermbescherming: verschuift de inhoud af en toe en dimt (hoeveel hangt af van het soort scherm).</summary>
     public bool BurnInProtection { get; set; } = true;
+
+    /// <summary>Na hoeveel minuten het scherm zwart wordt: -1 = volgens het soort scherm, 0 = nooit.</summary>
+    public int BlackAfterMinutes { get; set; } = PanelCare.BlackAutomatic;
 
     /// <summary>Eén keer per dag op GitHub kijken naar een nieuwe versie en die stil installeren.</summary>
     public bool AutoUpdate { get; set; } = true;

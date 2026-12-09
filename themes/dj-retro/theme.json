@@ -1,0 +1,9 @@
+{
+  "name": "DJ – Retro hifi",
+  "author": "LiveSaver",
+  "description": "De voorkant van een oude versterker: twee grote verlichte VU-meters met naald, BASS/TREBLE/VOLUME-knoppen en een display met het nummer. Rustig, met veel zwart (fijn voor OLED).",
+  "sources": [
+    "audio",
+    "media"
+  ]
+}

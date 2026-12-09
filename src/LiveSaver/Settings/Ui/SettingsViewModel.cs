@@ -95,8 +95,9 @@ public sealed class SettingsViewModel : ObservableObject
     private static List<MonitorItemViewModel> CreateMonitorItems(SaverSettings settings)
     {
         var policy = new MonitorLayoutPolicy(settings);
+        var themes = MonitorItemViewModel.ThemeChoices();
         return MonitorEnumerator.GetAll()
-            .Select(m => new MonitorItemViewModel(m, settings.Monitors, policy.LayoutFor(m)))
+            .Select(m => new MonitorItemViewModel(m, settings.Monitors, policy.LayoutFor(m), themes))
             .ToList();
     }
 }

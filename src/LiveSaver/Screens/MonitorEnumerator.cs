@@ -1,4 +1,6 @@
 using System.Runtime.InteropServices;
+using LiveSaver.Infrastructure;
+using LiveSaver.Screens.Care;
 
 namespace LiveSaver.Screens;
 
@@ -23,13 +25,35 @@ public static class MonitorEnumerator
             return true;
         }, IntPtr.Zero);
 
+        var identities = MonitorIdentities.ByDeviceName();
+
         // Hoofdscherm eerst, daarna van links naar rechts.
         return raw
             .OrderByDescending(m => m.Primary)
             .ThenBy(m => m.Bounds.X)
             .ThenBy(m => m.Bounds.Y)
-            .Select((m, i) => new MonitorInfo(i, m.Name, m.Bounds, m.Primary, m.Scale))
+            .Select((m, i) => Describe(i, m.Name, m.Bounds, m.Primary, m.Scale, identities.GetValueOrDefault(m.Name)))
             .ToList();
+    }
+
+    /// <summary>Scherm met zijn naam en het herkende soort scherm (uit de EDID).</summary>
+    private static MonitorInfo Describe(int index, string deviceName, PixelRect bounds, bool primary, double scale, MonitorIdentity? identity)
+    {
+        var edid = Edid.Parse(EdidRegistry.Read(identity?.DevicePath));
+        var model = identity?.Name ?? edid?.Name;
+        var panel = PanelDetector.Detect(model, edid);
+        LogOnce($"Scherm {deviceName} ({model ?? edid?.Manufacturer ?? "onbekend"}): {panel.Panel}, {panel.Reason}");
+        return new MonitorInfo(index, deviceName, bounds, primary, scale, model, panel);
+    }
+
+    private static readonly HashSet<string> Logged = new();
+
+    private static void LogOnce(string line)
+    {
+        lock (Logged)
+        {
+            if (Logged.Add(line)) AppLog.Info(line);
+        }
     }
 
     private static double ScaleOf(IntPtr monitor)

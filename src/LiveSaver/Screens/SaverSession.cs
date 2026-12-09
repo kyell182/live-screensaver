@@ -38,10 +38,10 @@ public sealed class SaverSession : IDisposable
     {
         var policy = new MonitorLayoutPolicy(_settings);
         var monitors = MonitorEnumerator.GetAll();
-        var theme = ThemeCatalog.Find(_settings.Appearance.ThemeId);
+        var themes = monitors.ToDictionary(m => m, ThemeFor);
 
-        _hub = new DataHub(CreateProviders(policy, monitors), Application.Current.Dispatcher);
-        foreach (var monitor in monitors) OpenWindow(monitor, policy, theme, parked);
+        _hub = new DataHub(CreateProviders(policy, themes), Application.Current.Dispatcher);
+        foreach (var monitor in monitors) OpenWindow(monitor, policy, themes[monitor], parked);
         _hub.Start();
 
         if (!parked) StartWatching();
@@ -74,7 +74,7 @@ public sealed class SaverSession : IDisposable
     private void StartWatching()
     {
         StopWatching();
-        _input = new InputWatcher(_settings.Behaviour.MouseMoveThreshold);
+        _input = new InputWatcher(_settings.Behaviour.WakeOnMouse);
         _input.UserReturned += () => UserReturned?.Invoke();
         _input.Start();
         IsShowing = true;
@@ -100,13 +100,23 @@ public sealed class SaverSession : IDisposable
         _ = window.LoadThemeAsync(theme, _hub, config);
     }
 
-    private IReadOnlyList<IDataProvider> CreateProviders(MonitorLayoutPolicy policy, IEnumerable<MonitorInfo> monitors)
+    /// <summary>Thema van dit scherm: een eigen keuze (tabblad Schermen) of het thema uit Uiterlijk.</summary>
+    private ThemeInfo? ThemeFor(MonitorInfo monitor) =>
+        ThemeCatalog.Find(_settings.Monitors.ThemeFor(monitor.DeviceName, _settings.Appearance.ThemeId));
+
+    /// <summary>Bronnen van de geplaatste widgets, plus wat de thema's zelf vragen (bv. "audio").</summary>
+    private IReadOnlyList<IDataProvider> CreateProviders(MonitorLayoutPolicy policy, IReadOnlyDictionary<MonitorInfo, ThemeInfo?> themes)
     {
-        var sources = monitors
+        var widgetSources = themes.Keys
+            .Where(m => policy.LayoutFor(m) != MonitorLayout.Black)
             .SelectMany(m => policy.PlacementsFor(m))
             .Select(p => WidgetCatalog.Find(p.Id)?.Source)
             .OfType<string>();
+        var themeSources = themes
+            .Where(t => policy.LayoutFor(t.Key) != MonitorLayout.Black)
+            .SelectMany(t => t.Value?.Sources ?? Array.Empty<string>());
 
-        return new ProviderFactory(_settings).CreateFor(sources);
+        var backgroundSources = _settings.Appearance.AudioBackground ? new[] { SourceIds.Audio } : Array.Empty<string>();
+        return new ProviderFactory(_settings).CreateFor(widgetSources.Concat(themeSources).Concat(backgroundSources));
     }
 }

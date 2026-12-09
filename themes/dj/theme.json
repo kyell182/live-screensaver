@@ -1,5 +1,9 @@
 {
-  "name": "DJ",
+  "name": "DJ – Controller",
   "author": "LiveSaver",
-  "description": "DJ-opstelling: waveforms zoals in DJ-software en een mengpaneel met jogwheels, EQ-knoppen, VU-meters en faders. Beweegt mee als er muziek speelt."
+  "description": "Eén toestel zoals een DJ-controller: jogwiel met de albumhoes, een mixer waarvan de meters meebewegen met het echte geluid van je pc, en een scherm met de waveform. Regenboog-spectrum op de achtergrond.",
+  "sources": [
+    "audio",
+    "media"
+  ]
 }

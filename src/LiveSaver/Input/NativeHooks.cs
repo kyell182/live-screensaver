@@ -44,6 +44,23 @@ internal static class NativeHooks
     [DllImport("user32.dll")]
     public static extern IntPtr CallNextHookEx(IntPtr hook, int code, IntPtr wParam, IntPtr lParam);
 
+    /// <summary>Windows-schaling van het systeem (1.0 = 100%).</summary>
+    public static double SystemScale()
+    {
+        try
+        {
+            var dpi = GetDpiForSystem();
+            return dpi > 0 ? dpi / 96.0 : 1.0;
+        }
+        catch (EntryPointNotFoundException)
+        {
+            return 1.0;
+        }
+    }
+
+    [DllImport("user32.dll")]
+    private static extern uint GetDpiForSystem();
+
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
     public static extern IntPtr GetModuleHandle(string? moduleName);
 }

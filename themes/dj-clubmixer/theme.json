@@ -1,0 +1,9 @@
+{
+  "name": "DJ – Clubmixer",
+  "author": "LiveSaver",
+  "description": "Eén groot mixerfront: LED-meters voor de lage, midden- en hoge tonen en links/rechts, knoppen en een fader, op het echte geluid van je pc.",
+  "sources": [
+    "audio",
+    "media"
+  ]
+}

@@ -13,14 +13,14 @@ Elke widget zet je apart aan of uit, en het werkt op één of meerdere schermen,
 - Zelf slepen en schalen in een **editor**, of de automatische indeling met vaste hoeken
 - **Groepen**: meerdere widgets op één plek als tabs die vanzelf wisselen
 - **Meerdere schermen**, elk met eigen indeling of gewoon zwart
-- 9 **thema's** (Neon Grid, Minimal, Aurora, Terminal, Kosmos, Printplaat, Code, Netwerk, DJ) en eigen thema's en **plugins** in HTML/JS, zonder opnieuw te bouwen
+- 12 **thema's** (Neon Grid, Minimal, Aurora, Terminal, Kosmos, Printplaat, Code, Netwerk en vier DJ-stijlen: Controller, Platenspeler, Retro hifi, Clubmixer) en eigen thema's en **plugins** in HTML/JS, zonder opnieuw te bouwen
 - **Automatische updates** via GitHub Releases, met controle van het SHA-256-controlegetal
 - Instellingenvenster in **licht, donker of zoals Windows**
 - Echte **installer** (Startmenu, Apps, verwijderen), geen beheerdersrechten nodig
 
 ## Inhoud
 
-[Widgets](#widgets) · [Indeling bewerken](#indeling-bewerken-slepen) · [Meerdere schermen](#meerdere-schermen) ·
+[Widgets](#widgets) · [Indeling bewerken](#indeling-bewerken-slepen) · [Meerdere schermen](#meerdere-schermen) · [Schermbescherming](#schermbescherming-oled-mini-led-lcd-) ·
 [Downloaden](#downloaden) · [Installeren](#installeren-op-een-pc) · [Updates](#updates) ·
 [Plugins](#plugins-optioneel) · [Eigen thema](#eigen-thema-maken) · [Problemen](#problemen)
 
@@ -67,6 +67,37 @@ In een browser kun je de editor ook proberen: `themes/neon/index.html?edit=1`.
 - Elk scherm krijgt een eigen venster, exact op de pixel (ook bij 100% + 150% schaling door elkaar).
 - Per scherm kies je **Volledig**, **Minimaal** (klok, weer, muziek), **Enkel klok** of **Zwart**.
 - Alle gegevens worden één keer opgehaald en naar alle schermen gestuurd.
+
+## Schermbescherming (OLED, Mini-LED, LCD, ...)
+
+Elk soort scherm heeft zijn eigen zwakke punt. LiveSaver **herkent het soort scherm automatisch** uit de gegevens
+die elk scherm aan Windows geeft (EDID):
+
+- **de naam**: "OLED" erin, een bekend OLED- of Mini-LED-model (bv. AW3423DWF, PG27AQDM, 27GR95QE), of bij een
+  laptop de paneelcode (Samsung-OLED-panelen beginnen met ATNA; zie `Screens/Care/KnownPanels.cs`);
+- **de HDR-gegevens**: haalt een volledig wit beeld minder dan de helft van de piekhelderheid en is zwart echt zwart,
+  dan is het een OLED; 1000 nits of meer zonder dat patroon wijst op lokale dimming (Mini-LED);
+- niets gevonden = LCD.
+
+In **Schermen** zie je per scherm "Automatisch: OLED" (wijs het aan voor de reden). Klopt het niet, kies dan zelf;
+"Automatisch" zet het terug. Wat herkend werd, staat ook in het logbestand.
+
+| Soort | Probleem | Wat LiveSaver doet |
+|---|---|---|
+| **LCD** (IPS, VA, TN) | hooguit tijdelijk nabeeld | inhoud verschuift elke 2 min een paar pixels |
+| **OLED / QD-OLED** | stilstaande heldere delen branden in | elke 30 s verschuiven, na 10 min dimmen tot 60%, na 30 min zwart (dan kan het scherm ook zijn eigen pixelonderhoud doen) |
+| **Mini-LED** | halo's rond felle dingen op zwart | iets minder fel, verschuift elke 2 min |
+| **Plasma / beeldbuis** | brandt in zoals OLED | zoals OLED, iets minder fel |
+
+Na hoeveel tijd het scherm zwart wordt, kun je ook zelf kiezen (Uiterlijk → Scherm helemaal zwart).
+De tijd telt vanaf het moment dat het scherm verschijnt; elke keer opnieuw.
+Thema's met een zwarte achtergrond (zoals **Minimal**) sparen een OLED het meest.
+
+## Muis
+
+Een toets of muisklik stopt de schermbeveiliging altijd. Bij een muisbeweging telt LiveSaver hoe ver de muis
+in één beweging gaat: een tik tegen je muis of bureau (of een trillend bureau) stopt hem niet, een echte beweging wel.
+Instelbaar in Uiterlijk → **Stoppen als je de muis beweegt**: Gevoelig, Normaal, Ongevoelig of Nooit (enkel toets of klik).
 
 ## Downloaden
 
@@ -144,6 +175,12 @@ Alles over plugins staat in [`plugins/README.md`](plugins/README.md): installere
 ## Thema's
 
 Kies het thema in het tabblad **Uiterlijk**. Je accentkleur kleurt elk thema mee.
+Meerdere schermen? In **Schermen** geef je elk scherm desgewenst een eigen thema (bv. DJ op het ene, Minimal op het andere).
+
+**Geluidsmeter op de achtergrond** (Uiterlijk): regenboogbalken van paars (lage tonen) tot rood (hoge tonen) die
+meebewegen met wat je pc afspeelt, achter de widgets van elk thema. LiveSaver luistert naar **alle afspeelapparaten
+tegelijk** (speakers, koptelefoon, Bluetooth, HDMI) en neemt het luidste, dus het werkt ook met een koptelefoon of
+als je wisselt van apparaat. Er wordt niets opgenomen.
 
 | | |
 |---|---|
@@ -155,8 +192,14 @@ Kies het thema in het tabblad **Uiterlijk**. Je accentkleur kleurt elk thema mee
 | ![Kosmos](docs/preview-kosmos.jpg) | ![Printplaat](docs/preview-printplaat.jpg) |
 | **Code**: schuivende code met regelnummers, panelen als editorvensters (`batterij.json`) | **Netwerk**: knooppunten met pakketjes die rondgaan, panelen met knipperende poortlampjes |
 | ![Code](docs/preview-code.jpg) | ![Netwerk](docs/preview-netwerk.jpg) |
-| **DJ**: waveforms zoals in DJ-software en een mengpaneel met jogwheels, EQ-knoppen, VU-meters en faders; beweegt mee met je muziek | |
-| ![DJ](docs/preview-dj.jpg) | |
+| **DJ – Controller**: één toestel met een scherm (waveform, hoes, titel), een jogwiel met je albumhoes en een mixer waarvan de meters meebewegen | **DJ – Platenspeler**: plaat met je albumhoes als label, een toonarm die meeloopt met het nummer en twee analoge naaldmeters |
+| ![DJ – Controller](docs/preview-dj.jpg) | ![DJ – Platenspeler](docs/preview-dj-platenspeler.jpg) |
+| **DJ – Retro hifi**: de voorkant van een oude versterker met twee grote verlichte VU-meters met naald en een display; rustig en fijn voor OLED | **DJ – Clubmixer**: één groot mixerfront met LED-meters voor de lage, midden- en hoge tonen en links/rechts |
+| ![DJ – Retro hifi](docs/preview-dj-retro.jpg) | ![DJ – Clubmixer](docs/preview-dj-clubmixer.jpg) |
+
+De vier DJ-thema's bewegen op het **echte geluid** van je pc (ook via koptelefoon) en hebben een regenboog-spectrum
+op de achtergrond. Ze delen hun onderdelen (naaldmeter, LED-meter, knop, plaat, display) in `themes/_dj/parts/`;
+handig als je zelf een DJ-opstelling wilt bouwen.
 
 ## Eigen thema maken
 
@@ -166,8 +209,16 @@ Een thema is gewoon een map met HTML/CSS:
 %AppData%\LiveSaver\themes\mijnthema\
   index.html
   theme.css
-  theme.json      {"name": "Mijn thema"}
+  theme.json      {"name": "Mijn thema", "sources": ["audio"]}
 ```
+
+`sources` (optioneel) vraagt databronnen voor het thema zelf, los van de widgets. Je script ontvangt ze via
+`window.addEventListener("livesaver:data", e => …)` met `e.detail.source` en `e.detail.payload`.
+`"audio"` = het geluidsniveau van je pc, 20× per seconde: `{ left, right, low, mid, high, bands }`, elk 0..1;
+`bands` zijn 16 frequentiebanden van 40 Hz tot 16 kHz (zie `themes/_dj/dj-audio.js`).
+Een spectrummeter krijg je gratis: zet `<canvas data-spectrum></canvas>` in je `index.html` en geef hem een plek met CSS.
+`"media"` = wat er speelt (`title`, `artist`, `playing`, `positionSeconds`, `durationSeconds`, …).
+LiveSaver luistert enkel naar het niveau; er wordt niets opgenomen.
 
 Kopieer `themes\neon` als startpunt en verander in `index.html` de twee verwijzingen naar `../_shared/`
 in `https://builtin.livesaver/_shared/`. De zones (`data-zone="topLeft"` enz.) en de klassen
@@ -175,7 +226,8 @@ uit `_shared/base.css` blijven hetzelfde.
 
 **Ontwerpen in je browser:** open `themes\neon\index.html` rechtstreeks in Chrome of Edge.
 Buiten LiveSaver draait hij in demo-modus met voorbeeldgegevens. URL-opties:
-`?accent=ff2e88`, `?layout=minimal`, `?widgets=clock,date,weather`, `?message=Terug%20om%2014u`, `?h12`.
+`?accent=ff2e88`, `?layout=minimal`, `?widgets=clock,date,weather`, `?message=Terug%20om%2014u`, `?h12`, `?spectrum` (geluidsmeter op de achtergrond), `?panel=oled` (schermbescherming van dat soort scherm;
+met `&care=snel` in seconden in plaats van minuten).
 
 ## Problemen
 

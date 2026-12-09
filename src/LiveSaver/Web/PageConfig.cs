@@ -1,10 +1,12 @@
 using LiveSaver.Plugins;
 using LiveSaver.Screens;
+using LiveSaver.Screens.Care;
 using LiveSaver.Settings;
 
 namespace LiveSaver.Web;
 
 /// <summary>Alles wat de webpagina moet weten om zich op te bouwen. Wordt als JSON verstuurd.</summary>
+/// <param name="Care">Schermbescherming voor dit soort scherm; null in de editor (verschuiven stoort tijdens het slepen).</param>
 /// <param name="Edit">Alleen in de layout-editor: dan toont de pagina sleep- en formaatgrepen.</param>
 public sealed record PageConfig(
     string Accent,
@@ -12,11 +14,12 @@ public sealed record PageConfig(
     bool ShowSeconds,
     string UserName,
     string Message,
-    bool BurnInProtection,
+    PanelCare? Care,
     IReadOnlyList<WidgetPlacement> Widgets,
     IReadOnlyList<PluginAsset> Plugins,
     PageMonitor Monitor,
-    PageEdit? Edit = null)
+    PageEdit? Edit = null,
+    bool AudioBackground = false)
 {
     public static PageConfig Create(SaverSettings settings, MonitorInfo monitor, MonitorLayout layout,
         IReadOnlyList<WidgetPlacement> widgets, PageEdit? edit = null) => new(
@@ -25,12 +28,18 @@ public sealed record PageConfig(
         settings.Appearance.ShowSeconds,
         settings.Appearance.UserName,
         settings.Appearance.Message,
-        // In de editor niet laten verschuiven: dat stoort tijdens het slepen.
-        edit is null && settings.Behaviour.BurnInProtection,
+        edit is null ? CareFor(settings, monitor) : null,
         widgets,
         PluginAssetsFor(widgets, includeAll: edit is not null),
         new PageMonitor(monitor.Index, monitor.IsPrimary, layout),
-        edit);
+        edit,
+        edit is null && settings.Appearance.AudioBackground);
+
+    private static PanelCare CareFor(SaverSettings settings, MonitorInfo monitor) =>
+        PanelCare.For(
+            settings.Monitors.PanelFor(monitor.DeviceName, monitor.DetectedPanel?.Panel ?? DisplayPanel.Lcd),
+            settings.Behaviour.BurnInProtection,
+            settings.Behaviour.BlackAfterMinutes);
 
     /// <summary>In de editor alle plugins laden, zodat je ze ook kunt toevoegen.</summary>
     private static List<PluginAsset> PluginAssetsFor(IReadOnlyList<WidgetPlacement> widgets, bool includeAll) =>

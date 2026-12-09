@@ -2,24 +2,17 @@
 <html lang="nl">
 <head>
   <meta charset="utf-8">
-  <title>LiveSaver – DJ</title>
+  <title>LiveSaver – DJ – Controller</title>
   <link rel="stylesheet" href="../_shared/base.css">
+  <link rel="stylesheet" href="../_dj/dj-base.css">
+  <link rel="stylesheet" href="../_dj/parts.css">
   <link rel="stylesheet" href="theme.css">
 </head>
 <body>
-  <!-- Achtergrond: waveforms bovenaan en een mengpaneel onderaan, in de ruimte tussen de widgets -->
+  <!-- Achtergrond: regenboog-spectrum en het toestel (Controller) onderaan, tussen de widgets. Zie rig.js. -->
   <div class="backdrop" aria-hidden="true">
-    <section class="decks">
-      <div class="deck-wave">
-        <div class="deck-wave__label"><b>A</b><span data-deck-title="a">–</span></div>
-        <canvas data-wave="a"></canvas>
-      </div>
-      <div class="deck-wave">
-        <div class="deck-wave__label"><b>B</b><span data-deck-title="b">Cue</span></div>
-        <canvas data-wave="b"></canvas>
-      </div>
-    </section>
-    <section class="mixer" data-mixer></section>
+    <canvas class="dj-spectrum" data-spectrum></canvas>
+    <section class="rig" data-rig></section>
   </div>
 
   <main class="stage" data-stage>
@@ -30,9 +23,18 @@
     <div class="zone" data-zone="bottomRight"></div>
   </main>
 
-  <script src="dj-media.js"></script>
-  <script src="dj-waveform.js"></script>
-  <script src="dj-mixer.js"></script>
+  <script src="../_dj/dj-media.js"></script>
+  <script src="../_dj/dj-audio.js"></script>
+  <script src="../_dj/parts/core.js"></script>
+  <script src="../_dj/parts/led-meter.js"></script>
+  <script src="../_dj/parts/knob.js"></script>
+  <script src="../_dj/parts/fader.js"></script>
+  <script src="../_dj/parts/needle-meter.js"></script>
+  <script src="../_dj/parts/artwork.js"></script>
+  <script src="../_dj/parts/record.js"></script>
+  <script src="../_dj/parts/track-display.js"></script>
+  <script src="rig.js"></script>
+  <script src="../_dj/dj-waveform.js"></script>
   <script src="../_shared/loader.js"></script>
 </body>
 </html>

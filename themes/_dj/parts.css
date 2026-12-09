@@ -1,0 +1,105 @@
+/* Stijl van de DJ-onderdelen (parts/*.js). Thema's passen maten en kleuren aan via hun eigen theme.css. */
+
+/* ---------- LED-meter ---------- */
+.led-meter { display: flex; flex-direction: column; align-items: center; gap: 0.5vh; min-height: 0; }
+.led-meter__leds { flex: 1; display: flex; flex-direction: column-reverse; gap: 2px; width: var(--led-width, 0.55vw); min-width: 6px; }
+.led-meter__leds i { flex: 1; border-radius: 1px; background: #0c2416; transition: background 0.05s; }
+.led-meter__leds i:nth-child(n + 10) { background: #2a250c; }
+.led-meter__leds i:nth-child(n + 13) { background: #2b0d12; }
+.led-meter__leds i.is-on, .led-meter__leds i.is-peak { background: #2bff6e; box-shadow: 0 0 0.35vw #2bff6e; }
+.led-meter__leds i:nth-child(n + 10).is-on, .led-meter__leds i:nth-child(n + 10).is-peak { background: #ffd21e; box-shadow: 0 0 0.35vw #ffd21e; }
+.led-meter__leds i:nth-child(n + 12).is-on, .led-meter__leds i:nth-child(n + 12).is-peak { background: #ff8a1e; box-shadow: 0 0 0.35vw #ff8a1e; }
+.led-meter__leds i:nth-child(n + 14).is-on, .led-meter__leds i:nth-child(n + 14).is-peak { background: #ff2b45; box-shadow: 0 0 0.45vw #ff2b45; }
+.led-meter__label { font-family: var(--font-display); font-size: 0.45rem; letter-spacing: 0.12em; color: var(--muted); }
+
+/* ---------- Knop ---------- */
+.knob { display: flex; flex-direction: column; align-items: center; gap: 0.3vh; }
+.knob__cap {
+  position: relative; width: var(--knob-size, 2.4vh); height: var(--knob-size, 2.4vh); border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #6a6c76, #26272e 70%);
+  border: 1px solid #000; box-shadow: 0 1px 3px #000;
+  transform: rotate(var(--turn, 0deg));
+  transition: transform 0.15s ease-out;
+}
+.knob__cap::after { content: ""; position: absolute; left: 50%; top: 6%; width: 2px; height: 40%; margin-left: -1px; background: #fff; border-radius: 1px; }
+.knob__label { font-family: var(--font-display); font-size: 0.42rem; letter-spacing: 0.1em; color: var(--muted); }
+
+/* ---------- Fader ---------- */
+.fader { position: relative; width: 1.6vw; height: 100%; }
+.fader::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 0.3vw; margin-left: -0.15vw; background: #050608; border-radius: 0.2vw; box-shadow: inset 0 0 2px #000; }
+.fader__scale { position: absolute; inset: 0; background: repeating-linear-gradient(to top, #3a3c45 0 1px, transparent 1px 12%); mask-image: linear-gradient(90deg, #000 0 20%, transparent 20% 80%, #000 80%); }
+.fader__cap {
+  position: absolute; left: 50%; bottom: calc(var(--level, 0.15) * 100% - 1.1vh);
+  width: 1.7vw; height: 2.2vh; margin-left: -0.85vw;
+  background: linear-gradient(180deg, #6c6e78, #2a2c34 45%, #1c1d22); border-radius: 0.2vw; box-shadow: 0 2px 4px #000;
+  transition: bottom 0.8s ease-in-out;
+}
+.fader__cap::after { content: ""; position: absolute; left: 8%; right: 8%; top: 50%; height: 2px; margin-top: -1px; background: #fff; }
+
+/* ---------- Naaldmeter ---------- */
+.needle-meter {
+  position: relative; aspect-ratio: 200 / 120; overflow: hidden;
+  border-radius: 0.5rem; border: 1px solid #000;
+  background: var(--meter-face, radial-gradient(ellipse at 50% 90%, #ffe2a6, #f2b24c 70%, #c9801f));
+  box-shadow: inset 0 0 1.5vw rgba(0, 0, 0, 0.55), 0 0 0 0.35vw #0d0e11, 0 0 0 calc(0.35vw + 1px) var(--metal-edge);
+}
+.needle-meter__face { display: block; width: 100%; height: 100%; }
+.needle-meter__arc { fill: none; stroke: var(--meter-ink, #2a1a08); stroke-width: 1.4; }
+.needle-meter__arc--red { stroke: #c41d1d; stroke-width: 4; }
+.needle-meter__tick { stroke: var(--meter-ink, #2a1a08); stroke-width: 1.2; }
+.needle-meter__tick.is-red { stroke: #c41d1d; }
+.needle-meter__num { font: 600 8px var(--font-body); fill: var(--meter-ink, #2a1a08); text-anchor: middle; dominant-baseline: middle; }
+.needle-meter__num.is-red { fill: #c41d1d; }
+.needle-meter__label { font: 700 15px var(--font-display); fill: var(--meter-ink, #2a1a08); text-anchor: middle; letter-spacing: 2px; }
+.needle-meter__needle { stroke: #141414; stroke-width: 1.6; stroke-linecap: round; }
+.needle-meter__hub { fill: #141414; }
+
+/* ---------- Albumhoes ---------- */
+.artwork { overflow: hidden; display: grid; place-items: center; background: #101116; }
+.artwork img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.artwork__note { font-size: 1.6rem; color: var(--accent); opacity: 0.7; }
+
+/* ---------- Plaat en toonarm ---------- */
+.record { position: relative; aspect-ratio: 1; }
+.record__disc {
+  position: absolute; inset: 0; border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 0 31%, rgba(255, 255, 255, 0.05) 31.5% 32%, transparent 32.5%),
+    repeating-radial-gradient(circle, #0b0b0d 0 1.2px, #17171b 1.6px 2.6px),
+    #0b0b0d;
+  box-shadow: 0 0 0 2px #050506, 0 1vh 3vh rgba(0, 0, 0, 0.7);
+  animation: record-spin 1.8s linear infinite paused;
+}
+.record::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(from 30deg, transparent 0 8%, rgba(255, 255, 255, 0.09) 12%, transparent 18% 50%, rgba(255, 255, 255, 0.06) 62%, transparent 68%);
+}
+.record.is-spinning .record__disc { animation-play-state: running; }
+.record__label { position: absolute; inset: 33%; border-radius: 50%; border: 2px solid #050506; }
+.record__label.is-empty { background: radial-gradient(circle, var(--accent) 0 30%, color-mix(in srgb, var(--accent) 55%, #000) 31%); }
+.record__label.is-empty .artwork__note { color: #000; opacity: 0.6; }
+.record__spindle { position: absolute; left: 50%; top: 50%; width: 3%; height: 3%; margin: -1.5% 0 0 -1.5%; border-radius: 50%; background: #c8c9cf; }
+@keyframes record-spin { to { transform: rotate(360deg); } }
+
+.tonearm {
+  position: absolute; right: -9%; top: -4%; width: 22%; height: 88%;
+  transform-origin: 50% 8%;
+  transform: rotate(var(--arm, -8deg));
+  pointer-events: none;
+}
+.tonearm__base { position: absolute; left: 20%; top: 0; width: 60%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #8a8c96, #2a2c34 70%); box-shadow: 0 0.4vh 1vh #000; }
+.tonearm__rod { position: absolute; left: 47%; top: 8%; width: 6%; height: 80%; border-radius: 1vh; background: linear-gradient(90deg, #6c6e78, #d9dae0, #6c6e78); box-shadow: 0.3vh 0.4vh 0.8vh rgba(0, 0, 0, 0.6); }
+.tonearm__head { position: absolute; left: 34%; top: 84%; width: 32%; height: 13%; border-radius: 0.3vh; background: linear-gradient(180deg, #2a2c34, #111216); border: 1px solid #3a3c45; }
+
+/* ---------- Display ---------- */
+.track-display {
+  display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; column-gap: 0.8vw;
+  padding: 0.6vh 0.8vw; border-radius: 0.4rem;
+  background: #040506; border: 1px solid #000; box-shadow: inset 0 0 0.8vw rgba(0, 0, 0, 0.9);
+  font-family: var(--font-display); color: var(--display-ink, var(--accent));
+  text-shadow: 0 0 0.5vw color-mix(in srgb, var(--display-ink, var(--accent)) 60%, transparent);
+  min-width: 0;
+}
+.track-display__title { font-size: 0.7rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.track-display__artist { grid-row: 2; font-size: 0.55rem; opacity: 0.7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.track-display__time { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-size: 0.8rem; }

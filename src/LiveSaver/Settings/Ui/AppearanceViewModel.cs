@@ -1,4 +1,5 @@
 using System.Windows.Input;
+using LiveSaver.Input;
 using LiveSaver.Settings.Ui.Themes;
 using LiveSaver.Web;
 
@@ -32,6 +33,13 @@ public sealed class AppearanceViewModel : ObservableObject
     }
     public IReadOnlyList<string> AccentPresets => Choices.AccentPresets;
     public ICommand PickAccentCommand { get; }
+
+    /// <summary>Regenboog-VU-meter op de achtergrond, op het echte geluid van de pc.</summary>
+    public bool AudioBackground
+    {
+        get => _s.Appearance.AudioBackground;
+        set { _s.Appearance.AudioBackground = value; OnPropertyChanged(); }
+    }
 
     public string ThemeId
     {
@@ -75,9 +83,15 @@ public sealed class AppearanceViewModel : ObservableObject
         set => _s.Behaviour.BurnInProtection = value;
     }
 
-    public int MouseMoveThreshold
+    public int BlackAfterMinutes
     {
-        get => _s.Behaviour.MouseMoveThreshold;
-        set => _s.Behaviour.MouseMoveThreshold = Math.Clamp(value, 2, 200);
+        get => _s.Behaviour.BlackAfterMinutes;
+        set => _s.Behaviour.BlackAfterMinutes = value;
+    }
+
+    public WakeSensitivity WakeOnMouse
+    {
+        get => _s.Behaviour.WakeOnMouse;
+        set => _s.Behaviour.WakeOnMouse = value;
     }
 }

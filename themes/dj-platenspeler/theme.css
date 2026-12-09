@@ -1,0 +1,19 @@
+/* DJ – Platenspeler: platenspeler van bovenaf + twee naaldmeters (zie rig.js). Basis in ../_dj/. */
+
+.rig { gap: 1.6vw; align-items: center; }
+
+.plinth {
+  position: relative; height: 34vh; aspect-ratio: 1.08;
+  display: flex; flex-direction: column; align-items: center; padding: 1.8vh 1.8vh 1vh;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #2a2b33, #17181d);
+}
+.plinth .record { height: 26vh; margin-right: 3vh; }
+.plinth .tonearm { right: -16%; }
+.plinth__front { margin-top: auto; width: 100%; display: flex; align-items: center; gap: 0.8vw; }
+.plinth__front .track-display { flex: 1; }
+.plinth__led { width: 0.8vh; height: 0.8vh; border-radius: 50%; background: #2b0d12; }
+.plinth__led.is-on { background: #ff2b45; box-shadow: 0 0 0.8vh #ff2b45; }
+
+.meters { display: flex; flex-direction: column; gap: 2.2vh; width: 15vw; }

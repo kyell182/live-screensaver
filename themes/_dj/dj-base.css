@@ -1,0 +1,69 @@
+/* Gedeelde basis voor alle DJ-thema's: lettertypes, kleuren, achtergrond, spectrum, panelen en klok. */
+
+@font-face { font-family: "Orbitron"; font-weight: 500; src: url("../neon/fonts/orbitron-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Orbitron"; font-weight: 700; src: url("../neon/fonts/orbitron-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Rajdhani"; font-weight: 500; src: url("../neon/fonts/rajdhani-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Rajdhani"; font-weight: 600; src: url("../neon/fonts/rajdhani-latin-600-normal.woff2") format("woff2"); }
+
+:root {
+  --font-display: "Orbitron", "Segoe UI", sans-serif;
+  --font-body: "Rajdhani", "Segoe UI", sans-serif;
+  --fg: #eef0f6;
+  --muted: rgba(210, 215, 230, 0.55);
+  --panel-bg: rgba(18, 19, 24, 0.85);
+  --panel-border: rgba(255, 255, 255, 0.07);
+  --metal: #1a1b21;
+  --metal-edge: #2a2c34;
+  --deck-orange: #ff9d2e;
+  --center-left: 31vw;   /* ruimte tussen de widgetkolommen */
+  --center-right: 31vw;
+}
+
+body { background: radial-gradient(ellipse at 50% 120%, #1a1c26 0%, #08090c 65%); }
+
+.backdrop { position: fixed; inset: 0; z-index: 0; overflow: hidden; }
+.stage { z-index: 1; }
+
+/* Het toestel van het thema: onderaan, tussen de widgetkolommen */
+.rig {
+  position: absolute; bottom: 3vh; left: var(--center-left); right: var(--center-right);
+  display: flex; align-items: flex-end; justify-content: center;
+}
+
+/* Regenboog-spectrummeter achter alles: echt geluid van je pc (bron "audio"). */
+.dj-spectrum {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  width: 100%; height: 70vh;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* Geborsteld metaal voor kasten en frontplaten */
+.chassis {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.015) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #24252d, #15161b);
+  border: 1px solid var(--metal-edge); border-radius: 0.7rem;
+  box-shadow: 0 1.2vh 3.5vh rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.engraved { font-family: var(--font-display); font-size: 0.5rem; letter-spacing: 0.18em; color: var(--muted); }
+
+/* ---------- Panelen: strak zoals het toestel ---------- */
+
+.zone:not([data-zone="center"]) > .widget,
+.free-slot > .widget:not(.widget--clock):not(.widget--date):not(.widget--message):not(.widget--greeting) {
+  padding: 0.9rem 1.1rem;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 0.6rem;
+  box-shadow: 0 0.6rem 2rem rgba(0, 0, 0, 0.5);
+}
+.widget__title { font-family: var(--font-display); font-size: 0.6rem; letter-spacing: 0.22em; color: var(--accent); }
+.widget--media { border-color: color-mix(in srgb, var(--accent) 40%, transparent) !important; }
+
+/* ---------- Tijd ---------- */
+
+.clock__hm { font-weight: 700; letter-spacing: 0.04em; text-shadow: 0 0 2rem color-mix(in srgb, var(--accent) 45%, transparent); }
+.clock__sec { color: var(--deck-orange); }
+.date__long { font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; font-size: 1.1rem; }
+.date__week { color: var(--deck-orange); }

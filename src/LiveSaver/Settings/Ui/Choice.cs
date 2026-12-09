@@ -1,3 +1,5 @@
+using LiveSaver.Input;
+using LiveSaver.Screens.Care;
 using LiveSaver.Widgets;
 
 namespace LiveSaver.Settings.Ui;
@@ -25,6 +27,41 @@ public static class Choices
         new(MonitorLayout.Minimal, "Minimaal (klok, weer, muziek)"),
         new(MonitorLayout.ClockOnly, "Enkel klok"),
         new(MonitorLayout.Black, "Zwart scherm"),
+    ];
+
+    public static IReadOnlyList<Choice<WakeSensitivity>> WakeSensitivities { get; } =
+    [
+        new(WakeSensitivity.Sensitive, "Gevoelig (elke kleine beweging)"),
+        new(WakeSensitivity.Normal, "Normaal (een duidelijke beweging, geen tik)"),
+        new(WakeSensitivity.Relaxed, "Ongevoelig (de muis echt verschuiven)"),
+        new(WakeSensitivity.KeysOnly, "Nooit (enkel toets of klik)"),
+    ];
+
+    public static IReadOnlyList<Choice<DisplayPanel>> Panels { get; } =
+    [
+        new(DisplayPanel.Lcd, "LCD (IPS, VA, TN)"),
+        new(DisplayPanel.Oled, "OLED / QD-OLED"),
+        new(DisplayPanel.MiniLed, "Mini-LED"),
+        new(DisplayPanel.PlasmaCrt, "Plasma of beeldbuis"),
+    ];
+
+    public static string PanelLabel(DisplayPanel panel) => Panels.First(p => p.Value == panel).Label;
+
+    /// <summary>"Automatisch: ..." (lege sleutel) en daarna elk soort scherm om zelf te kiezen.</summary>
+    public static IReadOnlyList<Choice<string>> PanelsFor(PanelGuess? detected) =>
+        new[] { new Choice<string>("", $"Automatisch: {PanelLabel(detected?.Panel ?? DisplayPanel.Lcd)}") }
+            .Concat(Panels.Select(p => new Choice<string>(p.Value.ToString(), p.Label)))
+            .ToList();
+
+    public static IReadOnlyList<Choice<int>> BlackAfter { get; } =
+    [
+        new(PanelCare.BlackAutomatic, "Volgens soort scherm (OLED en plasma: 30 min)"),
+        new(0, "Nooit"),
+        new(10, "Na 10 minuten"),
+        new(15, "Na 15 minuten"),
+        new(30, "Na 30 minuten"),
+        new(60, "Na 1 uur"),
+        new(120, "Na 2 uur"),
     ];
 
     public static IReadOnlyList<Choice<WindowTheme>> WindowThemes { get; } =

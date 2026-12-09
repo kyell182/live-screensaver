@@ -42,6 +42,32 @@ html, body {
   padding: 4vmin;
 }
 
+/* Schermbescherming: zwarte laag om te dimmen of helemaal zwart te maken (core/screen-care.js) */
+.care-shade {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Zacht verschijnen, zoals een echte schermbeveiliging */
+body { animation: livesaver-fade-in 0.6s ease-out; }
+@keyframes livesaver-fade-in { from { opacity: 0; } }
+
+/* Regenboog-spectrummeter achter de widgets (Uiterlijk → Geluidsmeter op de achtergrond) */
+.spectrum-bg {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 55vh;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
 .zone {
   position: absolute;
   display: flex;
