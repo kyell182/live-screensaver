@@ -1,0 +1,151 @@
+{
+  "id": "proxmox-monitor",
+  "label": "Proxmox Monitor",
+  "version": "1.0.0",
+  "category": "Homelab",
+  "author": "LiveSaver",
+  "defaultZone": "Center",
+  "multiple": true,
+  "script": "widget.js",
+  "settings": [
+    {
+      "key": "adres",
+      "label": "Adres van je monitor",
+      "help": "Bv. https://monitor.voorbeeld.be (zonder /tv).",
+      "page": true
+    },
+    {
+      "key": "sleutel",
+      "label": "Schermsleutel",
+      "help": "Wordt ingevuld door Koppelen hieronder. Een sleutel kan alleen kijken.",
+      "secret": true,
+      "page": true
+    },
+    {
+      "key": "weergave",
+      "label": "Weergave",
+      "type": "choice",
+      "default": "achtergrond",
+      "page": true,
+      "choices": [
+        {
+          "value": "achtergrond",
+          "label": "Achtergrond: over het hele scherm, achter je widgets"
+        },
+        {
+          "value": "blok",
+          "label": "Blok: tussen je widgets"
+        }
+      ]
+    },
+    {
+      "key": "grootte",
+      "label": "Grootte van het blok",
+      "help": "Alleen bij Blok. Zet je het blok zelf in de layout-editor, dan vult het je vak.",
+      "type": "choice",
+      "default": "middel",
+      "page": true,
+      "choices": [
+        {
+          "value": "klein",
+          "label": "Klein"
+        },
+        {
+          "value": "middel",
+          "label": "Middel"
+        },
+        {
+          "value": "groot",
+          "label": "Groot"
+        }
+      ]
+    },
+    {
+      "key": "helderheid",
+      "label": "Helderheid",
+      "help": "Iets donkerder als achtergrond houdt je klok en widgets leesbaar (en spaart een OLED).",
+      "type": "choice",
+      "default": "70",
+      "page": true,
+      "choices": [
+        {
+          "value": "100",
+          "label": "100 %"
+        },
+        {
+          "value": "80",
+          "label": "80 %"
+        },
+        {
+          "value": "70",
+          "label": "70 %"
+        },
+        {
+          "value": "50",
+          "label": "50 %"
+        },
+        {
+          "value": "30",
+          "label": "30 %"
+        }
+      ]
+    },
+    {
+      "key": "zoom",
+      "label": "Zoom",
+      "help": "Kleiner om meer van de pagina te zien.",
+      "type": "choice",
+      "default": "100",
+      "page": true,
+      "choices": [
+        {
+          "value": "50",
+          "label": "50 %"
+        },
+        {
+          "value": "67",
+          "label": "67 %"
+        },
+        {
+          "value": "80",
+          "label": "80 %"
+        },
+        {
+          "value": "100",
+          "label": "100 %"
+        },
+        {
+          "value": "125",
+          "label": "125 %"
+        },
+        {
+          "value": "150",
+          "label": "150 %"
+        }
+      ]
+    },
+    {
+      "key": "vergrendeld",
+      "label": "Verbergen als de pc vergrendeld is",
+      "help": "Bij Ctrl+Alt+L kan iedereen die langsloopt meekijken.",
+      "type": "check",
+      "default": "false",
+      "page": true
+    },
+    {
+      "key": "certificaat",
+      "label": "Zelfondertekend certificaat aanvaarden",
+      "help": "Voor een server in je eigen netwerk zonder officieel certificaat. Geldt alleen voor dit adres.",
+      "type": "check",
+      "default": "false",
+      "certificate": true
+    }
+  ],
+  "pairing": {
+    "start": "{{adres}}/api/pair",
+    "poll": "{{adres}}/api/pair",
+    "store": "sleutel",
+    "intervalSeconds": 3,
+    "help": "Klik op Koppelen en typ de code in je monitor bij Instellingen → Schermen → Tv koppelen. Kies daar welk scherm LiveSaver toont."
+  }
+}

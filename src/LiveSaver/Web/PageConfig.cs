@@ -8,6 +8,7 @@ namespace LiveSaver.Web;
 /// <summary>Alles wat de webpagina moet weten om zich op te bouwen. Wordt als JSON verstuurd.</summary>
 /// <param name="Care">Schermbescherming voor dit soort scherm; null in de editor (verschuiven stoort tijdens het slepen).</param>
 /// <param name="Edit">Alleen in de layout-editor: dan toont de pagina sleep- en formaatgrepen.</param>
+/// <param name="Locked">True als de pc vergrendeld is (Ctrl+Alt+L); widgets kunnen dan iets verbergen.</param>
 public sealed record PageConfig(
     string Accent,
     bool Use24Hour,
@@ -19,10 +20,11 @@ public sealed record PageConfig(
     IReadOnlyList<PluginAsset> Plugins,
     PageMonitor Monitor,
     PageEdit? Edit = null,
-    bool AudioBackground = false)
+    bool AudioBackground = false,
+    bool Locked = false)
 {
     public static PageConfig Create(SaverSettings settings, MonitorInfo monitor, MonitorLayout layout,
-        IReadOnlyList<WidgetPlacement> widgets, PageEdit? edit = null) => new(
+        IReadOnlyList<WidgetPlacement> widgets, PageEdit? edit = null, bool locked = false) => new(
         settings.Appearance.AccentColor,
         settings.Appearance.Use24Hour,
         settings.Appearance.ShowSeconds,
@@ -30,10 +32,11 @@ public sealed record PageConfig(
         settings.Appearance.Message,
         edit is null ? CareFor(settings, monitor) : null,
         widgets,
-        PluginAssetsFor(widgets, includeAll: edit is not null),
+        PluginAssetsFor(settings, widgets, includeAll: edit is not null),
         new PageMonitor(monitor.Index, monitor.IsPrimary, layout),
         edit,
-        edit is null && settings.Appearance.AudioBackground);
+        edit is null && settings.Appearance.AudioBackground,
+        locked);
 
     private static PanelCare CareFor(SaverSettings settings, MonitorInfo monitor) =>
         PanelCare.For(
@@ -42,10 +45,10 @@ public sealed record PageConfig(
             settings.Behaviour.BlackAfterMinutes);
 
     /// <summary>In de editor alle plugins laden, zodat je ze ook kunt toevoegen.</summary>
-    private static List<PluginAsset> PluginAssetsFor(IReadOnlyList<WidgetPlacement> widgets, bool includeAll) =>
+    private static List<PluginAsset> PluginAssetsFor(SaverSettings settings, IReadOnlyList<WidgetPlacement> widgets, bool includeAll) =>
         includeAll
-            ? PluginCatalog.All.Select(p => p.ToAsset()).ToList()
-            : widgets.Select(w => PluginCatalog.Find(w.Id)?.ToAsset()).OfType<PluginAsset>().ToList();
+            ? PluginCatalog.All.Select(p => p.ToAsset(settings)).ToList()
+            : widgets.Select(w => PluginCatalog.Find(w.Id)?.ToAsset(settings)).OfType<PluginAsset>().ToList();
 }
 
 public sealed record PageMonitor(int Index, bool IsPrimary, MonitorLayout Layout);

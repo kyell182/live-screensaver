@@ -338,10 +338,28 @@
                                                                      Visibility="{Binding IsPlain, Converter={StaticResource Visible}}" />
                                                             <PasswordBox ctl:PasswordBoxAssist.Password="{Binding Value, Mode=TwoWay}"
                                                                          Visibility="{Binding IsSecret, Converter={StaticResource Visible}}" />
+                                                            <ComboBox ItemsSource="{Binding Choices}" DisplayMemberPath="Label" SelectedValuePath="Value"
+                                                                      SelectedValue="{Binding Value}" HorizontalAlignment="Left" MinWidth="220"
+                                                                      Visibility="{Binding IsChoice, Converter={StaticResource Visible}}" />
+                                                            <CheckBox Content="Aan" IsChecked="{Binding Checked}" Margin="0,2,0,0"
+                                                                      Visibility="{Binding IsCheck, Converter={StaticResource Visible}}" />
                                                         </StackPanel>
                                                     </DataTemplate>
                                                 </ItemsControl.ItemTemplate>
                                             </ItemsControl>
+                                            <StackPanel Margin="0,12,0,0" Visibility="{Binding HasPairing, Converter={StaticResource Visible}}">
+                                              <StackPanel DataContext="{Binding Pairing}">
+                                                <TextBlock Text="Koppelen" FontWeight="SemiBold" />
+                                                <TextBlock Text="{Binding Help}" Style="{StaticResource Hint}" />
+                                                <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                                    <Button Content="{Binding ButtonLabel}" Margin="0" Command="{Binding PairCommand}" />
+                                                    <TextBlock Text="{Binding Code}" FontSize="28" FontWeight="Bold" Margin="16,0,0,0"
+                                                               VerticalAlignment="Center" Foreground="{DynamicResource Accent}"
+                                                               Visibility="{Binding HasCode, Converter={StaticResource Visible}}" />
+                                                </StackPanel>
+                                                <TextBlock Text="{Binding Status}" Style="{StaticResource Hint}" TextWrapping="Wrap" />
+                                              </StackPanel>
+                                            </StackPanel>
                                             <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
                                                 <Button Content="{Binding AddLabel}" Margin="0" Command="{Binding AddCommand}"
                                                         Style="{StaticResource SecondaryButton}"

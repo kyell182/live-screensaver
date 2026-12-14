@@ -26,6 +26,7 @@ public sealed class PluginCardViewModel : ObservableObject
             plugin.Manifest.Source is null ? "geen internetbron" : "haalt gegevens op"
         }.Where(s => s is not null));
         Fields = plugin.Manifest.Settings.Select(f => new PluginFieldViewModel(values, f)).ToList();
+        Pairing = plugin.Manifest.Pairing is null ? null : new PluginPairingViewModel(settings, plugin, OnPaired);
 
         AddCommand = new RelayCommand(() => _owner.Add(_plugin));
         RemoveCommand = new RelayCommand(() => _owner.Remove(_plugin));
@@ -36,6 +37,10 @@ public sealed class PluginCardViewModel : ObservableObject
     public IReadOnlyList<PluginFieldViewModel> Fields { get; }
     public bool HasFields => Fields.Count > 0;
     public bool HasNoFields => Fields.Count == 0;
+
+    /// <summary>Koppelen met een code, als de plugin dat kan; anders null.</summary>
+    public PluginPairingViewModel? Pairing { get; }
+    public bool HasPairing => Pairing is not null;
 
     /// <summary>Deze plugin mag meerdere keren (bv. één per printer).</summary>
     public bool IsMultiple => _plugin.Manifest.Multiple;
@@ -54,6 +59,14 @@ public sealed class PluginCardViewModel : ObservableObject
             OnPropertyChanged(nameof(Name));
             _owner.Renamed();
         }
+    }
+
+    /// <summary>Het token staat in een van de velden: dat veld opnieuw tonen en opslaan.</summary>
+    private void OnPaired()
+    {
+        var store = _plugin.Manifest.Pairing?.Store;
+        foreach (var field in Fields.Where(f => f.Key == store)) field.Refresh();
+        _owner.Changed();
     }
 
     public ICommand AddCommand { get; }

@@ -36,6 +36,7 @@
     "widgets/hosts.js",
     "widgets/proxmox.js",
     "core/spectrum.js",
+    "core/live-frame.js",
     "core/screen-care.js",
     "core/zone-fitter.js",
     "core/plugin-loader.js",

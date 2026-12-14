@@ -1,3 +1,4 @@
+using LiveSaver.Settings;
 using LiveSaver.Web;
 using LiveSaver.Widgets;
 
@@ -34,12 +35,20 @@ public sealed record PluginWidget(PluginManifest Manifest, string Folder, string
         EnabledByDefault: false,
         DefaultGroup: string.IsNullOrWhiteSpace(Manifest.DefaultGroup) ? null : Manifest.DefaultGroup);
 
-    public PluginAsset ToAsset() => new(
+    /// <param name="settings">Om de velden met "page": true mee te geven aan de widget.</param>
+    public PluginAsset ToAsset(SaverSettings settings) => new(
         Id,
         TypeId,
         InstanceName,
         Manifest.AllScripts.Select(script => BaseUrl + script).ToArray(),
         string.IsNullOrWhiteSpace(Manifest.Style) ? null : BaseUrl + Manifest.Style,
         SourceId,
-        Manifest.Options);
+        Manifest.Options,
+        PageSettings(settings));
+
+    private Dictionary<string, string> PageSettings(SaverSettings settings)
+    {
+        var values = new PluginValues(settings, this);
+        return Manifest.Settings.Where(f => f.Page).ToDictionary(f => f.Key, values.Get);
+    }
 }

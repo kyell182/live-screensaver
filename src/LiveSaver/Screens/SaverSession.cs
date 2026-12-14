@@ -96,7 +96,7 @@ public sealed class SaverSession : IDisposable
         var layout = policy.LayoutFor(monitor);
         if (layout == MonitorLayout.Black || theme is null || _hub is null) return;
 
-        var config = PageConfig.Create(_settings, monitor, layout, policy.PlacementsFor(monitor));
+        var config = PageConfig.Create(_settings, monitor, layout, policy.PlacementsFor(monitor), locked: _lockMode);
         _ = window.LoadThemeAsync(theme, _hub, config);
     }
 

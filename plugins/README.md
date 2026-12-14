@@ -10,6 +10,8 @@ gebruikt en zet ze in je pluginmap. Elke plugin heeft een eigen README met wat h
 | [**netbird**](netbird/README.md) | Peers in je NetBird-netwerk | Token, eventueel eigen server |
 | [**luchtkwaliteit**](luchtkwaliteit/README.md) | Europese luchtkwaliteitsindex (Open-Meteo) – voorbeeld met HTTP-bron | niets |
 | [**aftellen**](aftellen/README.md) | Aftellen naar een datum – voorbeeld zonder databron | `options` in `widget.json` |
+| [**live-venster**](live-venster/README.md) | Elke webpagina live (Grafana, Home Assistant, camera, ...) als achtergrond of als blok. Meerdere mogelijk | Adres |
+| [**proxmox-monitor**](proxmox-monitor/README.md) | Een scherm van je [Proxmox Monitor](https://github.com/kyell182/proxmox-monitor), gekoppeld met een code van 6 cijfers. Meerdere mogelijk | Adres van de monitor |
 
 ## Installeren
 
@@ -74,6 +76,29 @@ Heb je meer dan één script, gebruik dan `"scripts": ["helpers.js", "widget.js"
 - `source` is optioneel. LiveSaver haalt die URL periodiek op en geeft de JSON aan je widget.
   Zo kun je zonder C# alles tonen wat een JSON-API heeft: Home Assistant, Pi-hole, je eigen Raspberry Pi, ...
 - `options` is vrij; je widget leest het via `this.options`.
+- Soorten velden in `settings`: gewone tekst (standaard), `"type": "choice"` met `"choices": [{ "value", "label" }]`
+  (keuzelijst) en `"type": "check"` (vinkje, bewaard als `"true"`/`"false"`). Met `"default"` kies je wat er
+  staat zolang de gebruiker niets koos.
+- `"page": true` op een veld: je widget krijgt de waarde in `this.settings.sleutel` (ook bij een geheim). Zonder
+  `page` blijft een veld bij LiveSaver en kan het enkel in `source` gebruikt worden.
+- `"certificate": true` op een vinkje: aangevinkt aanvaardt LiveSaver een zelfondertekend certificaat voor de
+  adressen in die plugin (in de pagina én bij het koppelen). Voor servers in je eigen netwerk.
+- `pairing` (optioneel): **koppelen met een code**, zoals een tv bij een monitor. In het tabblad Plugins
+  verschijnt dan een knop **Koppelen**:
+  ```json
+  "pairing": {
+    "start": "{{adres}}/api/pair",
+    "poll": "{{adres}}/api/pair",
+    "store": "sleutel",
+    "help": "Typ deze code in op je server."
+  }
+  ```
+  `POST start` moet `{ "code": "...", "secret": "..." }` geven; LiveSaver toont de code en vraagt dan
+  `GET poll` met `Authorization: Bearer <secret>` tot er `{ "token": "..." }` komt (een 404 = vervallen).
+  Het token wordt (versleuteld) bewaard in het veld `store`. Zie **proxmox-monitor**.
+- Een webpagina tonen: `new LiveSaver.LiveFrame(url, LiveSaver.LiveFrame.optionsFrom(this.settings)).mount(this)`
+  geeft een blok of achtergrond met helderheid, zoom, vernieuwen en "verbergen als vergrendeld"
+  (zie **live-venster**). `this.config.locked` is `true` als de pc vergrendeld is (Ctrl+Alt+L).
 - `"multiple": true` (optioneel): de gebruiker kan de plugin meerdere keren toevoegen in het tabblad Plugins
   (bv. één per printer of server). Elk exemplaar krijgt een naam, eigen ingevulde velden, een eigen bron
   en een eigen widget (id `jouw-id~2`, `~3`, ...). In je widget lees je de naam via `this.instanceName`;
@@ -127,8 +152,9 @@ Beschikbare hulpjes: `LiveSaver.dom.h()`, `LiveSaver.format` (bytes, tijd, datum
 **Testen zonder installeren:** zet je map in deze map `plugins/` en open
 `themes/neon/index.html?plugins=mijn-widget` in Chrome of Edge.
 
-Voorbeelden in deze map: **tailscale**, **netbird** en **luchtkwaliteit** (HTTP-bron), **bambu** (MQTT-bron) en
-**aftellen** (zonder databron, instelbaar via `options`).
+Voorbeelden in deze map: **tailscale**, **netbird** en **luchtkwaliteit** (HTTP-bron), **bambu** (MQTT-bron),
+**aftellen** (zonder databron, instelbaar via `options`), **live-venster** (keuzelijsten, vinkjes en een webpagina)
+en **proxmox-monitor** (koppelen met een code).
 
 Zet geheimen (tokens, API-sleutels) niet rechtstreeks in `widget.json`, maar gebruik `settings` met
 `"secret": true`: dan vult de gebruiker ze in het tabblad Plugins in en worden ze versleuteld bewaard.

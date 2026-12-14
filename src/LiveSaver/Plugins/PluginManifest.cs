@@ -36,6 +36,9 @@ public sealed class PluginManifest
     /// Gebruik ze in source.url of source.headers als {{sleutel}}.
     /// </summary>
     public List<PluginSettingDefinition> Settings { get; set; } = [];
+
+    /// <summary>Optioneel: koppelen met een code, zoals een tv bij een monitor (zie <see cref="PluginPairingDefinition"/>).</summary>
+    public PluginPairingDefinition? Pairing { get; set; }
 }
 
 public sealed class PluginSettingDefinition
@@ -47,6 +50,47 @@ public sealed class PluginSettingDefinition
 
     /// <summary>True voor wachtwoorden en sleutels: versleuteld bewaard en verborgen getoond.</summary>
     public bool Secret { get; set; }
+
+    /// <summary>"text" (standaard), "choice" (keuzelijst uit <see cref="Choices"/>) of "check" (vinkje: "true"/"false").</summary>
+    public string Type { get; set; } = "text";
+
+    /// <summary>De keuzes bij Type "choice".</summary>
+    public List<PluginChoice> Choices { get; set; } = [];
+
+    /// <summary>True: de widget krijgt deze waarde in this.settings (ook als het een geheim is).</summary>
+    public bool Page { get; set; }
+
+    /// <summary>
+    /// Alleen bij een vinkje: aangevinkt = zelfondertekende certificaten aanvaarden voor de adressen in deze plugin
+    /// (in de pagina en bij het koppelen). Handig voor servers in je eigen netwerk.
+    /// </summary>
+    public bool Certificate { get; set; }
+
+    public bool IsChoice => string.Equals(Type, "choice", StringComparison.OrdinalIgnoreCase);
+    public bool IsCheck => string.Equals(Type, "check", StringComparison.OrdinalIgnoreCase);
+}
+
+public sealed class PluginChoice
+{
+    public string Value { get; set; } = "";
+    public string Label { get; set; } = "";
+}
+
+/// <summary>
+/// Koppelen met een code, zoals een tv bij een monitor:
+///   1. POST naar <see cref="Start"/> geeft JSON met "code" (om te tonen) en "secret" (om mee te vragen);
+///   2. GET naar <see cref="Poll"/> met "Authorization: Bearer secret" geeft {"token": null} tot iemand de code intypt;
+///   3. het token wordt bewaard in het veld <see cref="Store"/> (meestal een geheim).
+/// In de adressen mag {{sleutel}} staan voor een veld uit "settings".
+/// </summary>
+public sealed class PluginPairingDefinition
+{
+    public string Start { get; set; } = "";
+    public string Poll { get; set; } = "";
+    public string Store { get; set; } = "";
+    public int IntervalSeconds { get; set; } = 3;
+    /// <summary>Uitleg bij de code, bv. "Typ deze code in de monitor bij Instellingen → Schermen → Tv koppelen."</summary>
+    public string? Help { get; set; }
 }
 
 /// <summary>

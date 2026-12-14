@@ -62,6 +62,9 @@ public sealed class PluginsViewModel
 
     public void Renamed() => _instancesChanged();
 
+    /// <summary>Iets in een plugin veranderde buiten de velden om (bv. gekoppeld): opslaan.</summary>
+    public void Changed() => _instancesChanged();
+
     private static void Open(string folder) =>
         Process.Start(new ProcessStartInfo("explorer.exe", $"\"{folder}\"") { UseShellExecute = true });
 }

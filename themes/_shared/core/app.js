@@ -67,7 +67,7 @@ LiveSaver.App = class App {
     const target = group ? this.groupFor(group, container) : null;
 
     const plugin = this.plugins.get(id);
-    const widget = new Type({ config: this.config, options: plugin?.options || {}, instanceName: plugin?.name || "" });
+    const widget = new Type({ config: this.config, options: plugin?.options || {}, settings: plugin?.settings || {}, instanceName: plugin?.name || "" });
     widget.el.dataset.instance = id;
     widget.mount(target ? target.zoneElement : container());
     target?.add(widget);

@@ -34,7 +34,7 @@ Elke widget zet je apart aan of uit, en het werkt op één of meerdere schermen,
 | Systeem | CPU, RAM, GPU, uptime, schijven, batterij, netwerk: alle interfaces (LAN, wifi, VPN zoals Tailscale/NetBird) met IP, gateway, DNS en snelheid | Windows-prestatiemeters                |
 | Online  | Agenda (iCal, ook herhalende afspraken), nieuws (RSS/Atom)               | jouw links                             |
 | Homelab | Apparaten online (ping), Proxmox (nodes, CPU/RAM, VM's)                   | jouw netwerk                           |
-| Plugins (optioneel) | Bambu Lab-printer, Tailscale-apparaten, NetBird-peers, luchtkwaliteit, aftellen | zie [`plugins/`](plugins/README.md) |
+| Plugins (optioneel) | Bambu Lab-printer, Tailscale-apparaten, NetBird-peers, luchtkwaliteit, aftellen, live webpagina's, Proxmox Monitor-schermen | zie [`plugins/`](plugins/README.md) |
 
 Per widget kies je ook de plaats: linksboven, rechtsboven, midden, linksonder of rechtsonder.
 Geef widgets dezelfde **groepsnaam** (bv. `Homelab`) en ze delen één plek als **tabs die vanzelf wisselen**
@@ -171,6 +171,11 @@ zelf welke je gebruikt uit de map [`plugins/`](plugins) en zet ze in je pluginma
 Alles over plugins staat in [`plugins/README.md`](plugins/README.md): installeren, bijwerken, en
 [zelf een plugin maken](plugins/README.md#zelf-een-plugin-maken--zonder-c-en-zonder-opnieuw-te-bouwen)
 (ook met MQTT). Elke plugin heeft een eigen README met hoe je hem instelt.
+
+**Live schermen:** met **Live venster** zet je elke webpagina (Grafana, Home Assistant, een camera, ...) als
+achtergrond achter je widgets of als blok ertussen. **Proxmox Monitor** toont een scherm van je
+[Proxmox Monitor](https://github.com/kyell182/proxmox-monitor): klik op **Koppelen**, typ de code van 6 cijfers
+in je monitor en klaar. Per scherm kies je wat je toont, en bij Ctrl+Alt+L kun je het verbergen.
 
 ## Thema's
 

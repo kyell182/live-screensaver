@@ -50,6 +50,11 @@ LiveSaver.Widget = class Widget {
     return this.context.config;
   }
 
+  /** Ingevulde instellingen uit het tabblad Plugins (velden met "page": true) – enkel voor plugin-widgets. */
+  get settings() {
+    return this.context.settings || {};
+  }
+
   /** Vrije instellingen uit widget.json ("options") – enkel voor plugin-widgets. */
   get options() {
     return this.context.options || {};

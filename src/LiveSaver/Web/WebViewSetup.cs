@@ -28,5 +28,14 @@ public static class WebViewSetup
             ThemeCatalog.UserHost, AppPaths.UserThemesDir, CoreWebView2HostResourceAccessKind.Allow);
         core.SetVirtualHostNameToFolderMapping(
             PluginCatalog.UserHost, AppPaths.UserWidgetsDir, CoreWebView2HostResourceAccessKind.Allow);
+
+        core.ServerCertificateErrorDetected += AllowTrustedSelfSigned;
+    }
+
+    /// <summary>Zelfondertekende certificaten alleen aanvaarden voor servers van plugins met het certificaatvinkje aan.</summary>
+    private static void AllowTrustedSelfSigned(object? sender, CoreWebView2ServerCertificateErrorDetectedEventArgs e)
+    {
+        if (Uri.TryCreate(e.RequestUri, UriKind.Absolute, out var uri) && PluginCertificates.IsTrusted(uri.Host))
+            e.Action = CoreWebView2ServerCertificateErrorAction.AlwaysAllow;
     }
 }
