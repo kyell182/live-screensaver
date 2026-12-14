@@ -8,12 +8,8 @@ public sealed class ProxmoxProvider : DataProviderBase
 {
     private readonly ProxmoxClient? _client;
 
-    public ProxmoxProvider(ProxmoxOptions options) : base(SourceIds.Proxmox, TimeSpan.FromSeconds(30))
-    {
-        var secret = SecretProtector.Unprotect(options.ProtectedSecret);
-        if (!string.IsNullOrWhiteSpace(options.BaseUrl) && !string.IsNullOrWhiteSpace(options.TokenId) && secret.Length > 0)
-            _client = new ProxmoxClient(options.BaseUrl, options.TokenId, secret, options.IgnoreCertificateErrors);
-    }
+    public ProxmoxProvider(ProxmoxOptions options) : base(SourceIds.Proxmox, TimeSpan.FromSeconds(30)) =>
+        _client = ProxmoxClient.Create(options);
 
     public override async Task<object?> FetchAsync(CancellationToken ct)
     {

@@ -1,6 +1,7 @@
 using System.Text.Json;
 using LiveSaver.Data;
 using LiveSaver.Infrastructure;
+using LiveSaver.Web.Requests;
 using Microsoft.Web.WebView2.Core;
 
 namespace LiveSaver.Web;
@@ -43,6 +44,7 @@ public sealed class WebBridge : IDisposable
             using var doc = JsonDocument.Parse(e.WebMessageAsJson);
             var type = doc.RootElement.TryGetProperty("type", out var t) ? t.GetString() : null;
             if (type == "ready") OnPageReady();
+            else if (type is not null && PageRequests.TryHandle(type, doc.RootElement.Clone(), Send)) { }
             else MessageReceived?.Invoke(doc.RootElement.Clone());
         }
         catch (Exception ex)

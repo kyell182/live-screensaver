@@ -1,0 +1,96 @@
+{
+  "id": "proxmox-console",
+  "label": "Proxmox VM-scherm",
+  "version": "1.0.0",
+  "category": "Homelab",
+  "author": "LiveSaver",
+  "defaultZone": "Center",
+  "multiple": true,
+  "script": "widget.js",
+  "style": "widget.css",
+  "settings": [
+    {
+      "key": "vm",
+      "label": "Welke VM of container",
+      "help": "Nummer (bv. 101) of naam (bv. minecraft). Gebruikt de Proxmox-verbinding uit Bronnen; de API-token heeft het recht VM.Console nodig.",
+      "page": true
+    },
+    {
+      "key": "weergave",
+      "label": "Weergave",
+      "type": "choice",
+      "default": "achtergrond",
+      "page": true,
+      "choices": [
+        {
+          "value": "achtergrond",
+          "label": "Achtergrond: over het hele scherm, achter je widgets"
+        },
+        {
+          "value": "blok",
+          "label": "Blok: tussen je widgets"
+        }
+      ]
+    },
+    {
+      "key": "grootte",
+      "label": "Grootte van het blok",
+      "help": "Alleen bij Blok. Zet je het blok zelf in de layout-editor, dan vult het je vak.",
+      "type": "choice",
+      "default": "middel",
+      "page": true,
+      "choices": [
+        {
+          "value": "klein",
+          "label": "Klein"
+        },
+        {
+          "value": "middel",
+          "label": "Middel"
+        },
+        {
+          "value": "groot",
+          "label": "Groot"
+        }
+      ]
+    },
+    {
+      "key": "helderheid",
+      "label": "Helderheid",
+      "help": "Iets donkerder als achtergrond houdt je klok en widgets leesbaar (en spaart een OLED).",
+      "type": "choice",
+      "default": "70",
+      "page": true,
+      "choices": [
+        {
+          "value": "100",
+          "label": "100 %"
+        },
+        {
+          "value": "80",
+          "label": "80 %"
+        },
+        {
+          "value": "70",
+          "label": "70 %"
+        },
+        {
+          "value": "50",
+          "label": "50 %"
+        },
+        {
+          "value": "30",
+          "label": "30 %"
+        }
+      ]
+    },
+    {
+      "key": "vergrendeld",
+      "label": "Verbergen als de pc vergrendeld is",
+      "help": "Bij Ctrl+Alt+L kan iedereen die langsloopt meekijken.",
+      "type": "check",
+      "default": "false",
+      "page": true
+    }
+  ]
+}

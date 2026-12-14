@@ -68,6 +68,25 @@ LiveSaver.demoData = (() => {
         { name: "Pi 5", address: "192.168.1.30", online: false, milliseconds: null },
       ],
     }),
+    "proxmox-history": () => {
+      const now = Math.floor(Date.now() / 1000);
+      const series = (base, swing, seed) => Array.from({ length: 60 }, (_, i) => ({
+        time: now - (59 - i) * 60,
+        cpu: Math.max(1, base + swing * Math.sin(i / 6 + seed) + Math.random() * swing * 0.6),
+        memory: 55 + 6 * Math.sin(i / 20 + seed),
+        netIn: 4e5 + 3e5 * Math.abs(Math.sin(i / 4 + seed)),
+        netOut: 1e5 + 8e4 * Math.abs(Math.cos(i / 5 + seed)),
+      }));
+      return {
+        timeframe: "hour",
+        nodes: [{ name: "pve", kind: "node", id: null, points: series(18, 8, 0) }],
+        guests: [
+          { name: "minecraft", kind: "qemu", id: 101, points: series(35, 15, 1) },
+          { name: "jellyfin", kind: "lxc", id: 105, points: series(12, 10, 2) },
+          { name: "traefik", kind: "lxc", id: 102, points: series(4, 2, 3) },
+        ],
+      };
+    },
     proxmox: () => ({
       nodes: [{ name: "pve", online: true, cpuPercent: wave(18, 8), memoryPercent: 61, uptimeSeconds: 12 * 86400 + 4000 }],
       guestsRunning: 5, guestsTotal: 7,

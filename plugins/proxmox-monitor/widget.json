@@ -1,7 +1,7 @@
 {
   "id": "proxmox-monitor",
   "label": "Proxmox Monitor",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "category": "Homelab",
   "author": "LiveSaver",
   "defaultZone": "Center",
@@ -37,6 +37,14 @@
           "label": "Blok: tussen je widgets"
         }
       ]
+    },
+    {
+      "key": "doorzichtig",
+      "label": "Zonder eigen achtergrond",
+      "help": "Het scherm tekent geen achtergrond, zodat je LiveSaver-thema erdoor schijnt (de monitor moet ?doorzichtig kennen, vanaf 14/12/2026).",
+      "type": "check",
+      "default": "true",
+      "page": true
     },
     {
       "key": "grootte",

@@ -10,6 +10,7 @@ using LiveSaver.Providers.Hosts;
 using LiveSaver.Providers.HttpJson;
 using LiveSaver.Providers.Mqtt;
 using LiveSaver.Providers.Proxmox;
+using LiveSaver.Providers.Proxmox.History;
 using LiveSaver.Providers.Hardware;
 using LiveSaver.Providers.Weather;
 using LiveSaver.Settings;
@@ -38,6 +39,7 @@ public sealed class ProviderFactory
         SourceIds.News => new NewsProvider(_settings.News),
         SourceIds.Ping => new PingProvider(_settings.Ping),
         SourceIds.Proxmox => new ProxmoxProvider(_settings.Proxmox),
+        SourceIds.ProxmoxHistory => new ProxmoxHistoryProvider(_settings.Proxmox),
         SourceIds.Audio => new AudioProvider(),
         _ when sourceId.StartsWith(PluginWidget.SourcePrefix, StringComparison.Ordinal) => CreatePluginProvider(sourceId),
         _ => null

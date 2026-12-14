@@ -45,6 +45,7 @@ public static class WidgetCatalog
         new("news", "Nieuws (RSS)", "Online", SourceIds.News, WidgetZone.BottomLeft, false, NeedsSetup: true),
         new("hosts", "Apparaten online (ping)", "Homelab", SourceIds.Ping, WidgetZone.TopLeft, false, NeedsSetup: true, DefaultGroup: "Homelab"),
         new("proxmox", "Proxmox-server", "Homelab", SourceIds.Proxmox, WidgetZone.TopLeft, false, NeedsSetup: true, DefaultGroup: "Homelab"),
+        new("proxmox-history", "Proxmox-grafieken", "Homelab", SourceIds.ProxmoxHistory, WidgetZone.BottomRight, false, NeedsSetup: true),
     ];
 
     public static WidgetDefinition? Find(string id) =>

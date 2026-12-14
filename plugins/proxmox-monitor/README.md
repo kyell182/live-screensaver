@@ -25,6 +25,11 @@ flowchart LR
 Meerdere schermen (bv. de kaart op je ene monitor, grafieken op de andere): voeg in Plugins een tweede exemplaar
 toe, koppel het met een eigen code en zet elk op de indeling van zijn scherm.
 
+**Zonder eigen achtergrond** (standaard aan): het scherm tekent geen achtergrond, zodat je LiveSaver-thema erdoor
+schijnt en de kaarten en grafieken erop lijken te zweven. Daarvoor zet LiveSaver `?doorzichtig` in de link; je
+monitor kent dat vanaf de versie van 14 december 2026. Zet het uit als je het scherm liever met zijn eigen
+achtergrond ziet.
+
 De instellingen voor weergave, helderheid, zoom, vergrendelen en het certificaat werken zoals bij
 [Live venster](../live-venster/README.md#instellen).
 

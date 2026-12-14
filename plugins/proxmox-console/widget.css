@@ -1,0 +1,4 @@
+/* Proxmox VM-scherm: het VNC-beeld vult het vak; helderheid zoals bij Live venster. */
+.console-frame__screen { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.console-frame__screen canvas { filter: brightness(var(--live-brightness, 1)); }
+.console-frame .live-frame__notice[hidden] { display: none; }

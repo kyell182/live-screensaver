@@ -10,7 +10,7 @@ LiveSaver.Demo = class Demo {
     weather: "topRight", forecast: "topRight", media: "bottomLeft",
     cpu: "bottomRight", memory: "bottomRight", gpu: "bottomRight", uptime: "bottomRight",
     disks: "bottomRight", network: "bottomRight", battery: "topLeft",
-    calendar: "topLeft", news: "bottomLeft", hosts: "topLeft", proxmox: "topLeft",
+    calendar: "topLeft", news: "bottomLeft", hosts: "topLeft", proxmox: "topLeft", "proxmox-history": "bottomRight",
   };
 
   static MINIMAL = ["clock", "date", "weather", "media", "message"];
@@ -128,7 +128,7 @@ LiveSaver.Demo = class Demo {
     const sources = {
       weather: data.weather(), media: data.media(this.startedAt), system: data.system(),
       disks: data.disks(), network: data.network(), battery: data.battery(), calendar: data.calendar(),
-      news: data.news(), ping: data.ping(), proxmox: data.proxmox(),
+      news: data.news(), ping: data.ping(), proxmox: data.proxmox(), "proxmox-history": data["proxmox-history"](),
     };
     for (const [source, payload] of Object.entries(sources)) this.handler({ type: "data", source, payload });
 

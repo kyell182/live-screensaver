@@ -14,11 +14,15 @@ class ProxmoxMonitorWidget extends LiveSaver.Widget {
     new LiveSaver.LiveFrame(this.screenUrl(), options).mount(this);
   }
 
-  /** De schermlink zoals de monitor hem maakt: https://monitor/#scherm=<sleutel>. Leeg zolang niet gekoppeld. */
+  /**
+   * De schermlink zoals de monitor hem maakt: https://monitor/#scherm=<sleutel>, met ?doorzichtig ervoor als het
+   * scherm geen eigen achtergrond mag tekenen. Leeg zolang niet gekoppeld.
+   */
   screenUrl() {
     const address = (this.settings.adres || "").trim().replace(/\/+$/, "");
     const key = (this.settings.sleutel || "").trim();
-    return address && key ? `${address}/#scherm=${key}` : "";
+    const transparent = this.settings.doorzichtig !== "false" ? "?doorzichtig" : "";
+    return address && key ? `${address}/${transparent}#scherm=${key}` : "";
   }
 }
 LiveSaver.registerWidget(ProxmoxMonitorWidget);

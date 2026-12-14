@@ -11,6 +11,7 @@ gebruikt en zet ze in je pluginmap. Elke plugin heeft een eigen README met wat h
 | [**luchtkwaliteit**](luchtkwaliteit/README.md) | Europese luchtkwaliteitsindex (Open-Meteo) – voorbeeld met HTTP-bron | niets |
 | [**aftellen**](aftellen/README.md) | Aftellen naar een datum – voorbeeld zonder databron | `options` in `widget.json` |
 | [**live-venster**](live-venster/README.md) | Elke webpagina live (Grafana, Home Assistant, camera, ...) als achtergrond of als blok. Meerdere mogelijk | Adres |
+| [**proxmox-console**](proxmox-console/README.md) | Het echte beeld van een VM of container, live en alleen om naar te kijken. Meerdere mogelijk | Proxmox in Bronnen, recht `VM.Console` |
 | [**proxmox-monitor**](proxmox-monitor/README.md) | Een scherm van je [Proxmox Monitor](https://github.com/kyell182/proxmox-monitor), gekoppeld met een code van 6 cijfers. Meerdere mogelijk | Adres van de monitor |
 
 ## Installeren

@@ -30,33 +30,35 @@ LiveSaver.LiveFrame = class LiveFrame {
 
   /** Zet het venster op zijn plaats: als blok in de widget, of als achtergrond over het hele scherm. */
   mount(widget) {
-    // Vergrendeld en "verbergen" aan: helemaal niets tonen, ook geen leeg vak.
-    if (widget.config?.locked && this.options.hideWhenLocked) {
-      widget.el.classList.add("widget--live-hidden");
-      return this;
-    }
-    // Zonder adres een melding als blok, ook bij "achtergrond": anders zie je gewoon niets.
-    if (this.options.mode === "achtergrond" && this.url) {
-      widget.el.classList.add("widget--live-hidden"); // de widget zelf neemt geen plaats in
-      this.mountBackground();
-      return this;
-    }
-
-    const box = LiveSaver.dom.h("div", "live-frame");
-    box.style.setProperty("--live-height", LiveFrame.SIZES[this.options.size] || LiveFrame.SIZES.middel);
-    widget.body.append(box);
-    if (!this.url) box.append(LiveFrame.notice(this.options.emptyText));
-    else this.fill(box);
+    const box = LiveFrame.place(widget, this.options, Boolean(this.url));
+    if (box && !this.url) box.append(LiveFrame.notice(this.options.emptyText));
+    else if (box) this.fill(box);
     return this;
   }
 
-  mountBackground() {
-    const layer = LiveSaver.dom.h("div", "live-frame live-frame--background");
-    layer.setAttribute("aria-hidden", "true");
-    const stage = document.querySelector("[data-stage]") || document.querySelector(".stage");
-    if (stage) stage.before(layer);
-    else document.body.prepend(layer);
-    this.fill(layer);
+  /**
+   * Het vak voor een live weergave (ook bruikbaar voor iets anders dan een iframe, zoals een VM-console):
+   * een blok in de widget, een laag achter de widgets, of null als niets getoond mag worden (vergrendeld).
+   * Zonder inhoud (hasContent false) altijd een blok, zodat de melding zichtbaar is.
+   */
+  static place(widget, options, hasContent = true) {
+    if (widget.config?.locked && options.hideWhenLocked) {
+      widget.el.classList.add("widget--live-hidden"); // helemaal niets tonen, ook geen leeg vak
+      return null;
+    }
+    if (options.mode === "achtergrond" && hasContent) {
+      widget.el.classList.add("widget--live-hidden"); // de widget zelf neemt geen plaats in
+      const layer = LiveSaver.dom.h("div", "live-frame live-frame--background");
+      layer.setAttribute("aria-hidden", "true");
+      const stage = document.querySelector("[data-stage]") || document.querySelector(".stage");
+      if (stage) stage.before(layer);
+      else document.body.prepend(layer);
+      return layer;
+    }
+    const box = LiveSaver.dom.h("div", "live-frame");
+    box.style.setProperty("--live-height", LiveFrame.SIZES[options.size] || LiveFrame.SIZES.middel);
+    widget.body.append(box);
+    return box;
   }
 
   /** Iframe met zoom, helderheid, laadmelding en (optioneel) periodiek vernieuwen. */

@@ -12,5 +12,6 @@ public static class SourceIds
     public const string News = "news";
     public const string Ping = "ping";
     public const string Proxmox = "proxmox";
+    public const string ProxmoxHistory = "proxmox-history";
     public const string Audio = "audio";
 }
