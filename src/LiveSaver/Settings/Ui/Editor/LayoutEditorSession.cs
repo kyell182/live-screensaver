@@ -46,7 +46,9 @@ public sealed class LayoutEditorSession : IDisposable
 
         var edit = new PageEdit(Profile, AvailableWidgets(), StartFromAutomatic: free is null);
         var config = PageConfig.Create(_settings, Monitor, layout, placements, edit);
-        var theme = ThemeCatalog.Find(_settings.Appearance.ThemeId)
+        // Hetzelfde thema als op dat scherm zelf: het eigen thema uit Schermen, anders dat uit Uiterlijk.
+        var theme = ThemeCatalog.Find(_settings.Monitors.ThemeFor(Monitor.DeviceName, _settings.Appearance.ThemeId))
+                    ?? ThemeCatalog.Find(_settings.Appearance.ThemeId)
                     ?? throw new InvalidOperationException("Geen thema gevonden");
 
         _bridge = await ThemePage.LoadAsync(view, theme, _hub, config);

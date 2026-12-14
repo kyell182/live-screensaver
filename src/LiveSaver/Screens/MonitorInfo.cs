@@ -15,5 +15,5 @@ public sealed record MonitorInfo(int Index, string DeviceName, PixelRect Bounds,
     public double LogicalWidth => Bounds.Width / Scale;
 
     public string DisplayName =>
-        $"Scherm {Index + 1}{(IsPrimary ? " (hoofdscherm)" : "")} – {(Model is null ? "" : Model + ", ")}{Bounds.Width}×{Bounds.Height}";
+        $"Scherm {Index + 1}{(IsPrimary ? " (hoofdscherm)" : "")} – {(string.IsNullOrWhiteSpace(Model) ? "" : Model + ", ")}{Bounds.Width}×{Bounds.Height}";
 }
